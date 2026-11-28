@@ -30,7 +30,7 @@
  html body .jk-owner-dialog input{font-size:15px!important;line-height:1.5!important;min-height:42px!important}
  @media(max-width:520px){html body dialog.jk-owner-dialog{padding:15px!important}html body .jk-owner-dialog .jk-management-grid{grid-template-columns:1fr!important}}
  `;document.head.append(style);
- const key=href=>{try{const u=new URL(href,location.href);if(u.hash||!/^https?:$/.test(u.protocol))return '';u.pathname=u.pathname.replace(/\/index\.html$/,'/');return u.origin+u.pathname+u.search;}catch{return '';}};
+ const key=href=>{try{const u=new URL(href,location.href);if(u.hash||!/^https?:$/.test(u.protocol))return '';u.pathname=u.pathname.replace(/\/index\.html$/,'/');if(u.pathname.endsWith('/blog.html')&&u.searchParams.get('manage')==='1')u.searchParams.delete('manage');return u.origin+u.pathname+u.search;}catch{return '';}};
  function cleanup(){const destinations=new Set([...menu.querySelectorAll('a[href]')].map(a=>key(a.href)).filter(Boolean));for(const box of document.querySelectorAll('body>.ux-context-links,.quick-nav,main>.jk-return-links,body>header .actions,body>.banner .actions')){
   if(box.closest('dialog,.mapinfo,#photo-cards,#album-list,#alps-records,#cards,#island-cards,#overseas-list,form')||box.querySelector('button,input,select,textarea,details'))continue;
   const links=[...box.querySelectorAll('a[href]')];if(!links.length)continue;

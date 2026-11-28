@@ -19,6 +19,8 @@
  .jk-editor-window-bar>span,.jk-editor-window-bar>button{position:relative;z-index:1}
  .jk-editor-window>#close{z-index:80!important}
  .jk-editor-size-handle{position:absolute;z-index:10001;right:18px;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;margin:0!important;padding:0!important;border:1px solid #8c7958!important;border-radius:6px!important;background:#f4e8cd!important;color:#344c40!important;cursor:nwse-resize!important;touch-action:none;user-select:none;font:700 24px/1 'Malgun Gothic',sans-serif!important;display:flex;align-items:center;justify-content:center}
+ .jk-owner-dialog.jk-editor-window>.jk-profile-actions{padding-inline-end:48px}
+ .jk-owner-dialog.jk-editor-window>.jk-editor-size-handle{box-sizing:border-box}
  .jk-editor-window.jk-editor-resizing iframe{pointer-events:none}
  `;document.head.append(style);
  const interactive='button,a,input,select,textarea,[contenteditable=true]';

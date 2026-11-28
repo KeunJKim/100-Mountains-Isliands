@@ -51,7 +51,7 @@
  // The current image-based home retains its composition and exact hotspot positions.
  const homeStage=document.querySelector('.stage[aria-label="산길 바다길 홈페이지 첫 화면"]');
  if(homeStage){
-  const options=new Map(menus);options.set('blog.html',[['산행·여행 이야기','blog.html'],['새 산행 글 작성','blog.html?compose=1'],['네이버 산행 블로그','https://blog.naver.com/kunjkim']]);options.set('other-hikes.html',[['명산외산행 목록','other-hikes.html'],['영남알프스 목록','yeongnam-alps.html'],['영남알프스 지도','yeongnam-alps-map.html'],['해외트래킹','overseas-trekking.html'],['기록 보충 목록','records-to-complete.html']]);
+  const options=new Map(menus);options.set('blog.html',[['산행·여행 이야기','blog.html?manage=1'],['새 산행 글 작성','blog.html?compose=1'],['네이버 산행 블로그','https://blog.naver.com/kunjkim']]);options.set('other-hikes.html',[['명산외산행 목록','other-hikes.html'],['영남알프스 목록','yeongnam-alps.html'],['영남알프스 지도','yeongnam-alps-map.html'],['해외트래킹','overseas-trekking.html'],['기록 보충 목록','records-to-complete.html']]);
   const popup=document.createElement('div');popup.hidden=true;popup.setAttribute('role','dialog');popup.setAttribute('aria-label','관련 하위메뉴');popup.style.cssText='position:fixed;z-index:40;box-sizing:border-box;width:max-content;min-width:176px;max-width:calc(100vw - 24px);padding:8px;border:1px solid #8eaabd;border-radius:12px;background:#fff;box-shadow:0 8px 24px #06243d55;color:#123d59';document.body.append(popup);
   let active=null,closeTimer=0,ignoringFocus=false;const triggers=[];
   const keepOpen=()=>{clearTimeout(closeTimer);closeTimer=0;};
