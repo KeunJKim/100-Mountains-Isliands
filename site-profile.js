@@ -52,7 +52,7 @@ const status=el('p','토큰을 입력하고 GitHub 연결 인증을 누르세요
 const footer=el('div',null,'jk-profile-actions'),again=el('button','토큰 다시 입력'),end=el('button','작업 종료'),close=el('button','닫기');for(const b of [again,end,close])b.type='button';again.hidden=end.hidden=true;again.onclick=()=>{login.hidden=false;tasks.hidden=true;title.textContent='관리자 연결';input.focus();};end.onclick=endSession;close.onclick=()=>dialog.close();footer.append(again,end,close);dialog.append(title,login,tasks,status,footer);document.body.append(dialog);
 function showTasks(){title.textContent='관리 메뉴 · 연결됨';login.hidden=true;tasks.hidden=false;again.hidden=end.hidden=false;background.hidden=!document.querySelector('.jk-home-background-trigger');status.textContent='작업할 메뉴를 선택하세요. 인증은 현재 탭에서 작업 종료까지 유지됩니다.';}
 function open(){if(secret)showTasks();else{title.textContent='관리자 연결';login.hidden=false;tasks.hidden=true;again.hidden=end.hidden=true;status.textContent='토큰을 입력하고 GitHub 연결 인증을 누르세요.';}if(!dialog.open)dialog.showModal();if(!secret)input.focus();}
-dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});dialog.addEventListener('close',()=>{input.value='';const u=new URL(location.href);u.searchParams.delete('manage');history.replaceState(null,'',u.pathname+u.search+u.hash);});
+dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});dialog.addEventListener('close',()=>{input.value='';const u=new URL(location.href);if(u.searchParams.has('manage')){u.searchParams.delete('manage');history.replaceState(history.state,'',u.pathname+u.search+u.hash);}});
 connect.onclick=async()=>{if(busy)return;let value=input.value.trim();input.value='';if(!value){status.textContent='관리 토큰을 입력해 주세요.';input.focus();return;}busy=true;connect.disabled=input.disabled=close.disabled=true;status.textContent='GitHub 소유자와 저장소 접근 권한을 확인하고 있습니다…';try{const headers={Accept:'application/vnd.github+json',Authorization:'Bearer '+value};const r=await fetch('https://api.github.com/user',{headers,cache:'no-store'});if(!r.ok)throw Error('인증 실패 (HTTP '+r.status+')');const me=await r.json();if(String(me.login).toLowerCase()!=='keunjkim')throw Error('홈페이지 소유자 계정이 아닙니다.');const repo=await fetch('https://api.github.com/repos/KeunJKim/100-Mountains-Isliands',{headers,cache:'no-store'});if(!repo.ok)throw Error('저장소 연결 실패 (HTTP '+repo.status+')');const data=await repo.json();if(data.permissions?.push===false)throw Error('저장소 쓰기 권한이 필요합니다. Contents 읽기/쓰기 권한을 확인하세요.');sessionStorage.setItem(key,value);secret=value;apply(true);showTasks();window.dispatchEvent(new Event('jk-owner-connected'));}catch(e){status.textContent=e.message;}finally{value='';busy=false;connect.disabled=input.disabled=close.disabled=false;}};
 input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();connect.click();}});
 const privateActions=el('div',null,'jk-owner-actions');privateActions.setAttribute('data-nosnippet','');const endButton=el('button','작업 종료');endButton.type='button';endButton.onclick=endSession;privateActions.append(endButton);document.body.append(privateActions);
@@ -83,26 +83,26 @@ const menu=document.querySelector('#ux-navigation .ux-menu')||document.querySele
 const bar=menu.closest('.ux-bar')||brand.closest('header .wrap,header .bar')||menu.parentElement;bar.classList.add('jk-header-grid');brand.classList.add('jk-header-title');menu.classList.add('jk-compact-menu');menu.setAttribute('aria-label','전체 산행 분류 메뉴');
 let crumb=document.querySelector('#ux-navigation .ux-breadcrumb');if(!crumb){crumb=document.createElement('div');crumb.className='jk-header-breadcrumb';crumb.textContent=location.pathname==='/'?'대표 홈 · JK 의 산하정복':'대표 홈 › 산행 기록';}crumb.classList.add('jk-header-breadcrumb');bar.append(crumb);
 const base='https://keunjkim.github.io/100-Mountains-Isliands/';
-const sections=[['BAC 100대명산',[['명산 목록','mountains.html'],['명산 지도','mountains-map.html'],['명산 사진','gallery.html?group=mountain']]],['BAC 섬&산100',[['섬&산 목록','islands.html'],['섬&산 지도','islands-map.html'],['섬&산 사진','gallery.html?group=island']]],['영남알프스',[['영남알프스 산행','yeongnam-alps.html'],['영남알프스 지도','yeongnam-alps-map.html'],['영남알프스 사진','gallery.html?group=alps']]],['해외트래킹',[['해외트래킹 기록','overseas-trekking.html'],['해외트래킹 글쓰기','blog.html?compose=overseas']]],['사진 갤러리',[['전체 사진','gallery.html'],['명산 사진','gallery.html?group=mountain'],['섬&산 사진','gallery.html?group=island'],['영남알프스 사진','gallery.html?group=alps'],['명산외산행 사진','gallery.html?group=other']]],['산행 기록',[['산행 블로그','blog.html?manage=1'],['명산외산행','other-hikes.html'],['해외트래킹','overseas-trekking.html'],['기록 보충 목록','records-to-complete.html'],['GPS 산행기 작성','gpx-import.html'],['관리자 메뉴','?manage=1']]]];
+const sections=[['BAC 100대명산',[['명산 목록','mountains.html'],['명산 지도','mountains-map.html'],['명산 사진','gallery.html?group=mountain']]],['BAC 섬&산100',[['섬&산 목록','islands.html'],['섬&산 지도','islands-map.html'],['섬&산 사진','gallery.html?group=island']]],['영남알프스',[['영남알프스 산행','yeongnam-alps.html'],['영남알프스 지도','yeongnam-alps-map.html'],['영남알프스 사진','gallery.html?group=alps']]],['해외트래킹',[['해외트래킹 기록','overseas-trekking.html'],['해외트래킹 글쓰기','blog.html?compose=overseas']]],['사진 갤러리',[['전체 사진','gallery.html'],['명산 사진','gallery.html?group=mountain'],['섬&산 사진','gallery.html?group=island'],['영남알프스 사진','gallery.html?group=alps'],['명산외산행 사진','gallery.html?group=other']]],['산행 기록',[['산행 블로그','blog.html'],['명산외산행','other-hikes.html'],['해외트래킹','overseas-trekking.html'],['기록 보충 목록','records-to-complete.html'],['GPS 산행기 작성','gpx-import.html'],['관리자 메뉴','?manage=1']]]];
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
-const link=(label,path)=>{
+const link=(label,path,showConnect=false)=>{
  const a=el('a',label);
  const admin=path==='?manage=1';
  a.href=admin||path.startsWith('https:')?path:base+path;
- if(admin||path.includes('?compose=')||path==='gpx-import.html'){
+ if((admin&&!showConnect)||path.includes('?compose=')||path==='gpx-import.html'){
   a.classList.add('jk-private-nav');
   a.setAttribute('data-nosnippet','');
  }
  if(admin)a.onclick=e=>{
   e.preventDefault();
-  if(window.JKOwnerSession?.getToken())window.JKOwnerSession.open();
+  window.JKOwnerSession?.open();
  };
- if(new URL(a.href).pathname===location.pathname&&(!a.href.includes('?')||path==='blog.html?manage=1'))a.setAttribute('aria-current','page');
+ if(new URL(a.href).pathname===location.pathname&&!a.href.includes('?'))a.setAttribute('aria-current','page');
  return a;
 };
 const ownerStyle=el('style');ownerStyle.textContent='body:not(.jk-owner-mode) :is(.jk-site-admin-entry,.jk-private-nav){display:none!important}';document.head.append(ownerStyle);
 menu.replaceChildren(link('대표 홈','https://keunjkim.github.io/'),link('산행 홈',base));
-for(const [title,items] of sections){const group=el('details',null,'jk-nav-group'),summary=el('summary',title+' ⌄'),drop=el('div',null,'jk-nav-drop');summary.setAttribute('aria-expanded','false');for(const [name,path] of items)drop.append(link(name,path));group.append(summary,drop);menu.append(group);}
+for(const [title,items] of sections){const group=el('details',null,'jk-nav-group'),summary=el('summary',title+' ⌄'),drop=el('div',null,'jk-nav-drop');summary.setAttribute('aria-expanded','false');for(const [name,path] of items)drop.append(link(name,path,title==='산행 기록'));group.append(summary,drop);menu.append(group);}
 const all=el('details',null,'jk-all-menu'),allSummary=el('summary','☰ 전체 메뉴'),panel=el('div',null,'jk-all-panel');allSummary.setAttribute('aria-expanded','false');const homes=el('section');homes.append(el('strong','홈으로'),link('대표 홈','https://keunjkim.github.io/'),link('산행 홈',base));panel.append(homes);for(const [title,items]of sections){const section=el('section');section.append(el('strong',title));for(const [name,path]of items)section.append(link(name,path));panel.append(section);}all.append(allSummary,panel);menu.append(all);
 const groups=[...menu.querySelectorAll('details')];const close=except=>{for(const g of groups)if(g!==except)g.open=false;};
 const alignDrop=g=>{if(!g.open)return;const drop=g.querySelector(':scope>.jk-nav-drop');if(!drop)return;drop.style.setProperty('--jk-nav-shift','0px');const r=drop.getBoundingClientRect(),anchor=g.querySelector('summary').getBoundingClientRect();const left=Math.max(12,Math.min(innerWidth-r.width-12,anchor.left+anchor.width/2-r.width/2));const shift=left-r.left;drop.style.setProperty('--jk-nav-shift',shift+'px');};
@@ -141,7 +141,7 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target))close();});doc
 (()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/list-course-actions.js?v=20261120-alpsdedup1';document.head.append(s);})();
 
 /* 공통 머리말·중복 이동 메뉴·통계 설명 */
-(()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/navigation-cleanup.js?v=20261128-record-link';document.head.append(s);})();
+(()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/navigation-cleanup.js?v=20261124-record-header';document.head.append(s);})();
 
 /* 새 페이지와 장시간 미사용 시 검색 조건 초기화 */
 (()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/search-session.js?v=20261124-search-scope5';document.head.append(s);})();
