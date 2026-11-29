@@ -64,8 +64,8 @@
  for(const s of ['전체 계절','봄','여름','가을','겨울','날짜 미등록']){const o=make('option',s);o.value=s==='전체 계절'?'':s;select.append(o);}label.append(select);
  const primarySearch=document.querySelector('#search,#alps-search,#record-search');
  const searchLabel=make('label','특징'),search=primarySearch||make('input');
- if(primarySearch){search.placeholder='이름·지역·날짜·특징 검색 (예: 철쭉, 억새, 동백)';search.setAttribute('aria-label','이름·지역·날짜·특징 검색');}
- else{search.type='search';search.placeholder='예: 철쭉, 진달래, 단풍, 눈, 억새, 바다';search.setAttribute('aria-label','계절·특징 검색');searchLabel.append(search);}
+ if(primarySearch){const examples=config[2]==='island'?'석모도, 인천, 2023-10-08':page.startsWith('yeongnam-alps')?'가지산, 울산, 2026-10-03':'가리산, 강원, 2023-02-05';search.placeholder='예: '+examples;search.setAttribute('aria-label','이름·지역·날짜·특징 검색');}
+ else{search.type='search';search.placeholder='예: 산·섬 이름, 지역, 날짜, 억새';search.setAttribute('aria-label','계절·특징 검색');searchLabel.append(search);}
  const status=make('output');status.setAttribute('aria-live','polite');tools.append(label,...(primarySearch?[]:[searchLabel]),status);
  const destinationPage=['mountains.html','islands.html','mountains-map.html','islands-map.html','yeongnam-alps-map.html'].includes(page);
  const note=make('p',(primarySearch?'위 검색창에서 이름과 특징을 함께 찾고 지역·계절로 좁힐 수 있습니다. ':'')+(destinationPage?'추천 계절은 개인 방문일과 무관합니다. 장소별 관광 안내를 우선하고, 개별 자료가 없는 곳은 봄·가을 걷기를 추천합니다. 개화·적설·행사 일정·운항·통제는 방문 전 확인하세요.':'방문 계절은 기록 날짜 기준입니다. 볼거리 계절은 별도 안내이며, 개화·적설·행사 일정은 매년 달라집니다.'),'jk-season-note');

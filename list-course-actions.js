@@ -20,6 +20,10 @@
  html body #overseas-list .jk-overseas-heading :is(h2,small){display:inline;margin:0!important;line-height:1.5!important}
  html body .jk-alps-photo-action{font-size:14px!important;line-height:21px!important;padding:7px 12px!important;min-height:36px!important}
  html body #alps-records>.record{padding:10px!important;display:flex;flex-direction:column;gap:0}
+ html body #alps-records>.record:has(.jk-alps-title-link){cursor:pointer}
+ html body #alps-records .jk-alps-title-link{color:inherit;text-decoration:none}
+ html body #alps-records .jk-alps-title-link:hover{text-decoration:underline}
+ html body #alps-records .jk-list-course-action[hidden]{display:none!important}
  html body #alps-records .jk-alps-heading{margin-bottom:3px!important;gap:2px 7px}
  html body #alps-records .jk-alps-intro{margin:4px 0 5px!important;line-height:1.5!important}
  html body #alps-records .jk-list-extra{margin:3px 0!important}
@@ -46,7 +50,22 @@
   action.title=href?'이 산행의 코스와 GPS 경로 보기':'연결된 실제 코스 자료가 아직 없습니다.';
   if(page==='yeongnam-alps.html'){
    // Keep the canonical link for asynchronous GPS recovery; expose only the course action.
-   const detail=card.querySelector(':scope>a.btn');if(detail)detail.classList.toggle('jk-alps-duplicate-record',!!href);
+   const detail=card.querySelector(':scope>a.btn');
+   if(detail){
+    detail.classList.toggle('jk-alps-duplicate-record',!!href);
+    action.hidden=!href;
+    const title=card.querySelector('.jk-alps-heading h3');
+    if(title?.firstChild){
+     let titleLink=title.querySelector('.jk-alps-title-link');
+     if(!titleLink){
+      titleLink=document.createElement('a');
+      titleLink.className='jk-alps-title-link';
+      const text=title.firstChild;
+      text.replaceWith(titleLink);titleLink.append(text);
+     }
+     if(titleLink.href!==detail.href)titleLink.href=detail.href;
+    }
+   }
    const source=[...card.querySelectorAll('a.btn[href]')].find(a=>{const u=new URL(a.href,location.href);return u.origin!==location.origin&&u.hostname==='www.ramblr.com';});
    if(source){source.classList.add('jk-alps-source-action');if(source.parentElement!==row||action.nextElementSibling!==source)action.after(source);}
   }
@@ -55,6 +74,11 @@
  }}
  function activate(e){const action=e.target.closest('.jk-list-course-action');if(!action)return; e.preventDefault();e.stopImmediatePropagation();const href=action.dataset.courseHref;if(href)location.href=href;}
  document.addEventListener('click',activate,true);
+ if(page==='yeongnam-alps.html')document.getElementById('alps-records').addEventListener('click',e=>{
+  if(e.defaultPrevented||e.target.closest('a,button,[role="link"],input,select,textarea,label')||!window.getSelection()?.isCollapsed)return;
+  const link=e.target.closest('.record')?.querySelector('.jk-alps-title-link');
+  if(link)location.href=link.href;
+ });
  document.addEventListener('keydown',e=>{if(e.target.matches('.jk-list-course-action')&&(e.key==='Enter'||e.key===' '))activate(e);},true);
  document.addEventListener('keyup',e=>{if(e.target.matches('.jk-list-course-action')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();}},true);
  let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;scan();});}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']});scan();

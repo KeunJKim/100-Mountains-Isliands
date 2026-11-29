@@ -2,7 +2,7 @@
 (() => {
  'use strict';if(window.JKSearchSession)return;
  const idleMs=5*60*1000,fields='input[type="search"],input[id*="search"],input[placeholder*="검색"],input[aria-label*="검색"],input[placeholder*="찾기"],.jk-season-tools input,#album-search',filters='#region,.jk-season-tools select';
- let lastActivity=Date.now(),timer=null,resetting=false;
+ let lastActivity=Date.now(),timer=null,resetting=false,leftPage=false;
  const registered=new WeakSet();
  let edited=new WeakSet(),restoreTimers=[];
  const inputs=()=>[...document.querySelectorAll(fields)].filter(n=>!n.matches('[type=password],[type=hidden]'));
@@ -16,12 +16,13 @@
   for(const n of selects()){registered.add(n);const value=[...n.options].some(o=>o.value==='')?'':n.options[0]?.value;if(value!==undefined){n.value=value;n.dispatchEvent(new Event('change',{bubbles:true}));}}
   resetting=false;lastActivity=Date.now();
  }
+ const dialogOpen=()=>document.querySelector('dialog[open],#detail[open]');
  function checkIdle(){
   clearTimeout(timer);if(!active())return;
   const left=idleMs-(Date.now()-lastActivity);
   if(left>0){timer=setTimeout(checkIdle,left);return;}
-  // Closing a detail/photo/editor dialog keeps the list at the selected search result.
-  if(document.querySelector('dialog[open],#detail[open]')){timer=setTimeout(checkIdle,10000);return;}
+  // Keep the filtered list intact while a detail, photo or editor dialog is open.
+  if(dialogOpen()){timer=setTimeout(checkIdle,10000);return;}
   reset();
  }
  function activity(){if(resetting)return;lastActivity=Date.now();clearTimeout(timer);if(active())timer=setTimeout(checkIdle,idleMs);}
@@ -33,11 +34,20 @@
   for(const n of selects())if(!edited.has(n)&&n.selectedIndex>0){n.selectedIndex=0;n.dispatchEvent(new Event('change',{bubbles:true}));}
  }
  function startPage(){
-  restoreTimers.forEach(clearTimeout);edited=new WeakSet();reset();
+  restoreTimers.forEach(clearTimeout);leftPage=false;edited=new WeakSet();reset();
   restoreTimers=[0,250,1000,2000].map(delay=>setTimeout(clearRestored,delay));
  }
  for(const type of ['pointerdown','keydown','wheel','touchstart','input','change'])document.addEventListener(type,activity,{passive:true});
- window.addEventListener('focus',checkIdle);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkIdle();});
+ window.addEventListener('focus',checkIdle);
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){leftPage=true;return;}
+  if(leftPage&&!dialogOpen())startPage();
+ });
+ document.addEventListener('close',e=>{
+  if(!e.target.matches?.('dialog')||dialogOpen())return;
+  if(leftPage)startPage();
+  else if(active())reset();
+ },true);
  window.addEventListener('pageshow',startPage);
  window.addEventListener('pagehide',reset);
  window.JKSearchSession={reset,idleMs};

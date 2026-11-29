@@ -117,13 +117,13 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target))close();});doc
 (()=>{const s=document.createElement("script");s.src="https://keunjkim.github.io/100-Mountains-Isliands/gps-map-actions.js?v=20261127-auto-edit1";document.head.append(s);})();
 
 /* 모든 화면의 표시·버튼 크기 통일 */
-(()=>{const s=document.createElement("script");s.src="https://keunjkim.github.io/100-Mountains-Isliands/compact-ui.js?v=20261127-header-space2";document.head.append(s);})();
+(()=>{const s=document.createElement("script");s.src="https://keunjkim.github.io/100-Mountains-Isliands/compact-ui.js?v=20261129-search-fit";document.head.append(s);})();
 
 /* 선택한 산행에서 해당 사진 앨범으로 연결 */
 (()=>{const s=document.createElement("script");s.src="https://keunjkim.github.io/100-Mountains-Isliands/gallery-context.js?v=20261120-islands1";document.head.append(s);})();
 
 /* 목록 정리·위치 유지·사진 저장 억제 */
-(()=>{const s=document.createElement("script");s.src="https://keunjkim.github.io/100-Mountains-Isliands/list-refinements.js?v=20261127-home-compact1";document.head.append(s);})();
+(()=>{const s=document.createElement("script");s.src="https://keunjkim.github.io/100-Mountains-Isliands/list-refinements.js?v=20261129-search-examples";document.head.append(s);})();
 
 /* 공통 메뉴와 목록의 방향키 이동 */
 (()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/keyboard-navigation.js?v=20261120-keys2';document.head.append(s);})();
@@ -138,13 +138,13 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target))close();});doc
 (()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/map-record-controls.js?v=20261120-mapcourse1';document.head.append(s);})();
 
 /* 목록 하단의 실제 산행 코스 바로가기 */
-(()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/list-course-actions.js?v=20261120-alpsdedup1';document.head.append(s);})();
+(()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/list-course-actions.js?v=20261129-alps-detail';document.head.append(s);})();
 
 /* 공통 머리말·중복 이동 메뉴·통계 설명 */
-(()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/navigation-cleanup.js?v=20261124-record-header';document.head.append(s);})();
+(()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/navigation-cleanup.js?v=20261129-sticky-detail';document.head.append(s);})();
 
 /* 새 페이지와 장시간 미사용 시 검색 조건 초기화 */
-(()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/search-session.js?v=20261124-search-scope5';document.head.append(s);})();
+(()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/search-session.js?v=20261129-search-reset';document.head.append(s);})();
 
 /* 모든 관리자 수정창의 제목줄 위치 이동 */
-(()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/editor-windows.js?v=20261128-owner-footer';document.head.append(s);})();
+(()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/editor-windows.js?v=20261129-detail-footer';document.head.append(s);})();
