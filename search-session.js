@@ -4,8 +4,8 @@
  const idleMs=5*60*1000,fields='input[type="search"],input[id*="search"],input[placeholder*="검색"],input[aria-label*="검색"],input[placeholder*="찾기"],.jk-season-tools input,#album-search',filters='#region,.jk-season-tools select';
  let lastActivity=Date.now(),timer=null,resetting=false,leftPage=false;
  const registered=new WeakSet();
- const trackSeasonSearch=['blog.html','overseas-trekking.html'].includes(location.pathname.split('/').pop());
- let seasonSearch=null,seasonQuery='';
+ const guardedSelector=['blog.html','overseas-trekking.html'].includes(location.pathname.split('/').pop())?'.jk-season-tools input':'[data-search-autofill-guard]';
+ let guardedSearch=null,guardedQuery='';
  let edited=new WeakSet(),restoreTimers=[];
  const inputs=()=>[...document.querySelectorAll(fields)].filter(n=>!n.matches('[type=password],[type=hidden]'));
  const selects=()=>[...document.querySelectorAll(filters)];
@@ -14,39 +14,39 @@
  style.textContent='@keyframes jk-search-autofill{from{outline-offset:0}to{outline-offset:0}}:is('+fields+'):autofill{animation:jk-search-autofill 1ms}';
  document.head.append(style);
  function blankInput(input){
-  if(trackSeasonSearch&&input.matches('.jk-season-tools input')){
-   seasonSearch=input;seasonQuery='';input.readOnly=document.activeElement!==input;
+  if(input.matches(guardedSelector)){
+   guardedSearch=input;guardedQuery='';input.readOnly=document.activeElement!==input;
   }
   input.value='';
   input.dispatchEvent(new Event('input',{bubbles:true}));
  }
  // Browser restoration can change the value silently, after the list was already rendered.
- function reconcileSeasonSearch(){
-  if(!seasonSearch?.isConnected||seasonSearch.value===seasonQuery)return;
-  seasonSearch.value=seasonQuery;
-  seasonSearch.dispatchEvent(new Event('input',{bubbles:true}));
+ function reconcileGuardedSearch(){
+  if(!guardedSearch?.isConnected||guardedSearch.value===guardedQuery)return;
+  guardedSearch.value=guardedQuery;
+  guardedSearch.dispatchEvent(new Event('input',{bubbles:true}));
  }
- if(trackSeasonSearch){
+ if(document.querySelector(guardedSelector)||guardedSelector==='.jk-season-tools input'){
   document.addEventListener('beforeinput',e=>{
-   if(e.target===seasonSearch&&e.isTrusted&&!seasonSearch.matches(':autofill'))reconcileSeasonSearch();
+   if(e.target===guardedSearch&&e.isTrusted&&!guardedSearch.matches(':autofill'))reconcileGuardedSearch();
   },true);
   document.addEventListener('input',e=>{
-   if(e.target!==seasonSearch||!e.isTrusted||document.activeElement!==seasonSearch||seasonSearch.matches(':autofill'))return;
-   if(e.inputType||!seasonSearch.value)seasonQuery=seasonSearch.value;
+   if(e.target!==guardedSearch||!e.isTrusted||document.activeElement!==guardedSearch||guardedSearch.matches(':autofill'))return;
+   if(e.inputType||!guardedSearch.value)guardedQuery=guardedSearch.value;
   },true);
   // Leave the unfocused box read-only so Chrome cannot show an autofill preview.
-  function enableSeasonSearch(e){
-   if(e.target!==seasonSearch)return;
-   seasonSearch.readOnly=false;reconcileSeasonSearch();
+  function enableGuardedSearch(e){
+   if(e.target!==guardedSearch)return;
+   guardedSearch.readOnly=false;reconcileGuardedSearch();
   }
-  document.addEventListener('pointerdown',enableSeasonSearch,true);
-  document.addEventListener('focusin',enableSeasonSearch);
-  document.addEventListener('focusout',e=>{if(e.target===seasonSearch)seasonSearch.readOnly=true;});
-  setInterval(()=>{if(!document.hidden)reconcileSeasonSearch();},160);
+  document.addEventListener('pointerdown',enableGuardedSearch,true);
+  document.addEventListener('focusin',enableGuardedSearch);
+  document.addEventListener('focusout',e=>{if(e.target===guardedSearch)guardedSearch.readOnly=true;});
+  setInterval(()=>{if(!document.hidden)reconcileGuardedSearch();},160);
  }
  document.addEventListener('animationstart',e=>{
   if(e.animationName!=='jk-search-autofill'||!e.target.value)return;
-  if(e.target===seasonSearch)reconcileSeasonSearch();
+  if(e.target===guardedSearch)reconcileGuardedSearch();
   else blankInput(e.target);
  });
  function reset(){
@@ -71,8 +71,8 @@
  // Retry only untouched controls; a fresh query typed by the visitor must survive.
  for(const type of ['input','change'])document.addEventListener(type,e=>{if(e.isTrusted&&document.activeElement===e.target&&e.target.matches?.(fields+','+filters)&&!e.target.matches(':autofill'))edited.add(e.target);},true);
  function clearRestored(){
-  reconcileSeasonSearch();
-  for(const n of inputs())if(n!==seasonSearch&&n.value&&(n.matches(':autofill')||!edited.has(n)))blankInput(n);
+  reconcileGuardedSearch();
+  for(const n of inputs())if(n!==guardedSearch&&n.value&&(n.matches(':autofill')||!edited.has(n)))blankInput(n);
   for(const n of selects())if(!edited.has(n)&&n.selectedIndex>0){n.selectedIndex=0;n.dispatchEvent(new Event('change',{bubbles:true}));}
  }
  function startPage(){
