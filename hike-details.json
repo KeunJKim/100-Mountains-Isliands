@@ -65,13 +65,14 @@
       "duration": "3시간30분",
       "summitElevationM": 1240,
       "elevationGainM": "",
-      "start": "석남 터널",
+      "start": "석남터널 밀양방향",
       "parking": "석남 터널 밀양방향",
       "difficulty": "보통",
       "weather": "여름 약간 더움",
-      "notes": "",
+      "notes": "더운 여름이긴 하나 산능선에 올라서면 시원하다",
       "blogUrl": "",
-      "updatedAt": "2026-11-10T13:26:31.911Z"
+      "updatedAt": "2026-11-29T02:59:49.613Z",
+      "introduction": "영남알프스의 높은 능선을 만나는 산입니다."
     },
     "22": {
       "supplementExempt": true,
