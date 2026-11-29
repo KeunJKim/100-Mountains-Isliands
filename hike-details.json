@@ -100,6 +100,19 @@
       "blogUrl": "",
       "updatedAt": "2026-11-29T05:31:38.903Z"
     },
+    "8": {
+      "hikeDate": "2022-09-12",
+      "route": "계룡산국립공원 동학사주차장 -> 동학사 -> 은선폭포 -> 계룡산 관음봉정상 -> 자연성릉 -> 삼불봉 -> 성원암 -> 남매탑 -> 동학사 -> 동학사 주차장",
+      "summitElevationM": 816,
+      "elevationGainM": "",
+      "start": "계룡산국립공원 동학사주차장",
+      "parking": "계룡산국립공원 동학사주차장",
+      "difficulty": "보통",
+      "weather": "",
+      "notes": "",
+      "blogUrl": "",
+      "updatedAt": "2026-11-29T05:42:47.789Z"
+    },
     "22": {
       "supplementExempt": true,
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
