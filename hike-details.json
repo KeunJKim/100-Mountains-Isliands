@@ -87,6 +87,19 @@
       "blogUrl": "",
       "updatedAt": "2026-11-29T05:22:48.368Z"
     },
+    "7": {
+      "hikeDate": "2023-03-26",
+      "route": "감악산 약수터(감악산 기상레이더관측소입구) -> 감악산정상 -> 원점복귀",
+      "summitElevationM": 675,
+      "elevationGainM": "",
+      "start": "감악산 약수터위",
+      "parking": "감악산약수터위",
+      "difficulty": "쉬움",
+      "weather": "",
+      "notes": "거저 얻은 산",
+      "blogUrl": "",
+      "updatedAt": "2026-11-29T05:31:38.903Z"
+    },
     "22": {
       "supplementExempt": true,
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
