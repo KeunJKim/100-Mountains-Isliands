@@ -76,6 +76,7 @@
   cell.textContent=value;
  }
  function addRecordedCourse(post,overview){
+  if([...overview.querySelectorAll("th")].some(heading=>heading.textContent==="산행코스"))return;
   const keys={mountain:'mountains',island:'islands'};
   const key=keys[post.category];
   const refs=post.listIds;
