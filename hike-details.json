@@ -336,6 +336,19 @@
       "blogUrl": "",
       "updatedAt": "2026-11-29T09:51:26.219Z"
     },
+    "25": {
+      "hikeDate": "2025-03-23",
+      "route": "소석문주차장 -> 동봉 -> 서봉 -> 덕룡봉 -> 작전소령 -> 주작산 자연휴양림 -> 소석문주차장(택시복귀)",
+      "summitElevationM": 432,
+      "elevationGainM": "",
+      "start": "소석문주차장",
+      "parking": "소석문주차장",
+      "difficulty": "어려움",
+      "weather": "",
+      "notes": "",
+      "blogUrl": "",
+      "updatedAt": "2026-11-29T10:01:59.031Z"
+    },
     "31": {
       "supplementExempt": true,
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
