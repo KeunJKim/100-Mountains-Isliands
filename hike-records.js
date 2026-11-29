@@ -102,6 +102,7 @@ function infoOf(kind,rec,date){
  const guideId=(kind==='mountains'?'m-':'i-')+rec.no;
  const values={...baseline(kind,rec,date),...manualVisit(kind,rec,extra,date),
   introduction:typeof extra.introduction==='string'?extra.introduction:(window.JKDestinationGuides||introductionGuides).items?.[guideId]?.summary||''};
+ values.hasRecordedRoute=Boolean(String(values.route||'').trim());
  for(const key of ['supplementExempt','supplementExemptReason','referenceRoute','referenceRouteSource'])if(Object.hasOwn(extra,key))values[key]=extra[key];
  for(const [key,value]of Object.entries(gpsDefaults(kind,rec,date)))if((values[key]===''||values[key]==null)&&value!==undefined&&value!==null)values[key]=value;
  return values;
@@ -134,6 +135,7 @@ function summaryValues(box,kind,rec){
 function summaryCard(box,kind,rec,values){
  const date=values.hikeDate,card=el('section',null,'ux-date-record'),dl=el('dl',null,'ux-info');
  card.dataset.hikeDate=date;
+ card.toggleAttribute('data-recorded-route',values.hasRecordedRoute);
  if(date)card.append(el('h4',date.replaceAll('-','.')+' 산행'));
  dl.dataset.summaryKind=kind;
  const rows=[['hikeDate','산행일'],['route','산행 코스'],['distanceKm','산행거리'],['duration','산행시간'],['summitElevationM','정상 고도'],['elevationGainM','누적 상승 고도'],['start','들머리'],['parking','주차·교통'],['difficulty','난이도'],['weather','날씨·계절'],['notes','산행 메모'],['blogUrl','연결한 산행기']];
@@ -153,12 +155,31 @@ function summaryCard(box,kind,rec,values){
  const actions=el('div',null,'ux-actions');actions.append(edit,photos,blogButton(kind,rec,values));card.append(actions);
  return card;
 }
+function showRecordedCourses(box,cards){
+ const withRoute=cards.filter(card=>card.dataset.hikeDate&&card.hasAttribute('data-recorded-route'));
+ if(cards.length<2||!withRoute.length)return;
+ const nav=el('div',null,'ux-course-dates');
+ nav.setAttribute('role','group');nav.setAttribute('aria-label','등록된 산행 코스 바로가기');
+ nav.append(el('span','등록된 산행 코스'));
+ for(const card of withRoute){
+  const date=card.dataset.hikeDate,button=el('button',date.replaceAll('-','.'));
+  button.type='button';button.setAttribute('aria-label',date+' 산행 코스 보기');
+  button.onclick=()=>{
+   const heading=card.querySelector('h4');
+   heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});
+  };
+  nav.append(button);
+ }
+ box.append(nav);
+}
 function renderSummary(box,kind,rec,values=summaryValues(box,kind,rec)){
  box.dataset.summaryFingerprint=JSON.stringify(values);
  const heading=el('h3','나의 상세 산행 정보');
  box.replaceChildren(heading,el('p','기존 BAC 인증일과 인증지 정보는 그대로 보존합니다. 아래 정보에서 추가·수정하거나 날짜별 산행 기록을 삭제·복원할 수 있습니다.'));
  renderReference(box,values[0]);
- for(const value of values)box.append(summaryCard(box,kind,rec,value));
+ const cards=values.map(value=>summaryCard(box,kind,rec,value));
+ showRecordedCourses(box,cards);
+ box.append(...cards);
  if(values[0].hikeDate){
   const add=el('button','다른 날짜의 산행 정보 추가','ux-edit-btn');add.type='button';
   add.onclick=()=>renderForm(box,kind,rec,'');
@@ -319,6 +340,14 @@ function show(kind,rec,parent){
  if(head)head.insertAdjacentElement('afterend',box);else parent.append(box);
  ready.then(()=>{if(box.isConnected){renderSummary(box,kind,rec);applyVisibility(parent,kind,rec);}});
 }
-const successStyle=el('style');successStyle.textContent='.ux-date-record+.ux-date-record{margin-top:16px;padding-top:12px;border-top:1px solid #dfd2be}.ux-record-panel .ux-date-record>h4{margin:8px 0 0;color:inherit;font-size:16px}.ux-date-record>.ux-actions{align-items:center}.ux-record-panel .ux-status.ux-save-success{color:#064fbc!important;background:#eaf2ff!important;border:1px solid #4878bd;border-radius:8px;padding:10px 12px;font-weight:700;line-height:1.6;white-space:normal;overflow-wrap:anywhere}';document.head.append(successStyle);
+const summaryStyle=el('style');summaryStyle.textContent=`
+ .ux-date-record+.ux-date-record{margin-top:16px;padding-top:12px;border-top:1px solid #dfd2be}
+ .ux-record-panel .ux-date-record>h4{margin:8px 0 0;color:inherit;font-size:16px;scroll-margin-top:76px}
+ .ux-date-record>.ux-actions{align-items:center}
+ .ux-course-dates{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:12px 0;font-size:14px}
+ .ux-course-dates>span{font-weight:700}
+ .ux-course-dates>button{padding:4px 10px;border:1px solid #bba47d;border-radius:8px;background:#f6eedb;color:#344831;cursor:pointer;font:inherit}
+ .ux-record-panel .ux-status.ux-save-success{color:#064fbc!important;background:#eaf2ff!important;border:1px solid #4878bd;border-radius:8px;padding:10px 12px;font-weight:700;line-height:1.6;white-space:normal;overflow-wrap:anywhere}
+`;document.head.append(summaryStyle);
 window.HikeRecords={show};
 })();
