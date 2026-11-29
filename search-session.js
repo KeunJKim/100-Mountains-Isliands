@@ -14,7 +14,9 @@
  style.textContent='@keyframes jk-search-autofill{from{outline-offset:0}to{outline-offset:0}}:is('+fields+'):autofill{animation:jk-search-autofill 1ms}';
  document.head.append(style);
  function blankInput(input){
-  if(trackSeasonSearch&&input.matches('.jk-season-tools input')){seasonSearch=input;seasonQuery='';}
+  if(trackSeasonSearch&&input.matches('.jk-season-tools input')){
+   seasonSearch=input;seasonQuery='';input.readOnly=document.activeElement!==input;
+  }
   input.value='';
   input.dispatchEvent(new Event('input',{bubbles:true}));
  }
@@ -32,7 +34,14 @@
    if(e.target!==seasonSearch||!e.isTrusted||document.activeElement!==seasonSearch||seasonSearch.matches(':autofill'))return;
    if(e.inputType||!seasonSearch.value)seasonQuery=seasonSearch.value;
   },true);
-  document.addEventListener('focusin',reconcileSeasonSearch);
+  // Leave the unfocused box read-only so Chrome cannot show an autofill preview.
+  function enableSeasonSearch(e){
+   if(e.target!==seasonSearch)return;
+   seasonSearch.readOnly=false;reconcileSeasonSearch();
+  }
+  document.addEventListener('pointerdown',enableSeasonSearch,true);
+  document.addEventListener('focusin',enableSeasonSearch);
+  document.addEventListener('focusout',e=>{if(e.target===seasonSearch)seasonSearch.readOnly=true;});
   setInterval(()=>{if(!document.hidden)reconcileSeasonSearch();},160);
  }
  document.addEventListener('animationstart',e=>{

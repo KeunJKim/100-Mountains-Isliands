@@ -144,7 +144,7 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target))close();});doc
 (()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/navigation-cleanup.js?v=20261129-sticky-detail';document.head.append(s);})();
 
 /* 새 페이지와 장시간 미사용 시 검색 조건 초기화 */
-(()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/search-session.js?v=20261129-season-autofill';document.head.append(s);})();
+(()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/search-session.js?v=20261129-season-query-input';document.head.append(s);})();
 
 /* 모든 관리자 수정창의 제목줄 위치 이동 */
 (()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/editor-windows.js?v=20261129-detail-footer';document.head.append(s);})();
