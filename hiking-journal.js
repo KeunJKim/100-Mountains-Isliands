@@ -90,8 +90,9 @@
   }).catch(()=>{detailsRequest=null;});
   detailsRequest.then(details=>{
    const hike=details?.[key]?.[id];
-   const route=typeof hike?.route==='string'?hike.route.trim():'';
-   if(!overview.isConnected||!route||hike.hikeDate!==post.hikeDate)return;
+   const visit=hike?.hikeDate===post.hikeDate?hike:hike?.visitsByDate?.[post.hikeDate];
+   const route=typeof visit?.route==='string'?visit.route.trim():'';
+   if(!overview.isConnected||!route)return;
    appendOverviewRow(overview,'산행코스',route.replace(/\s*->\s*/g,' → '));
   });
  }

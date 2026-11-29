@@ -13,11 +13,13 @@ function blogButton(kind,rec,values){
  const button=el('a','산행 블로그에서 보기 →','ux-edit-btn ux-blog-link');button.style.textDecoration='none';button.style.setProperty('color','#fff','important');button.setAttribute('aria-disabled','true');button.textContent='산행 블로그 확인 중';
  blogPosts().then(posts=>{
   if(!posts){button.textContent='산행 블로그 조회 재시도';button.href='blog.html?filter='+(kind==='mountains'?'mountain':'island');button.removeAttribute('aria-disabled');return;}
-  let linked;try{const url=new URL(values.blogUrl,location.href);if(url.origin===location.origin&&url.pathname.endsWith('/blog.html')&&url.hash.startsWith('#post-'))linked=posts.find(p=>p.id===decodeURIComponent(url.hash.slice(6)));}catch{}
-  const name=String(rec.name||rec.island||'').replace(/\([^)]*\)/g,'').trim(),category=kind==='mountains'?'mountain':'island';
-  const matches=linked?[linked]:posts.filter(p=>p.category===category&&String(p.place||'').split(/[·,，/\s]+/).some(t=>t.replace(/\([^)]*\)/g,'').trim()===name)).sort((a,b)=>(b.hikeDate||'').localeCompare(a.hikeDate||''));
-  if(matches.length){button.href='blog.html#post-'+encodeURIComponent(matches[0].id);button.textContent='산행 블로그에서 보기 →';button.removeAttribute('aria-disabled');}
-  else{button.style.setProperty('color','#625a4c','important');button.style.setProperty('background','#f0e8db','important');button.style.cursor='default';button.textContent='산행 블로그에서 보기 · 작성된 글 없음';button.title='이 장소에 연결된 산행 블로그 글이 아직 없습니다.';}
+  const album=(kind==='mountains'?'m-':'i-')+rec.no,category=kind==='mountains'?'mountain':'island';
+  const name=String(rec.name||rec.island||'').normalize('NFKC').replace(/\s/g,'');
+  const onDate=p=>p.hikeDate===values.hikeDate;
+  let linked;try{const url=new URL(values.blogUrl,location.href);if(url.origin===location.origin&&url.pathname.endsWith('/blog.html')&&url.hash.startsWith('#post-'))linked=posts.find(p=>p.id===decodeURIComponent(url.hash.slice(6))&&onDate(p));}catch{}
+  linked||=posts.find(p=>p.category===category&&onDate(p)&&(Array.isArray(p.listIds)?p.listIds.includes(album):String(p.place||'').normalize('NFKC').replace(/\s/g,'').split(/[·,，/]/).includes(name)));
+  if(linked){button.href='blog.html#post-'+encodeURIComponent(linked.id);button.textContent='산행 블로그에서 보기 →';button.removeAttribute('aria-disabled');}
+  else{button.style.setProperty('color','#625a4c','important');button.style.setProperty('background','#f0e8db','important');button.style.cursor='default';button.textContent='산행 블로그에서 보기 · 작성된 글 없음';button.title='이 산행일에 연결된 블로그 글이 아직 없습니다.';}
  });return button;
 }
 let sessionToken=''; // 보안: 페이지 메모리에만 유지, 로컬 저장·쿠키·서버 기록 금지
@@ -47,30 +49,63 @@ function changeVisibility(content,kind,id,date,hide){
  content[group][id]={...old,hiddenVisitDates:hide?[...new Set([...dates,date])]:dates.filter(d=>d!==date),updatedAt:new Date().toISOString()};
  return content;
 }
-function baseline(kind,rec){
- const m=kind==='mountains', v=m?(rec.visits||[]).find(v=>!hiddenDates(kind,rec).includes(v.date))||{}:rec;
- return {
-  hikeDate:m?(v.date||''):(rec.visit||''),
-  route:m?(v.route||''):(rec.route||''),
-  distanceKm:m?(v.distanceKm??''):(rec.distance||''),
-  duration:m?(v.duration||''):(rec.duration||''),
-  summitElevationM:m?(rec.height??''):'',
-  elevationGainM:'',start:m?(v.start||''):'',
-  parking:m?(v.parking||''):'',difficulty:'',weather:'',
-  notes:m?(v.notes||''):(rec.memo||''),
-  blogUrl:m?(v.blogUrl||''):(rec.blog||'')
- };
+const keyOf=rec=>String(rec.no);
+const isDate=value=>/^\d{4}-\d{2}-\d{2}$/.test(value||'');
+const visitFields=fields.map(([key])=>key).filter(key=>key!=='hikeDate'&&key!=='introduction');
+const takeVisit=values=>Object.fromEntries(visitFields.filter(key=>Object.hasOwn(values,key)).map(key=>[key,values[key]]));
+const sourceVisits=(kind,rec)=>kind==='mountains'?(rec.visits||[]):[{date:rec.visit,route:rec.route,distanceKm:rec.distance,duration:rec.duration,notes:rec.memo,blogUrl:rec.blog}];
+const legacyDate=(kind,rec,extra)=>extra.hikeDate||sourceVisits(kind,rec).find(v=>isDate(v.date))?.date||'';
+function datesOf(kind,rec,parent){
+ const extra=publicData[groupOf(kind)]?.[keyOf(rec)]||{};
+ const gps=linkedGpsData[groupOf(kind)]?.[keyOf(rec)]||{};
+ const dates=[...sourceVisits(kind,rec).map(v=>v.date),extra.hikeDate,...Object.keys(extra.visitsByDate||{}),...Object.keys(gps)];
+ if(parent)dates.push(...Array.from(parent.querySelectorAll('.visit'),visitDate));
+ return [...new Set(dates.filter(isDate))].filter(date=>!hiddenDates(kind,rec).includes(date)).sort().reverse();
 }
-const keyOf=rec=>String(rec.no); // 다른 분류는 별도 네임스페이스
+function manualVisit(kind,rec,extra,date){
+ const stored=extra.visitsByDate?.[date]||{};
+ return date===legacyDate(kind,rec,extra)?{...stored,...takeVisit(extra)}:stored;
+}
+function baseline(kind,rec,date){
+ const visit=sourceVisits(kind,rec).find(v=>(v.date||'')===date)||{};
+ return {hikeDate:date,route:visit.route||'',distanceKm:visit.distanceKm??'',duration:visit.duration||'',
+  summitElevationM:kind==='mountains'?(rec.height??''):'',elevationGainM:'',start:visit.start||'',
+  parking:visit.parking||'',difficulty:'',weather:'',notes:visit.notes||'',blogUrl:visit.blogUrl||''};
+}
+function mergeVisitChanges(content,kind,rec,date,changes,isNew){
+ const group=groupOf(kind),id=keyOf(rec),old=content[group][id]||{};
+ const updated={...old,updatedAt:new Date().toISOString()};
+ const datedChanges=takeVisit(changes);
+ for(const [key,value]of Object.entries(changes))if(!visitFields.includes(key))updated[key]=value;
+ if(isNew&&(old.hikeDate===date||old.hiddenVisitDates?.includes(date)||Object.hasOwn(old.visitsByDate||{},date)))throw Error("이미 등록된 날짜입니다. 상세창을 다시 열어 확인해 주세요.");
+ if(date){
+  const values={...manualVisit(kind,rec,old,date),...datedChanges};
+  updated.visitsByDate={...old.visitsByDate,[date]:values};
+  const primary=legacyDate(kind,rec,old);
+  if(!primary||primary===date)Object.assign(updated,values,{hikeDate:date});
+ }
+ content[group][id]=updated;
+}
 function gpsDefaults(kind,rec,date){
  if(!date||hiddenDates(kind,rec).includes(date))return {};
- for(const [parent,entry]of activePanels){if(!parent.isConnected||entry.kind!==kind||String(entry.rec.no)!==String(rec.no))continue;
-  const visit=[...parent.querySelectorAll('.visit')].find(v=>visitDate(v)===date&&v.jkGpsRecords?.length);const gps=visit?.jkGpsRecords?.[0];if(!gps)continue;
+ for(const [parent,entry]of activePanels){if(!parent.isConnected||entry.kind!==kind||keyOf(entry.rec)!==keyOf(rec))continue;
+  const visit=[...parent.querySelectorAll('.visit')].find(v=>visitDate(v)===date);
+  const gps=visit?.jkGpsRecords?.[0];
+  if(!gps){if(visit?.jkTranggleDefaults)return visit.jkTranggleDefaults;continue;}
   const point=gps.routes?.flat()?.[0];
   return {distanceKm:gps.distanceKm,duration:gps.elapsed||'',route:gps.course&&!/확인 중|미확인|원본 제목/.test(gps.course)?gps.course:'GPS 이동 경로 참조 · 세부 지명 미확인',start:gps.startName||(point?'GPS 출발점 ('+point[0].toFixed(4)+', '+point[1].toFixed(4)+')':'')};
- }return linkedGpsData[groupOf(kind)]?.[String(rec.no)]?.[date]||{};
+ }
+ return linkedGpsData[groupOf(kind)]?.[keyOf(rec)]?.[date]||{};
 }
-function infoOf(kind,rec,includeGps=true){const extra=publicData[groupOf(kind)]?.[keyOf(rec)]||{};const values={...baseline(kind,rec),...(hiddenDates(kind,rec).includes(extra.hikeDate)?{}:extra)};const guideId=(kind==='mountains'?'m-':'i-')+rec.no;values.introduction=typeof extra.introduction==='string'?extra.introduction:(window.JKDestinationGuides||introductionGuides).items?.[guideId]?.summary||'';if(hiddenDates(kind,rec).includes(values.hikeDate))values.hikeDate='';if(includeGps)for(const [key,value]of Object.entries(gpsDefaults(kind,rec,values.hikeDate)))if((values[key]===''||values[key]==null)&&value!==undefined&&value!==null)values[key]=value;return values;}
+function infoOf(kind,rec,date){
+ const extra=publicData[groupOf(kind)]?.[keyOf(rec)]||{};
+ const guideId=(kind==='mountains'?'m-':'i-')+rec.no;
+ const values={...baseline(kind,rec,date),...manualVisit(kind,rec,extra,date),
+  introduction:typeof extra.introduction==='string'?extra.introduction:(window.JKDestinationGuides||introductionGuides).items?.[guideId]?.summary||''};
+ for(const key of ['supplementExempt','supplementExemptReason','referenceRoute','referenceRouteSource'])if(Object.hasOwn(extra,key))values[key]=extra[key];
+ for(const [key,value]of Object.entries(gpsDefaults(kind,rec,date)))if((values[key]===''||values[key]==null)&&value!==undefined&&value!==null)values[key]=value;
+ return values;
+}
 async function loadPublic(){
  try{const resp=await fetch(FILE+'?v='+Date.now(),{cache:'no-store'});
   if(!resp.ok)throw Error('산행 기록 파일을 불러올 수 없습니다.');
@@ -92,9 +127,14 @@ function readable(n,key){if(n===''||n===null||n===undefined)return '';
  if(key==='summitElevationM'||key==='elevationGainM')return n+' m';
  return String(n);
 }
-function renderSummary(box,kind,rec){
- const values=infoOf(kind,rec),dl=el('dl',null,'ux-info');
- box.dataset.summaryFingerprint=JSON.stringify(values);
+function summaryValues(box,kind,rec){
+ const dates=datesOf(kind,rec,box.parentElement);
+ return (dates.length?dates:['']).map(date=>infoOf(kind,rec,date));
+}
+function summaryCard(box,kind,rec,values){
+ const date=values.hikeDate,card=el('section',null,'ux-date-record'),dl=el('dl',null,'ux-info');
+ card.dataset.hikeDate=date;
+ if(date)card.append(el('h4',date.replaceAll('-','.')+' 산행'));
  dl.dataset.summaryKind=kind;
  const rows=[['hikeDate','산행일'],['route','산행 코스'],['distanceKm','산행거리'],['duration','산행시간'],['summitElevationM','정상 고도'],['elevationGainM','누적 상승 고도'],['start','들머리'],['parking','주차·교통'],['difficulty','난이도'],['weather','날씨·계절'],['notes','산행 메모'],['blogUrl','연결한 산행기']];
  if(kind==='islands'){
@@ -103,13 +143,28 @@ function renderSummary(box,kind,rec){
   islandRows.forEach(([label,value],i)=>{addRow(dl,label,value===null||value===undefined||String(value).trim()===''?'미등록':value);dl.lastElementChild.previousElementSibling.dataset.summaryPosition=String(i);});
   rows.filter(([k])=>!['hikeDate','distanceKm','duration','start','route'].includes(k)).forEach(([k,n])=>addRow(dl,n,readable(values[k],k)));
  }else rows.forEach(([k,n])=>addRow(dl,n,readable(values[k],k)));
+ card.append(dl.childElementCount?dl:el('p','입력된 상세 산행 정보가 없습니다.','ux-empty'));
+ if(Object.keys(gpsDefaults(kind,rec,date)).length)card.append(el('p','빈 항목은 같은 날짜의 GPS 기록에서 연결합니다. 직접 수정한 값을 우선하며, 산행시간은 GPS 기록 시작·종료 간격입니다.','ux-help'));
+ const edit=el('button',date?'이 산행 정보 추가·수정·삭제':'산행 정보 추가','ux-edit-btn');
+ edit.type='button';edit.onclick=()=>renderForm(box,kind,rec,date);
+ const album=encodeURIComponent((kind==='mountains'?'m-':'i-')+rec.no);
+ const photos=el('a','사진 갤러리에서 사진 보기·관리 →','ux-edit-btn');
+ photos.href='gallery.html?album='+album+(date?'&date='+encodeURIComponent(date):'');photos.style.textDecoration='none';
+ const actions=el('div',null,'ux-actions');actions.append(edit,photos,blogButton(kind,rec,values));card.append(actions);
+ return card;
+}
+function renderSummary(box,kind,rec,values=summaryValues(box,kind,rec)){
+ box.dataset.summaryFingerprint=JSON.stringify(values);
  const heading=el('h3','나의 상세 산행 정보');
- const note=el('p','기존 BAC 인증일과 인증지 정보는 그대로 보존합니다. 아래 정보에서 추가·수정하거나 날짜별 산행 기록을 삭제·복원할 수 있습니다.');
- const b=el('button','이 산행 정보 추가·수정·삭제','ux-edit-btn');b.type='button';b.onclick=()=>renderForm(box,kind,rec);
- const photos=el('a','사진 갤러리에서 사진 보기·관리 →','ux-edit-btn');photos.href='gallery.html?album='+encodeURIComponent((kind==='mountains'?'m-':'i-')+rec.no);photos.style.textDecoration='none';
- const actions=el('div',null,'ux-actions');actions.append(b,photos,blogButton(kind,rec,values));
- box.replaceChildren(heading,note,dl.childElementCount?dl:el('p','입력된 상세 산행 정보가 없습니다. 정보를 추가해 주세요.','ux-empty'),actions);renderReference(box,values);renderTrash(box,kind,rec);
- if(Object.keys(gpsDefaults(kind,rec,values.hikeDate)).length)actions.before(el('p','빈 항목은 같은 날짜의 GPS 기록에서 연결합니다. 직접 수정한 값을 우선하며, 산행시간은 GPS 기록 시작·종료 간격입니다.','ux-help'));
+ box.replaceChildren(heading,el('p','기존 BAC 인증일과 인증지 정보는 그대로 보존합니다. 아래 정보에서 추가·수정하거나 날짜별 산행 기록을 삭제·복원할 수 있습니다.'));
+ renderReference(box,values[0]);
+ for(const value of values)box.append(summaryCard(box,kind,rec,value));
+ if(values[0].hikeDate){
+  const add=el('button','다른 날짜의 산행 정보 추가','ux-edit-btn');add.type='button';
+  add.onclick=()=>renderForm(box,kind,rec,'');
+  const actions=el('div',null,'ux-actions jk-owner-actions');actions.append(add);box.append(actions);
+ }
+ renderTrash(box,kind,rec);
 }
 function renderReference(box,values){
  if(!values.supplementExempt&&!values.referenceRoute)return;
@@ -118,7 +173,7 @@ function renderReference(box,values){
  if(values.supplementExemptReason)section.append(el('p',values.supplementExemptReason));
  if(values.referenceRoute){section.append(el('p',values.referenceRoute,'ux-reference-route'),el('p','아래 코스는 공개 안내를 바탕으로 정리한 참고용입니다. 본인이 걸은 실제 경로·거리·시간 또는 GPX 기록으로 간주하지 않습니다. 상세 내용은 산행 정보 수정에서 개별 변경할 수 있습니다.','ux-help'));
  if(/^https:\/\/[^\s]+$/i.test(values.referenceRouteSource||'')){const a=el('a','참고 코스 출처 ↗');a.href=values.referenceRouteSource;a.target='_blank';a.rel='noopener noreferrer';section.append(a);}}
- box.querySelector('.ux-actions').before(section);
+ box.append(section);
 }
 function fieldNode(field,value){
  const [key,label,type,hint]=field,container=el('label',label,(type==='textarea'||key==='route')?'ux-full':'');
@@ -137,7 +192,7 @@ function savedNotice(){const notice=el('p',savedMessage,'ux-status ux-save-succe
 function apiError(response,obj){return `GitHub 요청 실패 (${response.status}): ${obj?.message||'계정·권한·연결을 확인하세요.'}`}
 function b64ToText(b64){const bytes=Uint8Array.from(atob(b64.replace(/\s/g,'')),c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)}
 function textToB64(txt){const u=new TextEncoder().encode(txt);let binary='';for(let i=0;i<u.length;i+=32768)binary+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(binary)}
-async function saveToGitHub(kind,rec,changes,token,visibility){
+async function saveToGitHub(kind,rec,changes,token,{date='',hide,isNew=false}={}){
  const headers={'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Authorization':'Bearer '+token};
  const user=await fetch('https://api.github.com/user',{headers});const who=await user.json().catch(()=>({}));
  if(!user.ok)throw Error(apiError(user,who));
@@ -147,9 +202,9 @@ async function saveToGitHub(kind,rec,changes,token,visibility){
  const content=get.ok?JSON.parse(b64ToText(raw.content)):BLANK();
  if(!content.mountains||!content.islands)throw Error('원본 기록 구조가 올바르지 않아 저장을 중단했습니다.');
  const group=kind==='mountains'?'mountains':'islands';
- const id=keyOf(rec);if(visibility)changeVisibility(content,kind,id,visibility.date,visibility.hide);else content[group][id]={...(content[group][id]||{}),...changes,updatedAt:new Date().toISOString()};
+ const id=keyOf(rec);if(typeof hide==='boolean')changeVisibility(content,kind,id,date,hide);else mergeVisitChanges(content,kind,rec,date,changes,isNew);
  // 명산·섬 목록에 저장된 인증일 등 기존 JSON 자료는 수정하지 않습니다.
- const body={message:visibility?`${visibility.hide?'Hide':'Restore'} ${group} hiking visit #${id} ${visibility.date}`:`Update ${group} hiking details #${id}`,content:textToB64(JSON.stringify(content,null,2)+'\n'),branch:'main'};
+ const body={message:typeof hide==='boolean'?`${hide?'Hide':'Restore'} ${group} hiking visit #${id} ${date}`:`Update ${group} hiking details #${id}`,content:textToB64(JSON.stringify(content,null,2)+'\n'),branch:'main'};
  if(get.ok)body.sha=raw.sha;
  const put=await fetch(API,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(body)});
  const answer=await put.json().catch(()=>({}));if(!put.ok)throw Error(apiError(put,answer));
@@ -191,65 +246,72 @@ function openGpsAlongsideEditor(form,box){
  timer=setTimeout(()=>{if(finished)return;clean();if(!form.isConnected)return;const note=el('p','선택한 산행일에 연결된 GPS 지도를 자동으로 열지 못했습니다. 수정은 계속할 수 있습니다.','ux-help ux-gps-auto-status');note.setAttribute('role','status');form.querySelector('.ux-form-grid')?.before(note);},8000);
  requestAnimationFrame(attempt);
 }
-function renderForm(box,kind,rec){
+function renderForm(box,kind,rec,selectedDate){
  sessionToken=window.JKOwnerSession?.getToken()||sessionToken;
- const values=infoOf(kind,rec),original=infoOf(kind,rec,false),form=el('form',null,'ux-form');form.autocomplete='off';
- form.append(el('h3',`${kind==='mountains'?rec.name:rec.island} — 산행 기록 수정`));
+ const values=infoOf(kind,rec,selectedDate),form=el('form',null,'ux-form');form.autocomplete='off';
+ form.append(el('h3',(rec.name||rec.island)+(selectedDate?' · '+selectedDate+' 산행 기록 수정':' · 산행 기록 추가')));
  form.append(el('p','산행 정보를 수정하거나 아래에서 날짜별 기록을 삭제할 수 있습니다. BAC 인증 정보와 사진 원본은 보존됩니다.'));
  form.append(gpsCompanionButton(box,kind,rec,form));
  const grid=el('div',null,'ux-form-grid');fieldsFor(values).forEach(f=>grid.append(fieldNode(f,values[f[0]])));
+ const dateInput=grid.querySelector('[name="hikeDate"]');dateInput.readOnly=Boolean(selectedDate);
  const label=el('label','GitHub 개인 액세스 토큰 (관리자 전용)','ux-full');
  const tokenInput=el('input');tokenInput.type='password';tokenInput.name='token';tokenInput.autocomplete='new-password';tokenInput.placeholder=sessionToken?'현재 탭에서 연결된 토큰이 있습니다':'Fine-grained token — Contents 읽기/쓰기 권한';
  label.append(tokenInput);grid.append(label);
  form.append(grid,el('p','관리자 메뉴에서 연결한 토큰은 현재 탭에서 작업 종료까지 사용합니다. 다른 사람에게 공유하지 마세요. 사진은 ‘사진 갤러리’에서 따로 관리합니다.','ux-help'));
  const actions=el('div',null,'ux-actions'),save=el('button','GitHub에 저장','ux-save-btn'),cancel=el('button','취소','ux-cancel-btn');
  let hasSaved=false;
- save.type='submit';cancel.type='button';cancel.onclick=()=>{(box.closest('dialog,[role=dialog],#detail')||box.parentElement).querySelector('.jk-gpx-companion-window')?.remove();renderSummary(box,kind,rec);if(hasSaved)box.append(savedNotice());};actions.append(save,cancel);
+ save.type='submit';cancel.type='button';cancel.onclick=()=>{(box.closest('dialog,[role=dialog],#detail')||box.parentElement).querySelector('.jk-gpx-companion-window')?.remove();renderSummary(box,kind,rec);if(hasSaved)box.append(savedNotice());[...box.querySelectorAll('.ux-date-record')].find(card=>card.dataset.hikeDate===selectedDate)?.querySelector('button')?.focus();};actions.append(save,cancel);
  const notice=el('div','','ux-status');notice.setAttribute('role','status');form.append(actions,notice);
  form.addEventListener('input',e=>{if(e.target!==tokenInput&&notice.classList.contains('ux-save-success')){notice.classList.remove('ux-save-success');notice.textContent='변경한 내용은 GitHub에 다시 저장해 주세요.';}});
  const removal=el('section',null,'ux-delete-tools'),removeTitle=el('h4','날짜별 산행 기록 삭제'),removeLabel=el('label','삭제할 산행 기록'),choice=el('select');choice.setAttribute('aria-label','삭제할 산행 기록');
- const dates=[...new Set([...(rec.visits||[]).map(v=>v.date),rec.visit,values.hikeDate,...[...box.parentElement.querySelectorAll('.visit')].map(visitDate)].filter(date=>/^\d{4}-\d{2}-\d{2}$/.test(date||'')))].filter(date=>!hiddenDates(kind,rec).includes(date)).sort().reverse();
+ const dates=datesOf(kind,rec,box.parentElement);
  for(const date of dates){const option=el('option',date+' 산행');option.value=date;choice.append(option);}choice.value=dates.includes(values.hikeDate)?values.hikeDate:dates[0]||'';removeLabel.append(choice);
  const remove=el('button','삭제','ux-delete-btn');remove.type='button';remove.disabled=!dates.length;remove.onclick=async()=>{const date=choice.value;if(!date)return;const entered=tokenInput.value.trim();const token=entered||window.JKOwnerSession?.getToken()||sessionToken;if(!token){status(notice,'관리자 메뉴에서 연결 인증을 해주세요.',true);return;}if(!confirm(date+' 산행 기록을 삭제하시겠습니까?\n이 날짜의 기록만 목록에서 숨깁니다. BAC 인증 정보와 사진 원본은 보존되며 복원할 수 있습니다.'))return;remove.disabled=save.disabled=cancel.disabled=true;tokenInput.value='';status(notice,'선택한 산행 기록을 삭제하는 중입니다.');try{await saveToGitHub(kind,rec,{},token,{date,hide:true});renderSummary(box,kind,rec);box.append(el('p',date+' 기록을 삭제했습니다. 다른 기기에는 배포 후 반영됩니다.','ux-status'));}catch(e){status(notice,'삭제하지 못했습니다: '+e.message,true);remove.disabled=save.disabled=cancel.disabled=false;}};
  removal.append(removeTitle,el('p','선택한 날짜만 삭제합니다. 다른 날짜의 기록은 유지되며 아래에서 복원할 수 있습니다.'),removeLabel,remove);form.append(removal);renderTrash(form,kind,rec);
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(save.disabled)return;
   const formdata=new FormData(form),changes={};
-  const introductionChanged=String(formdata.get('introduction')||'').trim()!==String(values.introduction||'');
-  for(const [field,,type] of fieldsFor(values)){let v=String(formdata.get(field)||'').trim();
-   if(field==='introduction'&&v===String(values.introduction||''))continue;
-   if(introductionChanged&&field!=='introduction'&&v===String(values[field]??''))continue;
+  const date=selectedDate||String(formdata.get('hikeDate')||'');
+  if(!selectedDate&&date&&(datesOf(kind,rec,box.parentElement).includes(date)||hiddenDates(kind,rec).includes(date))){status(notice,'이미 등록된 날짜입니다. 해당 날짜에서 수정하거나 복원해 주세요.',true);return;}
+  for(const [field,,type] of fieldsFor(values)){
+   if(field==='hikeDate')continue;
+   let v=String(formdata.get(field)||'').trim();
+   if(v===String(values[field]??''))continue;
    if(type==='number'&&v!==''){
     const n=Number(v);if(!validNumber(n)){status(notice,'숫자 항목은 0 이상, 15000 이하로 입력해 주세요.',true);return}v=n;
    }
    if(type==='url'&&v!==''&&!/^https:\/\/[^\s]+$/i.test(v)){status(notice,'산행기 주소는 https://로 시작해야 합니다.',true);return}
-   // Unchanged GPS defaults remain linked rather than being saved as manual overrides.
-   if((original[field]===''||original[field]==null)&&values[field]!==original[field]&&String(v)===String(values[field]))continue;
    changes[field]=v;
   }
+  const dated=Object.keys(takeVisit(changes)).length>0;
+  const isNew=!selectedDate&&Boolean(date);
+  if((dated||date)&&!isDate(date)){status(notice,'산행일을 입력해 주세요.',true);dateInput.focus();return;}
+  if(!isNew&&!Object.keys(changes).length){status(notice,'변경한 내용이 없습니다.');return;}
   const entered=String(formdata.get('token')||'').trim();if(entered)sessionToken=entered;
   if(!sessionToken){status(notice,'GitHub 저장용 토큰을 입력해야 합니다. 토큰 없이 공개 사이트에 저장할 수 없습니다.',true);return}
   save.disabled=true;status(notice,'GitHub에 산행 정보를 저장하는 중입니다.');
-  try{await saveToGitHub(kind,rec,changes,sessionToken);
-   hasSaved=true;tokenInput.value='';Object.assign(values,infoOf(kind,rec));Object.assign(original,infoOf(kind,rec,false));
+  try{await saveToGitHub(kind,rec,changes,sessionToken,{date,isNew});
+   hasSaved=true;tokenInput.value='';selectedDate=date;dateInput.readOnly=Boolean(date);
+   Object.assign(values,infoOf(kind,rec,date));
+   if(date&&!Array.from(choice.options,o=>o.value).includes(date)){const option=el('option',date+' 산행');option.value=date;choice.prepend(option);choice.value=date;remove.disabled=false;}
    notice.classList.add('ux-save-success');notice.style.removeProperty('color');notice.textContent=savedMessage;
    save.disabled=false;cancel.textContent='상세 정보 보기';notice.scrollIntoView({block:'nearest',behavior:'smooth'});
   }catch(error){status(notice,`저장하지 못했습니다: ${error.message}`,true);save.disabled=false}
  });
- box.replaceChildren(form);openGpsAlongsideEditor(form,box);
+ box.replaceChildren(form);dateInput.focus();if(selectedDate)openGpsAlongsideEditor(form,box);
 }
 const activePanels=new Map();
 function visitDate(section){const text=section.querySelector('h3')?.textContent||'';const m=text.match(/^(\d{4})[.-](\d{2})[.-](\d{2})/);return m?m.slice(1).join('-'):'';}
-function applyVisibility(parent,kind,rec){const hidden=hiddenDates(kind,rec);for(const section of parent.querySelectorAll('.visit'))section.classList.toggle('ux-deleted-visit',hidden.includes(visitDate(section)));const subtitle=parent.querySelector('#dialogSubtitle');if(subtitle){const dates=new Set([...(rec.visits||[]).map(v=>v.date),...[...parent.querySelectorAll('.visit')].map(visitDate)].filter(Boolean));const count=[...dates].filter(d=>!hidden.includes(d)).length;const text=subtitle.textContent.replace(/산행기록 \d+회/,'산행기록 '+count+'회');if(text!==subtitle.textContent)subtitle.textContent=text;}}
+function applyVisibility(parent,kind,rec){const hidden=hiddenDates(kind,rec);for(const section of parent.querySelectorAll('.visit'))section.classList.toggle('ux-deleted-visit',hidden.includes(visitDate(section)));const subtitle=parent.querySelector('#dialogSubtitle');if(subtitle){const count=datesOf(kind,rec,parent).length;const text=subtitle.textContent.replace(/산행기록 \d+회/,'산행기록 '+count+'회');if(text!==subtitle.textContent)subtitle.textContent=text;}}
 function refreshVisibility(){refreshCards();for(const [parent,{kind,rec}]of activePanels)applyVisibility(parent,kind,rec);}
 function renderTrash(box,kind,rec){const dates=hiddenDates(kind,rec);if(!dates.length)return;const trash=el('details',null,'ux-delete-tools');trash.append(el('summary','삭제한 산행 기록 · '+dates.length+'건'));for(const date of dates){const row=el('div',null,'ux-restore-row'),restore=el('button','복원');restore.type='button';restore.onclick=async()=>{const token=window.JKOwnerSession?.getToken()||sessionToken;if(!token){alert('관리자 메뉴에서 먼저 연결 인증을 해주세요.');return;}restore.disabled=true;try{await saveToGitHub(kind,rec,{},token,{date,hide:false});renderSummary(box.closest('.ux-record-panel')||box,kind,rec);}catch(e){alert('복원하지 못했습니다: '+e.message);restore.disabled=false;}};row.append(el('span',date+' 산행'),restore);trash.append(row);}box.append(trash);}
-function refreshCards(){const source=document.getElementById('mountain-data'),cards=document.getElementById('cards');if(!source||!cards)return;let data;try{data=JSON.parse(source.textContent);}catch{return;}for(const card of cards.querySelectorAll('.card')){const id=Number(card.querySelector('.id')?.textContent),rec=data.find(m=>m.no===id);if(!rec)continue;const count=(rec.visits||[]).filter(v=>!hiddenDates('mountains',rec).includes(v.date)).length;for(const badge of card.querySelectorAll('.pill'))if(/^산행 \d+회$/.test(badge.textContent)&&badge.textContent!=='산행 '+count+'회')badge.textContent='산행 '+count+'회';card.setAttribute('aria-label',rec.name+' 산행 기록 '+count+'회 자세히 보기');}}
+function refreshCards(){const source=document.getElementById('mountain-data'),cards=document.getElementById('cards');if(!source||!cards)return;let data;try{data=JSON.parse(source.textContent);}catch{return;}for(const card of cards.querySelectorAll('.card')){const id=Number(card.querySelector('.id')?.textContent),rec=data.find(m=>m.no===id);if(!rec)continue;const count=datesOf('mountains',rec).length;for(const badge of card.querySelectorAll('.pill'))if(/^산행 \d+회$/.test(badge.textContent)&&badge.textContent!=='산행 '+count+'회')badge.textContent='산행 '+count+'회';card.setAttribute('aria-label',rec.name+' 산행 기록 '+count+'회 자세히 보기');}}
 const cards=document.getElementById('cards');if(cards)new MutationObserver(refreshCards).observe(cards,{childList:true,subtree:true});ready.then(refreshCards);
 const css=el('style');css.textContent='.ux-reference-info{margin:12px 0;padding:14px 16px;border:1px solid #bca57c;border-radius:10px;background:#f7f0e2;color:#303e2c}.ux-reference-info h4{margin:0 0 8px}.ux-reference-info p{margin:8px 0;line-height:1.7}.ux-reference-info a{color:#28556a;text-decoration:underline}.ux-reference-route{font-weight:700}.ux-deleted-visit{display:none!important}body:not(.jk-owner-mode) .ux-delete-tools{display:none!important}.ux-delete-tools{margin-top:18px;padding:15px;border:1px solid #be947b;border-radius:10px;background:#fff8ef}.ux-delete-tools h4{margin:0 0 8px}.ux-delete-tools p{font-size:13px}.ux-delete-tools label{display:block;font-weight:700}.ux-delete-tools select{display:block;width:100%;margin:8px 0;padding:10px;border:1px solid #b7a383;border-radius:7px;background:#fffdf8;color:#303a2c}.ux-delete-tools button{border:1px solid #aa7460;border-radius:20px;padding:9px 18px;background:#fff0e5;color:#823c28;font-weight:700;cursor:pointer}.ux-delete-tools .ux-delete-btn{display:block;margin-left:auto;background:#873e2b;color:#fff}.ux-restore-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}';document.head.append(css);
 function show(kind,rec,parent){
  if(!rec||!parent)return;
  parent.dataset.galleryAlbum=(kind==='mountains'?'m-':'i-')+rec.no;
- const previous=activePanels.get(parent);previous?.observer.disconnect();const observer=new MutationObserver(()=>{applyVisibility(parent,kind,rec);const panel=parent.querySelector('.ux-record-panel');if(panel&&!panel.querySelector('form')&&panel.dataset.summaryFingerprint&&panel.dataset.summaryFingerprint!==JSON.stringify(infoOf(kind,rec)))renderSummary(panel,kind,rec);});observer.observe(parent,{childList:true,subtree:true});activePanels.set(parent,{kind,rec,observer});
+ const previous=activePanels.get(parent);previous?.observer.disconnect();const observer=new MutationObserver(()=>{applyVisibility(parent,kind,rec);const panel=parent.querySelector('.ux-record-panel');if(!panel||panel.querySelector('form')||!panel.dataset.summaryFingerprint)return;const values=summaryValues(panel,kind,rec);if(panel.dataset.summaryFingerprint!==JSON.stringify(values))renderSummary(panel,kind,rec,values);});observer.observe(parent,{childList:true,subtree:true});activePanels.set(parent,{kind,rec,observer});
  for(const n of parent.querySelectorAll('.ux-record-panel'))n.remove();
  const box=el('section','산행 정보를 불러오는 중입니다.','ux-record-panel');
  box.setAttribute('aria-label','산행 정보 추가와 수정');
@@ -257,6 +319,6 @@ function show(kind,rec,parent){
  if(head)head.insertAdjacentElement('afterend',box);else parent.append(box);
  ready.then(()=>{if(box.isConnected){renderSummary(box,kind,rec);applyVisibility(parent,kind,rec);}});
 }
-const successStyle=el('style');successStyle.textContent='.ux-record-panel .ux-status.ux-save-success{color:#064fbc!important;background:#eaf2ff!important;border:1px solid #4878bd;border-radius:8px;padding:10px 12px;font-weight:700;line-height:1.6;white-space:normal;overflow-wrap:anywhere}';document.head.append(successStyle);
+const successStyle=el('style');successStyle.textContent='.ux-date-record+.ux-date-record{margin-top:16px;padding-top:12px;border-top:1px solid #dfd2be}.ux-record-panel .ux-date-record>h4{margin:8px 0 0;color:inherit;font-size:16px}.ux-date-record>.ux-actions{align-items:center}.ux-record-panel .ux-status.ux-save-success{color:#064fbc!important;background:#eaf2ff!important;border:1px solid #4878bd;border-radius:8px;padding:10px 12px;font-weight:700;line-height:1.6;white-space:normal;overflow-wrap:anywhere}';document.head.append(successStyle);
 window.HikeRecords={show};
 })();
