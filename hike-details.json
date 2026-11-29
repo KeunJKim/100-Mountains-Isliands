@@ -180,6 +180,19 @@
       "blogUrl": "",
       "updatedAt": "2026-11-29T07:23:26.401Z"
     },
+    "14": {
+      "hikeDate": "2023-02-18",
+      "route": "상학매표소주차장 -> 카페 소풍앞길 -> 금수산삼거리 -> 금수산 정상 -> 망덕봉삼거리 -> 절터 -> 설기미골 -> 상학매표소주차장복귀",
+      "summitElevationM": 1016,
+      "elevationGainM": "",
+      "start": "상학매표소주차장",
+      "parking": "상학매표소주차장(10대정도 소규모주차장)",
+      "difficulty": "보통",
+      "weather": "",
+      "notes": "",
+      "blogUrl": "",
+      "updatedAt": "2026-11-29T07:32:31.355Z"
+    },
     "22": {
       "supplementExempt": true,
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
