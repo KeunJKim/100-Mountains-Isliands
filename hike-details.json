@@ -349,6 +349,19 @@
       "blogUrl": "",
       "updatedAt": "2026-11-29T10:04:53.386Z"
     },
+    "26": {
+      "hikeDate": "2025-03-09",
+      "route": "덕유산국립공원 구천동주차장 -> 덕유대야영장 -> 백련사 -> 덕유산 정상 -> 원점복귀",
+      "summitElevationM": 1614,
+      "elevationGainM": "",
+      "start": "덕유산국립공원 구천동주차장",
+      "parking": "덕유산국립공원 구천동주차장",
+      "difficulty": "보통",
+      "weather": "",
+      "notes": "",
+      "blogUrl": "",
+      "updatedAt": "2026-11-29T10:18:17.517Z"
+    },
     "31": {
       "supplementExempt": true,
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
