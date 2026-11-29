@@ -323,6 +323,19 @@
       "blogUrl": "",
       "updatedAt": "2026-11-29T09:45:56.512Z"
     },
+    "24": {
+      "hikeDate": "2022-11-06",
+      "route": "문경용추계곡 소형주차장 -> 용추폭포 -> 월영대 -> 피아골 -> 대야산정상 -> 밀재 -> 월영대 -> 용추폭포 -> 주차장",
+      "summitElevationM": 930,
+      "elevationGainM": "",
+      "start": "문경용추계곡 소형주차장",
+      "parking": "문경용추계곡 소형주차장",
+      "difficulty": "보통",
+      "weather": "",
+      "notes": "",
+      "blogUrl": "",
+      "updatedAt": "2026-11-29T09:51:26.219Z"
+    },
     "31": {
       "supplementExempt": true,
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
