@@ -139,6 +139,19 @@
       "blogUrl": "",
       "updatedAt": "2026-11-29T06:23:36.964Z"
     },
+    "11": {
+      "hikeDate": "2021-12-25",
+      "route": "현암사입구(다인팬션)등산로 -> 광덕산정상 -> 원점복귀",
+      "summitElevationM": 699,
+      "elevationGainM": "",
+      "start": "현암사입구 이정표(다인펜션)",
+      "parking": "현암사입구 이정표(다인펜션) 부근",
+      "difficulty": "쉬움",
+      "weather": "",
+      "notes": "",
+      "blogUrl": "",
+      "updatedAt": "2026-11-29T06:48:59.608Z"
+    },
     "22": {
       "supplementExempt": true,
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
