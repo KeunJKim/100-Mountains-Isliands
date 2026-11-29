@@ -63,7 +63,10 @@
   if(leftPage)startPage();
   else if(active())reset();
  },true);
- window.addEventListener('pageshow',startPage);
+ window.addEventListener('pageshow',event=>{
+  if(event.persisted)startPage();
+  else clearRestored();
+ });
  window.addEventListener('popstate',startPage);
  window.addEventListener('hashchange',startPage);
  window.addEventListener('pagehide',reset);
