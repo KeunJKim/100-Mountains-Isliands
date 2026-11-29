@@ -126,6 +126,19 @@
       "blogUrl": "",
       "updatedAt": "2026-11-29T06:19:08.562Z"
     },
+    "10": {
+      "hikeDate": "2022-11-19",
+      "route": "서울대학교 제2공학관 -> 관악산정상 -> 원점복귀",
+      "summitElevationM": 629,
+      "elevationGainM": "",
+      "start": "서울대학교 제2공학관",
+      "parking": "서울대학교 제2공학관",
+      "difficulty": "보통",
+      "weather": "",
+      "notes": "",
+      "blogUrl": "",
+      "updatedAt": "2026-11-29T06:23:36.964Z"
+    },
     "22": {
       "supplementExempt": true,
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
