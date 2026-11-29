@@ -113,6 +113,19 @@
       "blogUrl": "",
       "updatedAt": "2026-11-29T05:42:47.789Z"
     },
+    "9": {
+      "hikeDate": "2023-08-16",
+      "route": "운두령 주차장 -> 계방산 정상 -> 원점복귀",
+      "summitElevationM": 1577,
+      "elevationGainM": "",
+      "start": "운두령 주차장",
+      "parking": "운두령 주차장",
+      "difficulty": "보통",
+      "weather": "",
+      "notes": "계방산",
+      "blogUrl": "",
+      "updatedAt": "2026-11-29T06:18:03.370Z"
+    },
     "22": {
       "supplementExempt": true,
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
