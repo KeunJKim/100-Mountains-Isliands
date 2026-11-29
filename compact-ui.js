@@ -186,7 +186,7 @@
   for(const menu of document.querySelectorAll('.ux-context-links')){if(!menu.querySelector('a[href*="overseas-trekking.html"]')){const a=document.createElement('a');a.href='https://keunjkim.github.io/100-Mountains-Isliands/overseas-trekking.html';a.textContent='해외트래킹';menu.append(a);}}
 
   document.querySelectorAll('h1,h2,h3,h4,p').forEach(node=>{
-   if(node.id==='article-title'||blogEditor(node))return;
+   if(node.id==='article-title'||node.matches('#article-body.jk-journal-with-lead > p:first-child')||blogEditor(node))return;
    if(texts.has(node)||!node.getClientRects().length)return;
    const size=px(getComputedStyle(node).fontSize),cap={H1:30,H2:24,H3:19,H4:17,P:16}[node.tagName];
    if(size>cap)node.style.setProperty('font-size',cap+'px','important');texts.add(node);
