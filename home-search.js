@@ -3,7 +3,7 @@
  'use strict';const panel=document.getElementById('search-panel'),input=document.getElementById('search-input'),feedback=document.getElementById('search-feedback'),results=document.getElementById('search-results');if(!panel||!input||!results)return;
  const normalize=s=>String(s||'').replace(/\s/g,'').toLocaleLowerCase('ko');
  const menus=[['명산 지도','mountains-map.html','명산지도 산지도 100산지도 지도 gpx map'],['섬 지도','islands-map.html','섬지도 섬산지도 섬&산지도 바다지도'],['영남알프스 지도','yeongnam-alps-map.html','영알지도 영남알프스지도'],['명산 사진','gallery.html?group=mountain','산사진 명산사진'],['섬 사진','gallery.html?group=island','섬사진 섬산사진'],['영남알프스 사진','gallery.html?group=alps','영알사진 영남알프스사진'],['사진 갤러리','gallery.html','사진 갤러리 photo'],['산행 이야기·블로그','blog.html','블로그 이야기 blog 여행이야기'],['100대 명산','mountains.html','명산 산 mountain bac 100산 100대명산'],['섬&산100','islands.html','섬 바다 island 섬&산100 섬산100 100섬'],['영남알프스','yeongnam-alps.html','영남 알프스 영알'],['해외트래킹','overseas-trekking.html','해외 트래킹 해외트레킹'],['명산외 산행','other-hikes.html','여행 정보 기타 명산외 기타산행'],['기록 보충 목록','records-to-complete.html','기록보충 보충목록']].map(([name,url,aliases])=>({name,url,aliases:aliases.split(' ').map(normalize),type:'메뉴'}));
- let records=[],loading=null,opener=null,current=[];
+ let records=[],loading=null,opener=null,current=[],resetOnFocus=false;
  function load(){if(loading)return loading;loading=Promise.resolve(window.JKDestinationSearch?.ready).then(()=>Promise.allSettled(['destination-guides.json','gpx-hikes.json','hike-details.json','blog-posts.json'].map(file=>fetch(file+'?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();})))).then(([guides,gpx,details,blogs])=>{
  records=[];
  if(guides.status==='fulfilled')for(const[id,g]of Object.entries(guides.value.items)){const island=id.startsWith('i-'),edit=details.status==='fulfilled'?details.value[island?'islands':'mountains']?.[id.slice(2)]||{}:{};records.push({albumId:id,name:g.name,url:(island?'islands.html?island=':'mountains.html?mountain=')+id.slice(2),search:[g.name,g.region,edit.introduction||g.summary,edit.route,edit.notes,edit.hikeDate,...(g.photoThemes||[]),...(g.recommendedVisit?.seasons||[])].join(' '),type:island?'섬&산':'명산'});}
@@ -20,11 +20,12 @@
  function close(){resetHomeSearch();opener?.focus({preventScroll:true});}
  // The visual home does not load the shared list scripts. Own its complete
  // search lifecycle, including browsers that restore form fields from history.
- function resetHomeSearch(){input.value='';current=[];results.replaceChildren();feedback.textContent='산·섬 이름, 지역, 산행 날짜 또는 메뉴를 입력하세요.';panel.classList.remove('open');document.querySelectorAll('#open-search,#mobile-search').forEach(b=>b.setAttribute('aria-expanded','false'));}
+ function resetHomeSearch(){resetOnFocus=false;input.value='';current=[];results.replaceChildren();feedback.textContent='산·섬 이름, 지역, 산행 날짜 또는 메뉴를 입력하세요.';panel.classList.remove('open');document.querySelectorAll('#open-search,#mobile-search').forEach(b=>b.setAttribute('aria-expanded','false'));}
  input.autocomplete='off';document.getElementById('search-form').autocomplete='off';
  window.addEventListener('pagehide',resetHomeSearch);
  window.addEventListener('pageshow',resetHomeSearch);
- window.addEventListener('blur',resetHomeSearch);
+ window.addEventListener('blur',()=>{resetOnFocus=!!input.value;});
+ window.addEventListener('focus',()=>{if(resetOnFocus){resetOnFocus=false;input.value='';render();}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)resetHomeSearch();});
  resetHomeSearch();
  document.querySelectorAll('#open-search,#mobile-search').forEach(b=>b.addEventListener('click',open));document.getElementById('close-search').onclick=close;panel.addEventListener('click',e=>{if(e.target===panel)close();});input.addEventListener('input',render);

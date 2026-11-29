@@ -52,10 +52,10 @@
   if(leftPage&&!dialogOpen())startPage();
   else checkIdle();
  }
- window.addEventListener('blur',()=>{leftPage=true;});
+ window.addEventListener('blur',()=>{leftPage=leftPage||active();});
  window.addEventListener('focus',resume);
  document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){leftPage=true;return;}
+  if(document.hidden){leftPage=leftPage||active();return;}
   resume();
  });
  document.addEventListener('close',e=>{
