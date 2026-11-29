@@ -84,6 +84,11 @@
     const route=routes[post.id];
     if(!section.isConnected||section.closest('#article-view')?.classList.contains('hidden')||route?.date!==post.hikeDate){section.remove();return;}
     section.hidden=false;addRoute(section,route,post);
+    if(new URLSearchParams(location.search).get('view')==='gps'){
+     const header=document.getElementById('ux-navigation');
+     section.style.scrollMarginTop=((header?.getBoundingClientRect().height||0)+12)+'px';
+     requestAnimationFrame(()=>{if(section.isConnected)section.scrollIntoView({block:'start',behavior:'instant'});});
+    }
    }).catch(()=>section.remove());
   }
  };

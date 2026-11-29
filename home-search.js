@@ -24,6 +24,7 @@
  input.autocomplete='off';document.getElementById('search-form').autocomplete='off';
  window.addEventListener('pagehide',resetHomeSearch);
  window.addEventListener('pageshow',resetHomeSearch);
+ window.addEventListener('blur',resetHomeSearch);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)resetHomeSearch();});
  resetHomeSearch();
  document.querySelectorAll('#open-search,#mobile-search').forEach(b=>b.addEventListener('click',open));document.getElementById('close-search').onclick=close;panel.addEventListener('click',e=>{if(e.target===panel)close();});input.addEventListener('input',render);
