@@ -236,6 +236,21 @@
       "distanceKm": 8.19,
       "duration": "4시간 31분 40초"
     },
+    "18": {
+      "hikeDate": "2022-03-01",
+      "route": "변산반도국립공원 내소사주차장 -> 관음봉삼거리 -> 관음봉 정상 -> 내소사 -> 주차장",
+      "distanceKm": "",
+      "duration": "",
+      "summitElevationM": 424,
+      "elevationGainM": "",
+      "start": "변산반도국립공원 내소사주차장",
+      "parking": "변산반도국립공원 내소사주차장",
+      "difficulty": "보통",
+      "weather": "",
+      "notes": "",
+      "blogUrl": "",
+      "updatedAt": "2026-11-29T08:31:26.870Z"
+    },
     "22": {
       "supplementExempt": true,
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
