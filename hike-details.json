@@ -279,15 +279,16 @@
     },
     "21": {
       "hikeDate": "2021-10-10",
-      "route": "진고개정상휴게소 -> 노인봉정상 -> 낙영폭포",
+      "route": "진고개정상휴게소주차장 -> 노인봉정상 -> 낙영폭포 -> 청학동계곡 -> 삼폭포 -> 만물상 -> 구룡폭포 -> 금강사 -> 소금강산 주차장 -> 택시(진고개정상휴게소)복귀",
       "summitElevationM": 1338,
       "elevationGainM": "",
-      "parking": "",
-      "difficulty": "",
+      "parking": "진고개정상 휴게소주차장",
+      "difficulty": "보통",
       "weather": "",
       "notes": "",
       "blogUrl": "",
-      "updatedAt": "2026-11-29T08:57:43.934Z"
+      "updatedAt": "2026-11-29T09:02:06.648Z",
+      "start": "진고개정상휴게소"
     },
     "22": {
       "supplementExempt": true,
