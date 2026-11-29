@@ -10,6 +10,9 @@
  .jk-blog-route figure img{display:block;max-width:100%;max-height:460px;margin-inline:auto;border-radius:9px;object-fit:contain}
  .jk-blog-route figcaption,.jk-blog-route .jk-blog-route-note{display:block;margin-top:8px;font-size:14px;line-height:1.5}
  .jk-blog-route .jk-blog-map-photo{display:block;width:140px;max-height:120px;object-fit:contain;margin-top:6px}
+ .jk-blog-route .jk-blog-pin{background:#ffbd63;border:2px solid #78470a;border-radius:50%;color:#472800;font-weight:700;text-align:center;line-height:20px}
+ .jk-blog-route-choice{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+ .jk-blog-route-choice select{padding:6px 10px;font:inherit;border:1px solid #d8c6a6;border-radius:6px}
  `;
  document.head.append(style);
  let dataRequest,leafletRequest,observer,map;
@@ -38,12 +41,14 @@
    const popup=node('div'),img=node('img');
    img.src=pin.src;img.alt=pin.caption;img.className='jk-blog-map-photo';
    popup.append(node('strong',pin.caption),img);
-   L.circleMarker(pin.point,{radius:7,color:'#78470a',weight:2,fillColor:'#ffbd63',fillOpacity:1})
-    .addTo(map).bindTooltip(pin.caption).bindPopup(popup);
+   const marker=pin.number
+    ? L.marker(pin.point,{icon:L.divIcon({className:'jk-blog-pin',html:String(Number(pin.number)),iconSize:[24,24],iconAnchor:[12,12]})})
+    : L.circleMarker(pin.point,{radius:7,color:'#78470a',weight:2,fillColor:'#ffbd63',fillOpacity:1});
+   marker.addTo(map).bindTooltip(pin.caption).bindPopup(popup);
   }
  }
- function addRoute(section,route,post){
-  section.append(node('h3',route.image?'산행 코스 개략도':'GPS 산행 지도'));
+ function addRoute(section,route,post,showHeading=true){
+  if(showHeading)section.append(node('h3',route.image?'산행 코스 개략도':'GPS 산행 지도'));
   if(route.image){
    const figure=node('figure'),img=node('img'),caption=node('figcaption',route.note);
    img.src=route.image;img.loading='lazy';img.alt='중계소 부근에서 가야봉 정상까지의 왕복 동선';
@@ -61,18 +66,38 @@
   source.className='jk-blog-route-note';source.href=route.source;source.target='_blank';source.rel='noopener noreferrer';
   section.append(source);
   const show=()=>draw(canvas,route,pins).catch(()=>{
+   if(!canvas.isConnected)return;
    canvas.remove();
    const notice=node('span','지도를 불러오지 못했습니다. GPS 원본 기록에서 경로를 볼 수 있습니다.');
    notice.className='jk-blog-route-note';section.insertBefore(notice,source);
   });
   if(!('IntersectionObserver' in window)){void show();return;}
-  observer=new IntersectionObserver(entries=>{
-   if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();void show();}
+  const watcher=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){watcher.disconnect();void show();}
   },{rootMargin:'240px'});
-  observer.observe(canvas);
+  observer=watcher;watcher.observe(canvas);
+ }
+ function clearMap(){
+  observer?.disconnect();observer=null;map?.remove();map=null;
+ }
+ function addRouteChoices(section,tracks,post){
+  const label=node('label','지도 날짜'),select=node('select'),panel=node('div');
+  label.className='jk-blog-route-choice';
+  for(const track of tracks){
+   const option=node('option',track.label||track.date);
+   option.value=track.date;select.append(option);
+  }
+  label.append(select);section.append(node('h3','GPS 산행 지도'),label,panel);
+  select.value=post.hikeDate;
+  function showSelected(){
+   const track=tracks.find(item=>item.date===select.value);
+   clearMap();panel.replaceChildren();addRoute(panel,track,post,false);
+  }
+  select.addEventListener('change',showSelected);
+  showSelected();
  }
  window.JKBlogRoute={
-  clear(){observer?.disconnect();observer=null;map?.remove();map=null;},
+  clear:clearMap,
   insert(post,body){
    if(!post.hikeDate||body.querySelector('.jk-blog-route'))return;
    const section=node('section');section.className='jk-blog-route';section.hidden=true;body.append(section);
@@ -82,8 +107,12 @@
    });
    dataRequest.then(routes=>{
     const route=routes[post.id];
-    if(!section.isConnected||section.closest('#article-view')?.classList.contains('hidden')||route?.date!==post.hikeDate){section.remove();return;}
-    section.hidden=false;addRoute(section,route,post);
+    const tracks=route?.tracks;
+    const matches=tracks?tracks.some(track=>track.date===post.hikeDate):route?.date===post.hikeDate;
+    if(!section.isConnected||section.closest('#article-view')?.classList.contains('hidden')||!matches){section.remove();return;}
+    section.hidden=false;
+    if(tracks)addRouteChoices(section,tracks,post);
+    else addRoute(section,route,post);
     if(new URLSearchParams(location.search).get('view')==='gps'){
      const header=document.getElementById('ux-navigation');
      section.style.scrollMarginTop=((header?.getBoundingClientRect().height||0)+12)+'px';
