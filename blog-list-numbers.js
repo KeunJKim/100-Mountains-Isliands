@@ -2,6 +2,7 @@
 (()=>{
  'use strict';
  let entries=[];
+ const linkedCourseTitles={'m-5':'가지산·문복산','m-58':'신불산·간월산'};
  const key=s=>String(s||'').normalize('NFKC').replace(/[\s·.,｜|★]/g,'').toLowerCase();
  const stem=s=>key(String(s||'').replace(/\([^)]*\)/g,''));
  const api={
@@ -29,7 +30,7 @@
   formatPost(post,refs){
    if(!refs.length)return post;
    const description=api.title(post.title,refs).replace(/^\[[^\]]+\]\s*/,'').replace(/^★\s*/,'');
-   const name=post.place==='신불산·간월산'&&refs[0].id==='m-58'?post.place:refs.map(ref=>ref.name).join('·');
+   const name=linkedCourseTitles[refs[0].id]===post.place?post.place:refs.map(ref=>ref.name).join('·');
    const title=api.title(name,refs);
    const body=description&&description!==name&&description!==post.body.split('\n')[0]
     ?description+'\n\n'+post.body:post.body;
