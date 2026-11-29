@@ -231,8 +231,10 @@
       "weather": "",
       "notes": "",
       "blogUrl": "",
-      "updatedAt": "2026-11-29T08:24:04.042Z",
-      "start": "경주국립공원삼릉탐방지원센터"
+      "updatedAt": "2026-11-29T08:24:06.294Z",
+      "start": "경주국립공원삼릉탐방지원센터",
+      "distanceKm": 8.19,
+      "duration": "4시간 31분 40초"
     },
     "22": {
       "supplementExempt": true,
