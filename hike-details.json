@@ -165,6 +165,21 @@
       "blogUrl": "",
       "updatedAt": "2026-11-29T07:08:59.695Z"
     },
+    "13": {
+      "hikeDate": "2022-04-10",
+      "route": "구봉산 제1주차장 -> 상야명 마을회관 -> 제1봉 -> 제2봉 -> 제3봉 -> 제4봉 -> 구름다리 -> 제5봉 -> 제6봉 -> 제7봉 -> 제8봉 -> 돈내미재 -> 구봉산정상 -> 바람재 -> 시내산교회 -> 제1주차장",
+      "distanceKm": "",
+      "duration": "",
+      "summitElevationM": 1002,
+      "elevationGainM": "",
+      "start": "구봉산 제1주차장",
+      "parking": "구봉산 제1주차장, 제2주차장",
+      "difficulty": "어려움",
+      "weather": "",
+      "notes": "",
+      "blogUrl": "",
+      "updatedAt": "2026-11-29T07:23:26.401Z"
+    },
     "22": {
       "supplementExempt": true,
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
