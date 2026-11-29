@@ -264,6 +264,19 @@
       "blogUrl": "",
       "updatedAt": "2026-11-29T08:44:21.379Z"
     },
+    "20": {
+      "hikeDate": "2021-11-05",
+      "route": "내장산국립공원 제2주차장 -> 내장사 -> 원적암 -> 불출봉 -> 망해봉 -> 연지봉 -> 까치봉 -> 신선봉정상 -> 문필봉 -> 내장사 -> 제2주차장",
+      "summitElevationM": 763,
+      "elevationGainM": "",
+      "start": "내장산국립공원 제2주차장",
+      "parking": "내장산국립공원 제2주차장",
+      "difficulty": "어려움",
+      "weather": "",
+      "notes": "",
+      "blogUrl": "",
+      "updatedAt": "2026-11-29T08:54:13.765Z"
+    },
     "22": {
       "supplementExempt": true,
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
