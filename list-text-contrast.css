@@ -1,0 +1,39 @@
+.jk-list-contrast {
+  --list-heading: #1c3a30;
+  --list-ink: #252b23;
+  --list-secondary: #404a3b;
+  --list-accent: #674524;
+  --list-link: #103e54;
+}
+
+.jk-list-contrast :is(h1, .stats .stat strong, .jk-place-heading strong, .jk-place-heading h2,
+  #alps-records h3, #list .card h3, #overseas-list h2,
+  dialog#details :is(h2, h3, h4), dialog#detail :is(h2, h3, h4), .jk-list-hike-dialog :is(h2, h3, h4)) {
+  color: var(--list-heading) !important;
+}
+.jk-list-contrast :is(.head p, .intro p, .hero p, header .summary, .stats .stat > span, .hint, .source-note,
+  .ux-card-hint, .empty, .foot, .jk-season-note, .jk-season-tools output, #alps-count, #overseas-count),
+.jk-list-contrast :is(#cards, #island-cards, #alps-records, #list, #overseas-list)
+  :is(small, .jk-place-meta, .jk-guide-intro, .jk-list-extra, .jk-alps-intro, .jk-other-meta, .jk-other-intro, .trek-copy p),
+.jk-list-contrast :is(dialog#details, dialog#detail, .jk-list-hike-dialog)
+  :is(.jk-guide-detail p, .jk-guide-detail small, .ux-record-panel > p, .ux-help, .ux-empty, .visit .muted,
+      .hike-stats span, .leaflet-control-attribution, #detail-list dt, .ux-info dt) {
+  color: var(--list-secondary) !important;
+}
+.jk-list-contrast :is(.controls, .toolbar, .jk-season-tools) :is(input, select),
+.jk-list-contrast :is(dialog#details, dialog#detail, .jk-list-hike-dialog)
+  :is(#detail-list dd, .ux-info dd, .hike-stats strong, .course-steps) {
+  color: var(--list-ink) !important;
+}
+.jk-list-contrast :is(.controls, .toolbar, .jk-season-tools) input::placeholder {
+  color: var(--list-secondary) !important;
+  opacity: 1;
+}
+.jk-list-contrast :is(.eyebrow, #cards .id, #island-cards .ux-id, #list .jk-other-no) {
+  color: var(--list-accent) !important;
+}
+.jk-list-contrast :is(.hint, .source-note) a,
+.jk-list-contrast :is(dialog#details, dialog#detail, .jk-list-hike-dialog)
+  :is(.jk-guide-detail a, .hike-links a, .ux-info dd a) {
+  color: var(--list-link) !important;
+}

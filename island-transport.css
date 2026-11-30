@@ -11,11 +11,11 @@
   border: 1px solid #c6d4c7;
   border-radius: 12px;
   background: #f4f7ef;
-  color: #344a36;
+  color: #23342d;
   font-weight: 700;
 }
-.jk-island-transport h3 { margin: 0 0 10px; color: #2c4e42; }
-.jk-island-transport h4 { margin: 0 0 6px; color: #2c4e42; }
+.jk-island-transport h3 { margin: 0 0 10px; }
+.jk-island-transport h4 { margin: 0 0 6px; }
 .jk-island-transport dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -35,12 +35,15 @@
   background: #fcfdf9;
 }
 .jk-island-transport dl > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.jk-island-transport dt { font-size: .88em; color: #4c6558; }
+.jk-island-transport dt { font-size: .88em; }
 .jk-island-transport dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
-.jk-island-transport a { color: #20576b; text-underline-offset: 3px; }
+.detail .jk-island-transport dt { color: #2f402b !important; }
+.detail .jk-island-transport dd { color: #252b23 !important; }
+.jk-island-transport a { color: #103e54; text-underline-offset: 3px; }
 .jk-ferry-route + .jk-ferry-route { margin-top: 14px; padding-top: 12px; border-top: 1px solid #c6d4c7; }
 .jk-ferry-note { margin: 5px 0; font-size: .87em; line-height: 1.55; }
 .jk-ferry-links { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: 6px; font-size: .87em; }
+.detail .jk-island-transport .jk-ferry-note { color: #23342d !important; }
 @media (max-width: 680px) {
   .jk-island-transport dl { grid-template-columns: minmax(0, 1fr); }
 }
