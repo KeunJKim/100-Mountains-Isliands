@@ -90,7 +90,7 @@ function loadHwangmaesanMap(container, routes, points) {
  leafletReady.then(L => {
    if (!container.isConnected || !container.offsetWidth || !L) return;
    container.replaceChildren();
-   const map = L.map(container,{scrollWheelZoom:false});
+   const map = L.map(container,{scrollWheelZoom:true});
    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
      maxZoom:19,attribution:'&copy; OpenStreetMap contributors'
    }).addTo(map);
