@@ -165,6 +165,30 @@ function updateMapButtons(box){
   if(button.textContent!==text)button.textContent=text;
  }
 }
+const visitOrigins=new WeakMap();
+function groupDatedVisits(box){
+ const parent=box.parentElement;
+ if(!parent.matches('dialog'))return;
+ const cards=new Map([...box.querySelectorAll('.ux-date-record')].map(card=>[card.dataset.hikeDate,card]));
+ for(const visit of parent.querySelectorAll('.visit')){
+  const date=visitDate(visit),card=date&&cards.get(date);
+  if(!card||card.contains(visit))continue;
+  let content=card.querySelector(':scope > .ux-date-content');
+  if(!content){content=el('div',null,'ux-date-content');card.append(content);}
+  const origin=document.createComment('산행 기록의 원래 위치');
+  visit.before(origin);
+  visitOrigins.set(visit,origin);
+  content.append(visit);
+ }
+}
+function releaseDatedVisits(box,restore){
+ for(const visit of box.querySelectorAll('.ux-date-content > .visit')){
+  const origin=visitOrigins.get(visit);
+  if(restore&&origin?.isConnected)origin.replaceWith(visit);
+  else origin?.remove();
+  visitOrigins.delete(visit);
+ }
+}
 function summaryCard(box,kind,rec,values){
  const date=values.hikeDate,card=el('section',null,'ux-date-record'),dl=el('dl',null,'ux-info');
  card.dataset.hikeDate=date;
@@ -218,12 +242,14 @@ function showRecordDates(box,cards){
 function renderSummary(box,kind,rec,values=summaryValues(box,kind,rec)){
  box.dataset.summaryFingerprint=JSON.stringify(values);
  const heading=el('h3','나의 상세 산행 정보');
+ releaseDatedVisits(box,true);
  box.replaceChildren(heading);
  if(!rec.listDetail)box.append(el('p','기존 BAC 인증일과 인증지 정보는 그대로 보존합니다. 아래 정보에서 추가·수정하거나 날짜별 산행 기록을 삭제·복원할 수 있습니다.'));
  renderReference(box,values[0]);
  const cards=values.map(value=>summaryCard(box,kind,rec,value));
  showRecordDates(box,cards);
  box.append(...cards);
+ groupDatedVisits(box);
  updateMapButtons(box);
  if(values[0].hikeDate&&!rec.summaryDate){
   const add=el('button','다른 날짜의 산행 정보 추가','ux-edit-btn');add.type='button';
@@ -364,6 +390,7 @@ function renderForm(box,kind,rec,selectedDate){
    save.disabled=false;cancel.textContent='상세 정보 보기';notice.scrollIntoView({block:'nearest',behavior:'smooth'});
   }catch(error){status(notice,`저장하지 못했습니다: ${error.message}`,true);save.disabled=false}
  });
+ releaseDatedVisits(box,true);
  box.replaceChildren(form);dateInput.focus();if(selectedDate&&!rec.listDetail)openGpsAlongsideEditor(form,box);
 }
 const activePanels=new Map();
@@ -377,8 +404,16 @@ const css=el('style');css.textContent='.ux-reference-info{margin:12px 0;padding:
 function show(kind,rec,parent){
  if(!rec||!parent)return;
  parent.dataset.galleryAlbum=albumOf(kind,rec);
- const previous=activePanels.get(parent);previous?.observer.disconnect();const observer=new MutationObserver(()=>{applyVisibility(parent,kind,rec);const panel=parent.querySelector('.ux-record-panel');if(!panel||panel.querySelector('form')||!panel.dataset.summaryFingerprint)return;const values=summaryValues(panel,kind,rec);if(panel.dataset.summaryFingerprint!==JSON.stringify(values))renderSummary(panel,kind,rec,values);else updateMapButtons(panel);});observer.observe(parent,{childList:true,subtree:true});activePanels.set(parent,{kind,rec,observer});
- for(const n of parent.querySelectorAll('.ux-record-panel'))n.remove();
+ activePanels.get(parent)?.observer.disconnect();
+ for(const n of parent.querySelectorAll('.ux-record-panel')){releaseDatedVisits(n,false);n.remove();}
+ const observer=new MutationObserver(()=>{
+  applyVisibility(parent,kind,rec);
+  if(!box.isConnected||box.querySelector('form')||!box.dataset.summaryFingerprint)return;
+  const values=summaryValues(box,kind,rec);
+  if(box.dataset.summaryFingerprint!==JSON.stringify(values))renderSummary(box,kind,rec,values);
+  else{groupDatedVisits(box);updateMapButtons(box);}
+ });
+ observer.observe(parent,{childList:true,subtree:true});activePanels.set(parent,{kind,rec,observer});
  const box=el('section','산행 정보를 불러오는 중입니다.','ux-record-panel');
  box.setAttribute('aria-label','산행 정보 추가와 수정');
  const head=parent.querySelector('.dhead');
@@ -390,6 +425,8 @@ const summaryStyle=el('style');summaryStyle.textContent=`
  .ux-record-panel .ux-date-record>h4{margin:8px 0 0;color:inherit;font-size:16px;scroll-margin-top:76px}
  dialog .ux-record-panel .ux-date-record>h4{font-size:18px;line-height:1.5}
  .ux-date-record>.ux-actions{align-items:center}
+ .ux-date-content>.visit>h3:first-child{display:none}
+ .ux-date-content>.visit:first-child{border-top:0;padding-top:0!important}
  .ux-date-record .ux-date-map-button{align-self:center;border:1px solid #9bc0d0;border-radius:25px;background:#295570;color:#f8fcff;padding:7px 12px;min-height:34px;cursor:pointer;font:inherit;font-weight:700}
  .ux-date-record .ux-date-map-button:disabled{background:#f0e8db;color:#625a4c;border-color:#cdc1ab;cursor:default}
  dialog .visit :is(.hike-map,.tranggle-gps-map,.shealth-reference img,.tranggle-reference img){scroll-margin-top:76px}
