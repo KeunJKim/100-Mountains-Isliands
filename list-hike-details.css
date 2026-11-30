@@ -1,0 +1,35 @@
+.jk-list-hike-dialog {
+  box-sizing: border-box;
+  width: min(1040px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  padding: clamp(14px, 2.5vw, 24px);
+  border: 1px solid #c3ad89;
+  border-radius: 14px;
+  background: #fffdf8;
+  color: #34452f;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.jk-list-hike-dialog::backdrop { background: rgb(33 31 26 / 62%); }
+.jk-list-hike-dialog > header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.jk-list-hike-dialog > header h2 { margin: 0; line-height: 1.45; }
+.jk-list-hike-close {
+  flex: none;
+  border: 1px solid #a48a61;
+  border-radius: 9px;
+  padding: 7px 12px;
+  background: #f4e8cd;
+  color: #29462a;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.jk-list-hike-dialog .ux-actions { flex-wrap: wrap; }

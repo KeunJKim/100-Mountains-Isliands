@@ -138,7 +138,7 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target))close();});doc
 (()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/map-record-controls.js?v=20261120-mapcourse1';document.head.append(s);})();
 
 /* 목록 하단의 실제 산행 코스 바로가기 */
-(()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/list-course-actions.js?v=20261129-alps-detail';document.head.append(s);})();
+(()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/list-course-actions.js?v=20261130-list-details';document.head.append(s);})();
 
 /* 공통 머리말·중복 이동 메뉴·통계 설명 */
 (()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/navigation-cleanup.js?v=20261129-sticky-detail';document.head.append(s);})();

@@ -44,16 +44,17 @@
   if(page==='overseas-trekking.html'){const copy=card.querySelector('.trek-copy');if(copy&&!copy.querySelector('.jk-overseas-heading')){const title=copy.querySelector(':scope>h2'),meta=copy.querySelector(':scope>small');if(title&&meta){const heading=document.createElement('span');heading.className='jk-overseas-heading';copy.prepend(heading);heading.append(title,meta);}}}
   let row=card.querySelector(':scope>.jk-list-course-row');if(!row){row=document.createElement('span');row.className='jk-list-course-row';card.append(row);}
   let action=row.querySelector('.jk-list-course-action');if(!action){action=document.createElement('span');action.className='jk-list-course-action';action.setAttribute('role','link');action.tabIndex=0;row.prepend(action);}
-  const href=destination(card),text=href?'산행 실제코스 →':'산행 실제코스 · 미등록';
+  const href=destination(card),hasDetails=window.JKListHikes?.has(card);
+  const text=hasDetails?(window.JKListHikes.hasCourse(card,href)?'산행 실제코스 →':'산행 정보 보기 →'):href?'산행 실제코스 →':'산행 실제코스 · 미등록';
   if(action.textContent!==text)action.textContent=text;
-  action.dataset.courseHref=href||'';action.setAttribute('aria-disabled',String(!href));
-  action.title=href?'이 산행의 코스와 GPS 경로 보기':'연결된 실제 코스 자료가 아직 없습니다.';
+  action.dataset.courseHref=href||'';action.setAttribute('aria-disabled',String(!href&&!hasDetails));
+  action.title=hasDetails?'이 날짜의 산행 정보 보기':href?'이 산행의 코스와 GPS 경로 보기':'연결된 실제 코스 자료가 아직 없습니다.';
   if(page==='yeongnam-alps.html'){
    // Keep the canonical link for asynchronous GPS recovery; expose only the course action.
    const detail=card.querySelector(':scope>a.btn');
    if(detail){
     detail.classList.toggle('jk-alps-duplicate-record',!!href);
-    action.hidden=!href;
+    action.hidden=!href&&!hasDetails;
     const title=card.querySelector('.jk-alps-heading h3');
     if(title?.firstChild){
      let titleLink=title.querySelector('.jk-alps-title-link');
@@ -72,7 +73,7 @@
   const tags=card.querySelector('.jk-season-tags');if(tags&&tags.parentElement!==row)row.append(tags);
   if(card.lastElementChild!==row)card.append(row);
  }}
- function activate(e){const action=e.target.closest('.jk-list-course-action');if(!action)return; e.preventDefault();e.stopImmediatePropagation();const href=action.dataset.courseHref;if(href)location.href=href;}
+ function activate(e){const action=e.target.closest('.jk-list-course-action');if(!action)return; e.preventDefault();e.stopImmediatePropagation();const card=action.closest(selector);if(card&&window.JKListHikes?.has(card)){window.JKListHikes.open(card);return;}const href=action.dataset.courseHref;if(href)location.href=href;}
  document.addEventListener('click',activate,true);
  if(page==='yeongnam-alps.html')document.getElementById('alps-records').addEventListener('click',e=>{
   if(e.defaultPrevented||e.target.closest('a,button,[role="link"],input,select,textarea,label')||!window.getSelection()?.isCollapsed)return;
