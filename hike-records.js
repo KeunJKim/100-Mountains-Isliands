@@ -453,6 +453,7 @@ function show(kind,rec,parent,selectedDate){
 }
 const summaryStyle=el('style');summaryStyle.textContent=`
  .ux-date-record+.ux-date-record{margin-top:16px;padding-top:12px;border-top:1px solid #dfd2be}
+ dialog .ux-date-record+.ux-date-record{border-top-color:#2e6eab}
  .ux-record-panel .ux-date-record>h4{margin:8px 0 0;color:inherit;font-size:16px;scroll-margin-top:76px}
  dialog .ux-record-panel .ux-date-record>h4{font-size:18px;line-height:1.5}
  .ux-date-record>.ux-actions{align-items:center}
