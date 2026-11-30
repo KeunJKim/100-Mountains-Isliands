@@ -1,6 +1,7 @@
 (() => {'use strict';
 const names=['전체','가지산','운문산','천황산','재약산','간월산','신불산','영축산','고헌산','문복산','연계 산행'];
 const list=document.getElementById('alps-records'),search=document.getElementById('alps-search'),sort=document.getElementById('alps-sort'),count=document.getElementById('alps-count'),filters=document.getElementById('summit-filters');let selected='전체',records=[],summitCovers={};
+const nationalDates = new Map();
 const coverStyle=document.createElement('style');coverStyle.textContent='.jk-alps-cover-row{display:flex;align-items:center;gap:9px;margin:5px 0;min-width:0}.jk-alps-cover-row .jk-alps-intro{flex:1;min-width:0;margin:0!important}.jk-alps-summit-cover{display:block;flex:0 0 76px;width:76px!important;height:64px!important;max-width:76px!important;object-fit:contain;background:#f5efdf;border:1px solid #dac9ae;border-radius:6px;box-sizing:border-box}';document.head.append(coverStyle);
 const el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
 // 산 소개는 실제 방문일의 날씨·완등 여부를 뜻하지 않습니다.
@@ -27,12 +28,133 @@ function introFor(r){const key=(r.summits||[]).join('·');if(introductions[key])
 // 정상 고도: alps-summit-elevations.json의 출처 기준이며 GPS 최고 고도와 구분합니다.
 const summitElevations={"가지산":1241,"운문산":1188,"천황산":1189,"재약산":1108,"간월산":1069,"신불산":1159,"영축산":1081,"고헌산":1034,"문복산":1015,"능동산":983,"배내봉":966};
 function elevationFor(r){const names=[...new Set([...(r.summits||[]),...Object.keys(summitElevations).filter(name=>r.title.includes(name))])].filter(name=>summitElevations[name]);return names.map(name=>(names.length>1?name+' ':'')+summitElevations[name].toLocaleString('ko-KR')+'m').join(' · ');}
-function matchesSummit(record) {
-  if (selected === '전체') return true;
-  if (selected === '연계 산행') return record.summits.length !== 1;
-  return record.summits.includes(selected);
+const linkedMountains = new Map([['가지산',5],['신불산',58],['재약산',73]]);
+const routeName = record => {
+  if (record.summits.length) return record.summits.join('·');
+  return record.title.includes('능동산') ? '능동산' : record.title.includes('배내봉') ? '배내봉' : record.title;
+};
+function groupedRecords() {
+  const groups = new Map();
+  function add(name, record) {
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(record);
+  }
+  for (const record of records) {
+    if (selected === '연계 산행') {
+      if (record.summits.length !== 1) add(routeName(record),record);
+    } else if (record.summits.length) {
+      for (const name of record.summits) if (selected === '전체' || selected === name) add(name,record);
+    } else if (selected === '전체') add(routeName(record),record);
+  }
+  if (selected !== '연계 산행') {
+    for (const [name, dates] of nationalDates) {
+      const group = groups.get(name);
+      if (!group) continue;
+      const mountain = linkedMountains.get(name);
+      const days = new Set(group.map(record => record.date));
+      for (const date of dates) if (!days.has(date)) {
+        add(name,{id:mountain+'-'+date,title:name,date,mountain,
+          summits:[name],region:group[0].region,url:'mountains.html?mountain='+mountain});
+      }
+    }
+  }
+  return groups;
 }
-function render(){for(const b of filters.children)b.setAttribute('aria-pressed',String(b.textContent===selected));const q=search.value.trim();let shown=records.filter(r=>matchesSummit(r)&&(!q||(window.JKDestinationSearch?window.JKDestinationSearch.matches(r,q,'alps'):(r.title+' '+r.date).includes(q))));shown.sort((a,b)=>(sort.value==='old'?1:-1)*a.date.localeCompare(b.date));list.replaceChildren();for(const r of shown){const card=el('article');card.className='record';card.append(el('small',r.date+(r.kind==='photo'?' · 사진 기록':'')),el('h3',r.title),el('p',r.region.replace('대한민국 ','')));const elevationText=elevationFor(r);if(elevationText){const elevation=el('span','정상 '+elevationText);elevation.className='jk-alps-elevation';elevation.title='정상 고도 · 관광 안내 기준, GPS 최고 고도와 구분';card.querySelector('h3').append(elevation);}const intro=el('p',introFor(r));intro.className='jk-alps-intro';intro.setAttribute('aria-label','산 소개');const cover=summitCovers[r.id];if(cover){const body=el('div'),img=el('img');body.className='jk-alps-cover-row';img.className='jk-alps-summit-cover jk-photo-protected';img.src=cover.src;img.alt=cover.alt;img.title='장소 대표 사진 · '+(cover.date||'촬영일 미등록');img.loading='lazy';img.width=76;img.height=64;img.draggable=false;img.onerror=()=>img.remove();body.append(intro,img);card.append(body);}else card.append(intro);const detail=el('a',r.kind==='photo'?'사진·기록 보기':'산행 지도·기록');detail.className='btn';detail.href=r.url;const source=el('a','램블러 원본 ↗');source.className='btn';source.href=r.source;source.target='_blank';source.rel='noopener';card.append(detail);if(r.source)card.append(source);else card.append(el('p','사진 기록 · GPS 원본 미보충'));window.JKListHikes?.bind(card,'alps',r);list.append(card);}count.textContent=shown.length+'건 / 전체 '+records.length+'건';document.getElementById('alps-empty').hidden=shown.length>0;}
-for(const name of names){const b=el('button',name);b.type='button';b.addEventListener('click',()=>{selected=name;render();});filters.append(b);}search.addEventListener('input',render);sort.addEventListener('change',render);
-Promise.all([fetch('yeongnam-alps.json?v=20261112').then(r=>{if(!r.ok)throw Error();return r.json();}),fetch('summit-covers.json?v=20261124').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([data,covers])=>{records=data;summitCovers=covers.alps||{};render();}).catch(()=>{count.textContent='기록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';});
+const dateText = date => date.replaceAll('-','.');
+function groupCard(name, group, matches) {
+  const latest = matches[0];
+  const dates = [...new Set(group.map(record=>record.date))];
+  const regions = [...new Set(group.map(record=>record.region.replace('대한민국 ','')))];
+  const summary = introductions[name] || introFor(latest);
+  const card = el('article');
+  card.className = 'record';
+  const title = el('h3'), open = el('button',name);
+  open.type = 'button';
+  open.className = 'jk-alps-title';
+  open.onclick = () => window.JKListHikes.open(card);
+  title.append(open);
+  const height = summitElevations[name] ? summitElevations[name].toLocaleString('ko-KR')+'m' :
+    elevationFor({summits:name.split('·'),title:name});
+  if (height) {
+    const elevation = el('span','정상 '+height);
+    elevation.className = 'jk-alps-elevation';
+    title.append(elevation);
+  }
+  card.append(title,el('small','산행기록 '+dates.length+'회 · 최근 '+dateText(group[0].date)),el('p',regions.join(' · ')));
+  const body = el('div'), intro = el('p',summary);
+  body.className = 'jk-alps-cover-row';
+  intro.className = 'jk-alps-intro';
+  body.append(intro);
+  const cover = summitCovers.named?.[name] || summitCovers.alps?.[latest.id];
+  if (cover) {
+    const image = el('img');
+    image.className = 'jk-alps-summit-cover jk-photo-protected';
+    image.src = cover.src;
+    image.alt = cover.alt;
+    image.loading = 'lazy';
+    image.width = 76;
+    image.height = 64;
+    image.draggable = false;
+    image.onerror = () => image.remove();
+    body.append(image);
+  }
+  card.append(body);
+  const searchable = el('span',group.map(record=>searchText(record,name)).join(' '));
+  searchable.hidden = true;
+  card.append(searchable);
+  const mountain = selected === '연계 산행' ? undefined : linkedMountains.get(name);
+  window.JKListHikes.bind(card,'alps',latest,{
+    name,records:group,summary,mountain,storageNo:'summit-'+name,
+    selectedDate:search.value.trim() && matches.length===1 ? latest.date : ''
+  });
+  card.addEventListener('click',event=>{
+    if (!event.target.closest('a,button,[role="link"]') && window.getSelection()?.isCollapsed) open.click();
+  });
+  return card;
+}
+function searchText(record,name) {
+  const data = {...record,name};
+  return window.JKDestinationSearch?.info(data,'alps').text ||
+    [name,record.title,record.date,record.region].join(' ');
+}
+function render() {
+  for (const button of filters.children) button.setAttribute('aria-pressed',String(button.textContent===selected));
+  const query = search.value.trim(), recentFirst = (a,b) => b.date.localeCompare(a.date);
+  const groups = [];
+  for (const [name,group] of groupedRecords()) {
+    group.sort(recentFirst);
+    const matches = query ? group.filter(record=>window.JKDestinationSearch ?
+      window.JKDestinationSearch.matches({...record,name},query,'alps') : searchText(record,name).includes(query)) : group;
+    if (matches.length) groups.push({name,group,matches});
+  }
+  const matchingDate = ({matches})=>sort.value==='old' ? matches.at(-1).date : matches[0].date;
+  const direction = sort.value==='old' ? 1 : -1;
+  groups.sort((a,b)=>direction*matchingDate(a).localeCompare(matchingDate(b)) || a.name.localeCompare(b.name,'ko'));
+  list.replaceChildren(...groups.map(({name,group,matches})=>groupCard(name,group,matches)));
+  count.textContent = groups.length+'곳 · 전체 산행 기록 '+records.length+'건';
+  document.getElementById('alps-empty').hidden = groups.length>0;
+}
+for (const name of names) {
+  const button = el('button',name);
+  button.type = 'button';
+  button.addEventListener('click',()=>{selected=name;render();});
+  filters.append(button);
+}
+search.addEventListener('input',render);
+sort.addEventListener('change',render);
+Promise.all([
+  fetch('yeongnam-alps.json?v=20261112').then(response=>{if(!response.ok)throw Error();return response.json();}),
+  fetch('summit-covers.json?v=20261124').then(response=>response.ok?response.json():{}).catch(()=>({}))
+]).then(([data,covers])=>{
+  records=data;
+  summitCovers=covers;
+  render();
+  return window.JKListHikes.mountainCatalog().then(async catalog=>{
+    await Promise.all([...linkedMountains].map(async ([name,no])=>{
+      const mountain=catalog.find(item=>item.no===no);
+      if (mountain) nationalDates.set(name,await window.HikeRecords.dates('mountains',mountain));
+    }));
+    render();
+  }).catch(()=>{});
+}).catch(()=>{count.textContent='기록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';});
 })();

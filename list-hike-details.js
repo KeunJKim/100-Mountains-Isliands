@@ -10,6 +10,10 @@ const fetchOnce=(path,read)=>{
 };
 const json=path=>fetchOnce(path,r=>r.json());
 const page=path=>fetchOnce(path,async r=>new DOMParser().parseFromString(await r.text(),'text/html'));
+const mountainCatalog=()=>fetchOnce('mountains.html',async r=>{
+ const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+ return JSON.parse(doc.getElementById('mountain-data').textContent);
+});
 const gpsPath=u=>u&&/^(?:gpx-[\w-]+|yeongchuksan-\d{8}|tranggle-records)\.html$/.test(u.pathname.split('/').pop());
 const datePattern=/^\d{4}-\d{2}-\d{2}$/;
 function local(value){
@@ -32,7 +36,8 @@ function publishedVisit(post){
 const isPost=(kind,data)=>kind==='overseas'||(kind==='other'&&data.category==='other'&&!data.url);
 const recordDate=(kind,data)=>(isPost(kind,data)?data.hikeDate:data.date)||'';
 const placeKey=value=>String(value||'').normalize('NFKC').trim().replace(/\s+/g,' ');
-async function relatedEntries(card,{kind,data}){
+async function relatedEntries(card,{kind,data,group}){
+ if(group)return group.records;
  if(!datePattern.test(recordDate(kind,data)))return [data];
  if(kind==='alps'){
   if(data.summits?.length!==1)return [data];
@@ -64,26 +69,46 @@ async function gpsRecord(url,data){
 async function sourceVisit(kind,data){
  const post=isPost(kind,data),date=recordDate(kind,data),storageNo=(post?'post-':'')+data.id;
  const href=local(post?data.related:data.filename||data.url);
+ const sourceUrls=typeof data.source==='string'&&data.source.startsWith('https://')?[data.source]:[];
+ if(kind==='alps'&&Number.isInteger(data.mountain)&&href){
+  href.searchParams.set('returnTo','alps');
+  href.searchParams.set('date',date);
+  const mountain=(await mountainCatalog().catch(()=>[])).find(item=>item.no===data.mountain);
+  const values=mountain?await window.HikeRecords.read('mountains',mountain,date):{};
+  const editUrl=href.href,gpsUrls=[];
+  if(href.searchParams.has('record')){
+   href.searchParams.set('section','course');
+   gpsUrls.push(href.href);
+  }
+  return {...values,date,storageNo,sourceUrls,editUrl,albumId:'m-'+data.mountain,gpsUrls};
+ }
  if(gpsPath(href)&&kind==='alps')href.searchParams.set('returnTo','alps');
  const gpsUrls=gpsPath(href)?[href.href]:[];
  if(post)return {...publishedVisit(data),storageNo,gpsUrls,postId:data.id};
  const stats=await gpsRecord(href,data);
  const recordKey=String(data.id).replace(/^ramblr-/,''),albumId=data.albumId||href?.searchParams.get('album')||(/^\d+$/.test(recordKey)?'o-'+recordKey:'');
- return {...visit(stats,date),storageNo,gpsUrls,albumId};
+ const photoAlbumId=data.kind==='photo'||Array.isArray(data.photos)?albumId:'';
+ return {...visit(stats,date),storageNo,gpsUrls,albumId,photoAlbumId,sourceUrls};
 }
 async function assemble(card,entry){
- const {kind,data}=entry,records=await relatedEntries(card,entry);
+ const {kind,data,group}=entry,records=await relatedEntries(card,entry);
  const dated=new Map();
  for(const item of await Promise.all(records.map(record=>sourceVisit(kind,record)))){
   const existing=dated.get(item.date);
   if(!existing){dated.set(item.date,item);continue;}
   existing.gpsUrls=[...new Set([...existing.gpsUrls,...item.gpsUrls])];
+  existing.sourceUrls=[...new Set([...(existing.sourceUrls||[]),...(item.sourceUrls||[])])];
   existing.albumId||=item.albumId;
+  existing.photoAlbumId||=item.photoAlbumId;
   existing.postId||=item.postId;
+  existing.editUrl||=item.editUrl;
+  for(const key of ['route','distanceKm','duration','start','parking','elevationGainM']){
+   if(existing[key]==null||existing[key]==='')existing[key]=item[key];
+  }
  }
  const visits=[...dated.values()];
- const details={no:visits[0].storageNo,name:data.place||data.title,visits,listDetail:true,introduction:data.summary||''};
- if(kind==='alps'&&data.summits?.length===1)details.height=alpsSummits[data.summits[0]];
+ const details={no:group?.storageNo||visits[0].storageNo,name:group?.name||data.place||data.title,visits,listDetail:true,introduction:group?.summary||data.summary||'',albumId:group?.albumId};
+ if(kind==='alps')details.height=alpsSummits[group?.name||(data.summits?.length===1?data.summits[0]:'')];
  return details;
 }
 const dialog=make('dialog'),header=make('header'),heading=make('h2'),close=make('button','닫기 ×'),status=make('p');
@@ -94,17 +119,19 @@ let openVersion=0;
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 async function open(card){
  const entry=entries.get(card);if(!entry)return;
- if(entry.kind==='alps'&&Number.isInteger(entry.data.mountain)){
+ const mountain=entry.group?entry.group.mountain:entry.data.mountain;
+ if(entry.kind==='alps'&&Number.isInteger(mountain)){
   const destination=new URL('mountains.html',location.href);
-  destination.searchParams.set('mountain',entry.data.mountain);
+  destination.searchParams.set('mountain',mountain);
   destination.searchParams.set('returnTo','alps');
-  if(datePattern.test(entry.data.date))destination.searchParams.set('date',entry.data.date);
+  const date=entry.group?entry.group.selectedDate:entry.data.date;
+  if(datePattern.test(date))destination.searchParams.set('date',date);
   location.href=destination.href;
   return;
  }
  const version=++openVersion;
  dialog.querySelector('.ux-record-panel')?.remove();
- heading.textContent=entry.data.title||entry.data.place||'산행 상세';
+ heading.textContent=entry.group?.name||entry.data.title||entry.data.place||'산행 상세';
  status.hidden=false;status.textContent='산행 정보를 불러오는 중입니다.';
  if(!dialog.open)dialog.showModal();
  dialog.scrollTop=0;close.focus();
@@ -112,15 +139,17 @@ async function open(card){
   const details=await assemble(card,entry);
   if(version!==openVersion||!dialog.open)return;
   status.hidden=true;
-  window.HikeRecords.show(entry.kind,details,dialog,recordDate(entry.kind,entry.data));
+  window.HikeRecords.show(entry.kind,details,dialog,entry.group?entry.group.selectedDate:recordDate(entry.kind,entry.data));
  }catch(e){if(version===openVersion&&dialog.open)status.textContent=e.message+' 창을 닫고 다시 열어 주세요.';}
 }
 window.JKListHikes={
- bind:(card,kind,data)=>entries.set(card,{kind,data}),
+ bind:(card,kind,data,group)=>entries.set(card,{kind,data,group}),
+ dataFor:card=>entries.get(card)?.data,
+ mountainCatalog,
  has:card=>entries.has(card),
  hasCourse:(card,href)=>{
   const entry=entries.get(card);
-  return Boolean(href||entry?.data.filename||publishedVisit(entry?.data||{}).route);
+  return Boolean(href||entry?.group?.records.some(record=>record.filename||record.mountain||gpsPath(local(record.url))||publishedVisit(record).route)||entry?.data.filename||publishedVisit(entry?.data||{}).route);
  },
  open
 };

@@ -14,11 +14,12 @@ function blogButton(kind,rec,values){
  blogPosts().then(posts=>{
   const category={mountains:'mountain',islands:'island',overseas:'overseas',other:'other',alps:'mountain'}[kind];
   if(!posts){button.textContent='산행 블로그 조회 재시도';button.href='blog.html?filter='+category;button.removeAttribute('aria-disabled');return;}
-  const album=albumOf(kind,rec);
+  const visit=visitOn(kind,rec,values.hikeDate);
+  const album=visit?.editUrl?visit.albumId:albumOf(kind,rec);
   const name=String(rec.name||rec.island||'').normalize('NFKC').replace(/\s/g,'');
   const onDate=p=>p.hikeDate===values.hikeDate;
   let linked;try{const url=new URL(values.blogUrl,location.href);if(url.origin===location.origin&&url.pathname.endsWith('/blog.html')&&url.hash.startsWith('#post-'))linked=posts.find(p=>p.id===decodeURIComponent(url.hash.slice(6))&&onDate(p));}catch{}
-  const postId=visitOn(kind,rec,values.hikeDate)?.postId||rec.postId;
+  const postId=visit?.postId||rec.postId;
   linked||=posts.find(p=>p.id===postId&&(onDate(p)||(!p.hikeDate&&!values.hikeDate)));
   linked||=posts.find(p=>p.category===category&&onDate(p)&&(Array.isArray(p.listIds)?p.listIds.includes(album):String(p.place||'').normalize('NFKC').replace(/\s/g,'').split(/[·,，/]/).includes(name)));
   if(linked){button.href='blog.html#post-'+encodeURIComponent(linked.id);button.textContent='산행 블로그에서 보기 →';button.removeAttribute('aria-disabled');}
@@ -83,7 +84,7 @@ function baseline(kind,rec,date){
  const visit=sourceVisits(kind,rec).find(v=>(v.date||'')===date)||{};
  return {hikeDate:date,route:visit.route||'',distanceKm:visit.distanceKm??'',duration:visit.duration||'',
   summitElevationM:kind==='islands'?'':(rec.height??''),elevationGainM:visit.elevationGainM??'',start:visit.start||'',
-  parking:visit.parking||'',difficulty:'',weather:'',notes:visit.notes||'',blogUrl:visit.blogUrl||''};
+  parking:visit.parking||'',difficulty:visit.difficulty||'',weather:visit.weather||'',notes:visit.notes||'',blogUrl:visit.blogUrl||''};
 }
 function mergeVisitChanges(content,kind,rec,date,changes,isNew){
  const group=kind,id=keyOf(rec),old=content[group]?.[id]||{};
@@ -220,9 +221,10 @@ function summaryCard(box,kind,rec,values){
  }else rows.forEach(([k,n])=>addRow(dl,n,readable(values[k],k)));
  card.append(dl.childElementCount?dl:el('p','입력된 상세 산행 정보가 없습니다.','ux-empty'));
  if(Object.keys(gpsDefaults(kind,rec,date)).length)card.append(el('p','빈 항목은 같은 날짜의 GPS 기록에서 연결합니다. 직접 수정한 값을 우선하며, 산행시간은 GPS 기록 시작·종료 간격입니다.','ux-help'));
- const edit=el('button',date?'이 산행 정보 추가·수정·삭제':'산행 정보 추가','ux-edit-btn');
- edit.type='button';edit.onclick=()=>renderForm(box,kind,rec,date);
- const attached=visitOn(kind,rec,date),album=attached?.albumId||albumOf(kind,rec),postId=attached?.postId||rec.postId;
+ const attached=visitOn(kind,rec,date),album=attached?.photoAlbumId||attached?.albumId||albumOf(kind,rec),postId=attached?.postId||rec.postId;
+ const edit=el(attached?.editUrl?'a':'button',date?'이 산행 정보 추가·수정·삭제':'산행 정보 추가','ux-edit-btn');
+ if(attached?.editUrl){edit.href=attached.editUrl;edit.classList.add('jk-owner-actions');}
+ else{edit.type='button';edit.onclick=()=>renderForm(box,kind,rec,date);}
  const photos=el('a','사진 갤러리에서 사진 보기·관리 →','ux-edit-btn');
  if(album)photos.href='gallery.html?album='+encodeURIComponent(album)+(date?'&date='+encodeURIComponent(date):'');
  else if(postId)photos.href='gallery.html?post='+encodeURIComponent(postId)+(date?'&date='+encodeURIComponent(date):'');
@@ -238,6 +240,10 @@ function summaryCard(box,kind,rec,values){
   actions.append(gps);
  }
  actions.append(photos,blogButton(kind,rec,values));
+ for(const [index,url] of (attached?.sourceUrls||[]).entries()){
+  const source=el('a',index?'램블러 원본 '+(index+1)+' ↗':'램블러 원본 ↗','ux-edit-btn');
+  source.href=url;source.target='_blank';source.rel='noopener noreferrer';actions.append(source);
+ }
  card.append(actions);
  return card;
 }
@@ -380,7 +386,7 @@ function renderForm(box,kind,rec,selectedDate){
  const notice=el('div','','ux-status');notice.setAttribute('role','status');form.append(actions,notice);
  form.addEventListener('input',e=>{if(e.target!==tokenInput&&notice.classList.contains('ux-save-success')){notice.classList.remove('ux-save-success');notice.textContent='변경한 내용은 GitHub에 다시 저장해 주세요.';}});
  const removal=el('section',null,'ux-delete-tools'),removeTitle=el('h4','날짜별 산행 기록 삭제'),removeLabel=el('label','삭제할 산행 기록'),choice=el('select');choice.setAttribute('aria-label','삭제할 산행 기록');
- const dates=datesOf(kind,rec,box.parentElement);
+ const dates=datesOf(kind,rec,box.parentElement).filter(date=>!visitOn(kind,rec,date)?.editUrl);
  for(const date of dates){const option=el('option',date+' 산행');option.value=date;choice.append(option);}choice.value=dates.includes(values.hikeDate)?values.hikeDate:dates[0]||'';removeLabel.append(choice);
  const remove=el('button','삭제','ux-delete-btn');remove.type='button';remove.disabled=!dates.length;remove.onclick=async()=>{const date=choice.value;if(!date)return;const entered=tokenInput.value.trim();const token=entered||window.JKOwnerSession?.getToken()||sessionToken;if(!token){status(notice,'관리자 메뉴에서 연결 인증을 해주세요.',true);return;}if(!confirm(date+' 산행 기록을 삭제하시겠습니까?\n이 날짜의 기록만 목록에서 숨깁니다. BAC 인증 정보와 사진 원본은 보존되며 복원할 수 있습니다.'))return;remove.disabled=save.disabled=cancel.disabled=true;tokenInput.value='';status(notice,'선택한 산행 기록을 삭제하는 중입니다.');try{await saveToGitHub(kind,rec,{},token,{date,hide:true});renderSummary(box,kind,rec);box.append(el('p',date+' 기록을 삭제했습니다. 다른 기기에는 배포 후 반영됩니다.','ux-status'));}catch(e){status(notice,'삭제하지 못했습니다: '+e.message,true);remove.disabled=save.disabled=cancel.disabled=false;}};
  removal.append(removeTitle,el('p','선택한 날짜만 삭제합니다. 다른 날짜의 기록은 유지되며 아래에서 복원할 수 있습니다.'),removeLabel,remove);form.append(removal);renderTrash(form,kind,rec);
@@ -467,5 +473,9 @@ const summaryStyle=el('style');summaryStyle.textContent=`
  .ux-course-dates>button{padding:4px 10px;border:1px solid #bba47d;border-radius:8px;background:#f6eedb;color:#344831;cursor:pointer;font:inherit}
  .ux-record-panel .ux-status.ux-save-success{color:#064fbc!important;background:#eaf2ff!important;border:1px solid #4878bd;border-radius:8px;padding:10px 12px;font-weight:700;line-height:1.6;white-space:normal;overflow-wrap:anywhere}
 `;document.head.append(summaryStyle);
-window.HikeRecords={show};
+window.HikeRecords={
+ show,
+ read:(kind,record,date)=>ready.then(()=>infoOf(kind,record,date)),
+ dates:(kind,record)=>ready.then(()=>datesOf(kind,record))
+};
 })();
