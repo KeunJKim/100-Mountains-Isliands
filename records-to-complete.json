@@ -228,7 +228,7 @@
     "albumId": "m-5",
     "date": "2021-02-27",
     "hasGps": false,
-    "hasCourse": false,
+    "hasCourse": true,
     "photoCount": 6,
     "url": "mountains.html?mountain=5&date=2021-02-27"
   },
