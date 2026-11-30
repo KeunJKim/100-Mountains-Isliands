@@ -43,11 +43,14 @@ find('pin-save').onclick=async()=>{try{requireAuth();const album=find('pin-album
 async function enhanceMap(){const iframe=document.querySelector('.mapbox iframe'),container=document.querySelector('.mapbox'),caption=document.getElementById('mapcaption');if(!iframe||!container||!caption||typeof data==='undefined'||typeof rows==='undefined')return;
 const css=make('style');css.textContent='.bac-map-link{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 15px;background:#122d40;border:1px solid #344e65;border-radius:10px;margin:12px 0;font-size:13px}.bac-map-link a{color:#eed89f;text-decoration:underline;text-underline-offset:3px}.map-location-warning{font-size:12px;color:#b9cbd9;padding:9px 14px;background:#102437}.bac-tag{font-weight:700;color:#e9d195}';document.head.append(css);
 const bar=make('div',{className:'bac-map-link'});bar.append(make('span',{className:'bac-tag'},'BAC 명산·섬&산 인증지 확인'),make('a',{href:'https://bac.blackyak.com/BAC/Home/',target:'_blank',rel:'noopener noreferrer'},'BAC 공식 인증지 지도·목록 열기 ↗'));container.parentElement.insertBefore(bar,container);
-const notice=make('div',{className:'map-location-warning'},'목록에서 산·섬을 선택하면 검색 지도가 열립니다. 표시된 검색 결과는 BAC 공식 GPS 인증지와 다를 수 있습니다.');container.after(notice);
+const notice=make('div',{className:'map-location-warning'},'목록에서 산·섬을 선택하면 해당 지역 지도가 열립니다. 지도 위에서 마우스 휠로 확대·축소할 수 있습니다.');container.after(notice);
 const conf=await publicConfig();const pins=conf.mapPins||{};if(conf.blogUrl)decorateBlog(conf.blogUrl);
-function selectOnMap(i){const d=data[i];if(!d)return;const group=(document.querySelector('.intro h1')?.textContent||'').includes('섬')?'i-':'m-',stored=pins[group+d.no];
+function selectOnMap(i){const d=data[i];if(!d)return;const page=location.pathname.split('/').pop();
+const mountain=d.recordUrl?new URL(d.recordUrl,location.href).searchParams.get('mountain'):d.no;
+const key=page==='islands-map.html'?'i-'+d.no:mountain?'m-'+mountain:'';
+const stored=pins[key];
 if(stored&&Number.isFinite(Number(stored.lat))&&Number.isFinite(Number(stored.lon))){const lat=Number(stored.lat),lon=Number(stored.lon);const spread=.045;const bbox=[lon-spread,lat-spread,lon+spread,lat+spread].map(v=>v.toFixed(6)).join('%2C');iframe.src='https://www.openstreetmap.org/export/embed.html?bbox='+bbox+'&layer=mapnik&marker='+lat+'%2C'+lon;caption.textContent='GPS 위치 표시: '+d.name+' · '+(d.locationLabel||d.region)+' · 입력된 인증지 좌표 ('+lat+', '+lon+')';notice.textContent='핀은 관리자가 BAC 자료를 참고하여 직접 입력한 좌표입니다. 공식 인증과 최종 대조해 주세요.';
-}else{const q=encodeURIComponent(d.query||d.name+' '+d.region);iframe.src='https://maps.google.com/maps?output=embed&hl=ko&q='+q;caption.textContent='선택 장소 검색: '+d.name+' · '+(d.locationLabel||d.region);notice.textContent='현재 장소명 검색 결과입니다. 정확한 BAC 인증지 GPS 좌표는 공식 BAC 지도에서 확인해 주세요. 지도 검색이 제한되면 아래 네이버 지도 또는 Google 지도 버튼을 이용하세요.';}
+}else{caption.textContent=d.name+' · '+(d.locationLabel||d.region)+' 지역 지도';notice.textContent='지도 위에서 마우스 휠로 확대·축소할 수 있습니다. 정확한 위치는 아래 네이버·구글 지도 또는 BAC 공식 인증지 지도에서 확인하세요.';}
 }
 rows.forEach((row,i)=>row.addEventListener('click',()=>selectOnMap(i)));
 const initialSelection=rows.findIndex(row=>row.getAttribute('aria-pressed')==='true');if(initialSelection>=0)selectOnMap(initialSelection);
