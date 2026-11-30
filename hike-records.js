@@ -10,7 +10,7 @@ let introductionGuides={items:{}};
 let blogPostsPromise;
 function blogPosts(){return blogPostsPromise||(blogPostsPromise=fetch('blog-posts.json?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('블로그 조회 실패');return r.json()}).then(p=>Array.isArray(p)?p:[]).catch(()=>{blogPostsPromise=null;return null;}));}
 function blogButton(kind,rec,values){
- const button=el('a','산행 블로그에서 보기 →','ux-edit-btn ux-blog-link');button.style.textDecoration='none';button.style.setProperty('color','#fff','important');button.setAttribute('aria-disabled','true');button.textContent='산행 블로그 확인 중';
+ const button=el('a','산행 블로그 확인 중','ux-edit-btn ux-blog-link');button.style.textDecoration='none';button.setAttribute('aria-disabled','true');
  blogPosts().then(posts=>{
   const category={mountains:'mountain',islands:'island',overseas:'overseas',other:'other',alps:'mountain'}[kind];
   if(!posts){button.textContent='산행 블로그 조회 재시도';button.href='blog.html?filter='+category;button.removeAttribute('aria-disabled');return;}
@@ -23,7 +23,7 @@ function blogButton(kind,rec,values){
   linked||=posts.find(p=>p.id===postId&&(onDate(p)||(!p.hikeDate&&!values.hikeDate)));
   linked||=posts.find(p=>p.category===category&&onDate(p)&&(Array.isArray(p.listIds)?p.listIds.includes(album):String(p.place||'').normalize('NFKC').replace(/\s/g,'').split(/[·,，/]/).includes(name)));
   if(linked){button.href='blog.html#post-'+encodeURIComponent(linked.id);button.textContent='산행 블로그에서 보기 →';button.removeAttribute('aria-disabled');}
-  else{button.style.setProperty('color','#625a4c','important');button.style.setProperty('background','#f0e8db','important');button.style.cursor='default';button.textContent='산행 블로그에서 보기 · 작성된 글 없음';button.title='이 산행일에 연결된 블로그 글이 아직 없습니다.';}
+  else{button.textContent='산행 블로그에서 보기 · 작성된 글 없음';button.title='이 산행일에 연결된 블로그 글이 아직 없습니다.';}
  });return button;
 }
 let sessionToken=''; // 보안: 페이지 메모리에만 유지, 로컬 저장·쿠키·서버 기록 금지
@@ -135,7 +135,7 @@ function addRow(list,label,value){
  if(typeof value==='string'&&value.trim()==='')return;
  const dt=el('dt',label);const dd=el('dd');
  if(label==='연결한 산행기'&&/^https:\/\//i.test(String(value))){
-  const a=el('a','산행기 열기 ↗');a.href=value;a.target='_blank';a.rel='noopener noreferrer';a.style.color='#ffe0a4';dd.append(a);
+  const a=el('a','산행기 열기 ↗');a.href=value;a.target='_blank';a.rel='noopener noreferrer';dd.append(a);
  }else{dd.textContent=String(value)}list.append(dt,dd);
 }
 function readable(n,key){if(n===''||n===null||n===undefined)return '';
@@ -174,6 +174,11 @@ function updateMapButtons(box){
   const text=target?(target.matches('img')?'지도 이미지 보기 ↓':'GPS 지도 보기 ↓'):'지도 미등록';
   if(button.disabled===Boolean(target))button.disabled=!target;
   if(button.textContent!==text)button.textContent=text;
+  const location=button.nextElementSibling;
+  if(location?.classList.contains('ux-date-location-link')){
+   if(button.hidden===Boolean(target))button.hidden=!target;
+   if(location.hidden!==Boolean(target))location.hidden=Boolean(target);
+  }
  }
 }
 const visitOrigins=new WeakMap();
@@ -238,6 +243,14 @@ function summaryCard(box,kind,rec,values){
   const gps=el('button','지도 미등록','ux-date-map-button');gps.type='button';gps.disabled=true;
   gps.onclick=()=>{const target=mapTargets(box.parentElement).get(date);if(target)revealRecordPart(target);};
   actions.append(gps);
+  const fromAlps=kind==='alps'||(kind==='mountains'&&new URLSearchParams(location.search).get('returnTo')==='alps');
+  if(fromAlps&&/^[가-힣]+(?:산|봉)$/.test(rec.name)){
+   const locationMap=el('a','정상 위치 지도 ↗','ux-edit-btn ux-date-location-link');
+   locationMap.href='https://map.naver.com/p/search/'+encodeURIComponent(rec.name+' 영남알프스 정상');
+   locationMap.target='_blank';locationMap.rel='noopener noreferrer';
+   locationMap.title='이 날짜의 실제 GPS 경로는 미등록입니다. 정상 위치를 엽니다.';
+   gps.hidden=true;actions.append(locationMap);
+  }
  }
  actions.append(photos,blogButton(kind,rec,values));
  for(const [index,url] of (attached?.sourceUrls||[]).entries()){

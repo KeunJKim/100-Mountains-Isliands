@@ -3,6 +3,18 @@
  'use strict';
  if(document.getElementById('jk-compact-ui-style'))return;
  const style=document.createElement('style');style.id='jk-compact-ui-style';
+ const hikeDialog=':is(dialog#details,dialog#detail.detail,dialog.jk-list-hike-dialog)';
+ const summaryFields=':is(.ux-record-panel .ux-date-record > .ux-info,.jk-summary-section > .jk-detail-info-grid)';
+ const recordLinks=':is(.ux-record-panel .ux-date-record > .ux-actions,.ux-date-record .jk-gps-map-actions,body:has(#gpx-payload) :is(#links,.jk-gps-map-actions)) > :is(a,button), .jk-other-record-return';
+ const readableSummary=[
+  '.ux-record-panel .ux-date-record > :is(h4,.ux-help,.ux-empty)',
+  summaryFields+' :is(dt,dd,dd a)',
+  '.ux-record-panel .ux-course-dates > :is(span,button)',
+  hikeDialog+' :is(.dhead #dialogTitle,#detail-title,#close,header h2,.jk-list-hike-close)',
+  hikeDialog+' > .jk-editor-window-bar > :is(span,button)',
+  '.jk-summary-section > h3',
+  recordLinks
+ ].join(',');
  style.textContent=`
  html body{font-size:14px;line-height:1.65}
  html body .jk-header-grid .jk-header-title{transform:none!important;font-size:16px!important;line-height:1.45!important}
@@ -31,12 +43,37 @@
  style.textContent+='html body :is(input[type="search"],input[id*="search"]){min-height:36px!important;height:auto!important;padding:7px 10px!important;box-sizing:border-box;line-height:1.5!important}html body .jk-owner-dialog input{min-height:46px!important;padding:10px 12px!important}html body #photo-cards .cardinfo{padding:10px!important;gap:6px!important;align-items:flex-start}html body #photo-cards .cardinfo>span{min-width:0;overflow-wrap:anywhere}';
  style.textContent+='html body :is(input[type="search"],input[id*="search"],.filters select,.controls select,.toolbar select,.jk-season-tools select){min-height:36px!important;height:auto!important;padding:6px 8px!important;line-height:1.5!important;box-sizing:border-box}html body .jk-season-tools{padding:10px 12px!important;gap:10px!important}html body .jk-season-tools .jk-season-select-label{flex:0 1 220px!important}html body .jk-season-tools label{gap:8px!important}html body .jk-season-tools output{flex:1 1 200px!important}html body :is(.filters,.controls,.toolbar) select{min-width:135px}@media(max-width:600px){html body .jk-season-tools .jk-season-select-label{flex:1 1 100%!important}html body .jk-season-tools output{flex-basis:100%!important}}';
  style.textContent+='html body.jk-map-compact .filters{gap:7px!important}html body.jk-map-compact .filters input{min-width:0!important;flex:1 1 0!important}html body.jk-map-compact .filters select{min-width:0!important;width:125px;max-width:45%;flex:0 1 125px!important}';
+ style.textContent+=`
+ html body ${hikeDialog}[open]{inset-block-start:8px!important;inset-block-end:auto!important;margin-block:0!important}
+ html body ${hikeDialog} :is(#dialogTitle,#detail-title,header h2){font-size:22px!important;line-height:1.4!important}
+ html body ${hikeDialog} :is(#close,.jk-list-hike-close){min-height:38px!important;padding:6px 12px!important;font-size:15px!important;line-height:1.45!important}
+ html body ${hikeDialog} > .jk-editor-window-bar > :is(span,button){font-size:14px!important;line-height:1.45!important;color:#294337!important}
+ html body :is(.ux-record-panel .ux-date-record,.jk-summary-section){--list-secondary:#31463b;--list-ink:#202b26;--list-link:#174660}
+ html body :is(.ux-record-panel .ux-date-record > h4,.jk-summary-section > h3){font-size:20px!important;line-height:1.45!important;scroll-margin-top:68px}
+ html body .ux-record-panel .ux-date-record > :is(.ux-help,.ux-empty){font-size:14px!important;line-height:1.6!important;color:#37463d!important}
+ html body ${summaryFields} dt{font-size:15px!important;font-weight:700;color:var(--list-secondary)!important}
+ html body ${summaryFields} dd{font-size:16px!important;color:var(--list-ink)!important}
+ html body ${summaryFields} dd a{font-size:inherit!important;color:var(--list-link)!important;text-decoration:underline;text-underline-offset:2px}
+ html body .ux-record-panel .ux-course-dates > :is(span,button){font-size:14px!important;line-height:1.45!important;color:#31463b!important}
+ html body .ux-record-panel .ux-course-dates > button{min-height:32px!important;padding:5px 9px!important}
+ html body .ux-record-panel .ux-date-record > .ux-actions{display:flex;flex-wrap:wrap;gap:8px}
+ html body :is(${recordLinks}){
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:42px!important;
+  max-width:100%;padding:8px 14px!important;border-color:#244e63!important;background:#244e63!important;
+  color:#fffdf8!important;font-size:16px!important;font-weight:700!important;line-height:1.45!important;
+  text-align:center;text-shadow:none!important;white-space:normal!important;overflow-wrap:anywhere
+ }
+ html body :is(${recordLinks}):hover:not([aria-disabled="true"],:disabled){background:#173c50!important}
+ html body :is(${recordLinks}):is([aria-disabled="true"],:disabled){border-color:#b9ab92!important;background:#f3eee3!important;color:#4b453a!important;cursor:default}
+ html body :is(${recordLinks})[hidden]{display:none!important}
+ @media(max-width:580px){html body .ux-record-panel .ux-date-record > h4{scroll-margin-top:76px}}
+ `;
  const controls='button,input[type="button"],input[type="submit"],a.button,a.btn,a.action,a.ux-edit-btn,a.jk-gallery-action,.jk-compact-menu> a,.jk-compact-menu>details>summary,.jk-nav-drop>a,.jk-all-panel a,.jk-management-grid>a,.jk-gps-map-actions>a,.jk-management-choices>a,.jk-home-card-stage .card,a[role="button"],a.jk-token-create,.quick-nav>a,.ux-context-links>a,.toolbar>a,.links>a';
  const done=new WeakSet(),texts=new WeakSet();
  const px=s=>Number.parseFloat(s)||0;
  const blogEditor=node=>(location.pathname.endsWith('/blog.html')&&node.closest('#admin-view'))||node.closest('body.jk-representative-home .jk-home-background-dialog');
  function compact(node){
-  if(blogEditor(node))return;
+  if(blogEditor(node)||node.matches(readableSummary))return;
   if(node.matches('.jk-record-photo-close')){for(const [key,value]of Object.entries({'min-height':'34px',height:'auto',padding:'6px 12px','font-size':'14px','line-height':'21px','border-radius':'7px'}))node.style.setProperty(key,value,'important');return;}
   if(node.closest('.jk-owner-dialog')){node.style.setProperty('min-height','40px','important');node.style.setProperty('padding','8px 12px','important');return;}
   if(node.matches('.jk-alps-source-action')){for(const [key,value]of Object.entries({'font-size':'12px','line-height':'18px',padding:'4px 9px','min-height':'28px',height:'auto',margin:'0'}))node.style.setProperty(key,value,'important');return;}
@@ -82,6 +119,7 @@
   for(const node of document.querySelectorAll('body *:not(script):not(style):not(noscript)')){
    // Inline children also need their parent's line-box metrics reduced.
    if(node.matches('img,svg,canvas,iframe,br,hr,source,video,audio,path,polyline,polygon,circle,rect'))continue;
+   if(node.matches(readableSummary))continue;
    if(node.id==='article-title'||node.closest('.jk-hiking-journal,.jk-journal-hero')||blogEditor(node))continue;
    const c=getComputedStyle(node),size=px(c.fontSize),line=px(c.lineHeight);
    if(!size)continue;
@@ -111,8 +149,7 @@
    const searchSize=node.matches('.jk-owner-dialog input')?18:node.matches('input[type="search"],input[id*="search"]')?15.7:finderOption?13.5:node.matches('.jk-season-tools label')?16:node.matches('.jk-season-tools output,.jk-season-note')?14:node.matches('#count,#record-count')?14:searching&&node.matches('#cards .card h2,#island-cards .ux-island-card strong,#album-list .alb-name,#entries .entry strong,#alps-records .record h2,#alps-records .record h3')?16:searching&&node.matches('#cards .jk-place-meta,#cards .jk-list-region,#cards .jk-guide-intro,#island-cards .jk-place-meta,#island-cards .jk-list-region,#island-cards .jk-guide-intro,table td,table td a')?14:0;
    const adminSize=location.pathname.endsWith('/other-hikes.html')?(node.matches('.toolbar-actions>a.btn')?13.013:node.matches('.other-admin>summary')?11.76:0):0;
    const gpsStatSize=document.getElementById('gpx-payload')?(node.matches('#stats>div>small')?14:node.matches('#stats>div>strong')?16:0):0;
-   const dateHeadingSize=node.matches('dialog .ux-date-record>h4')?18:0;
-   const requestedLabelSize=dateHeadingSize||searchSize||ownerSize||adminSize||gpsStatSize||(node.matches('.photo-card .cardinfo strong')?13:node.matches('.photo-card .cardinfo small')?11:node.matches('.photo-card .photo-caption,#lb-photo-description')?14:node.matches('.jk-photo-nav button,.jk-photo-caption,.jk-record-photo-close')?14:node.matches('#cards .jk-list-region,#island-cards .jk-list-region')?13:node.matches('.jk-site-name')?16:node.matches('.jk-site-page')?13:node.matches('.jk-site-description,.jk-site-signature,.jk-site-divider,.stats .stat>span')?12:0);
+   const requestedLabelSize=searchSize||ownerSize||adminSize||gpsStatSize||(node.matches('.photo-card .cardinfo strong')?13:node.matches('.photo-card .cardinfo small')?11:node.matches('.photo-card .photo-caption,#lb-photo-description')?14:node.matches('.jk-photo-nav button,.jk-photo-caption,.jk-record-photo-close')?14:node.matches('#cards .jk-list-region,#island-cards .jk-list-region')?13:node.matches('.jk-site-name')?16:node.matches('.jk-site-page')?13:node.matches('.jk-site-description,.jk-site-signature,.jk-site-divider,.stats .stat>span')?12:0);
    const textSize=requestedLabelSize|| (listCourse?12:alpsPhoto?14:detailText?detailSize:mapReading?mapSize:size*ratio),textLine=adminSize?adminSize*1.65:requestedLabelSize?requestedLabelSize*1.5:listCourse?18:alpsPhoto?21:detailText?detailSize*1.6:mapReading?mapSize*1.5:line*ratio;
    const applied={'font-size':textSize.toFixed(3)+'px','line-height':textLine?textLine.toFixed(3)+'px':node.style.getPropertyValue('line-height')};
    node.style.setProperty('font-size',applied['font-size'],'important');
@@ -120,7 +157,7 @@
    fontStates.set(node,{original,applied});
   }
   for(const node of document.querySelectorAll(controls+',h1,h2,h3,h4,p')){
-   if(blogEditor(node)||node.closest('.jk-owner-dialog')||node.matches('.jk-record-photo-close')||spacingDone.has(node)||!node.getClientRects().length)continue;
+   if(blogEditor(node)||node.closest('.jk-owner-dialog')||node.matches('.jk-record-photo-close')||node.matches(readableSummary)||spacingDone.has(node)||!node.getClientRects().length)continue;
    const c=getComputedStyle(node);
    if(node.matches(controls)&&!node.querySelector('img')){
     const pads=['top','right','bottom','left'].map(side=>[side,px(c.getPropertyValue('padding-'+side))]);
@@ -187,7 +224,7 @@
   for(const menu of document.querySelectorAll('.ux-context-links')){if(!menu.querySelector('a[href*="overseas-trekking.html"]')){const a=document.createElement('a');a.href='https://keunjkim.github.io/100-Mountains-Isliands/overseas-trekking.html';a.textContent='해외트래킹';menu.append(a);}}
 
   document.querySelectorAll('h1,h2,h3,h4,p').forEach(node=>{
-   if(node.id==='article-title'||node.matches('#article-body.jk-journal-with-lead > p:first-child')||blogEditor(node))return;
+   if(node.id==='article-title'||node.matches('#article-body.jk-journal-with-lead > p:first-child')||blogEditor(node)||node.matches(readableSummary))return;
    if(texts.has(node)||!node.getClientRects().length)return;
    const size=px(getComputedStyle(node).fontSize),cap={H1:30,H2:24,H3:19,H4:17,P:16}[node.tagName];
    if(size>cap)node.style.setProperty('font-size',cap+'px','important');texts.add(node);
