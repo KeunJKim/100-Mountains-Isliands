@@ -29,6 +29,24 @@ function publishedVisit(post){
  const distance=line('GPS\\s*거리')?.match(/([\d,.]+)\s*km/i)?.[1];
  return {date:post.hikeDate||'',route:line('산행\\s*코스')||'',distanceKm:distance?Number(distance.replaceAll(',','')):undefined,duration:line('기록\\s*시간')};
 }
+const isPost=(kind,data)=>kind==='overseas'||(kind==='other'&&data.category==='other'&&!data.url);
+const recordDate=(kind,data)=>(isPost(kind,data)?data.hikeDate:data.date)||'';
+const placeKey=value=>String(value||'').normalize('NFKC').trim().replace(/\s+/g,' ');
+async function relatedEntries(card,{kind,data}){
+ if(!datePattern.test(recordDate(kind,data)))return [data];
+ if(kind==='alps'){
+  if(data.summits?.length!==1)return [data];
+  const [summit]=data.summits;
+  const list=await json('yeongnam-alps.json').catch(()=>[]);
+  return [data,...list.filter(item=>item.id!==data.id&&!item.mountain&&item.summits?.length===1&&item.summits[0]===summit&&datePattern.test(item.date))];
+ }
+ const place=placeKey(data.place);
+ if(!place||place==='일상')return [data];
+ const list=kind==='other'?card.closest('#list'):card.closest('#overseas-list');
+ const peers=[...(list?.querySelectorAll(kind==='other'?'a.card':'.trek-card')||[])]
+  .filter(node=>!node.hidden&&!node.closest('.other-record-item[hidden]')).map(node=>entries.get(node));
+ return [data,...peers.filter(entry=>entry?.kind===kind&&entry.data.id!==data.id&&placeKey(entry.data.place)===place&&datePattern.test(recordDate(kind,entry.data))).map(entry=>entry.data)];
+}
 async function gpsRecord(url,data){
  if(!gpsPath(url))return data;
  const file=url.pathname.split('/').pop();
@@ -43,37 +61,30 @@ async function gpsRecord(url,data){
  if(!payload)return data;
  try{return {...data,...JSON.parse(payload).record};}catch{return data;}
 }
-async function assemble(card,{kind,data}){
- const href=local(kind==='alps'?card.querySelector('a.btn')?.href:data.filename||card.href||card.querySelector('a')?.href);
- const post=kind==='overseas'||(kind==='other'&&data.category==='other'&&!data.url);
- const date=post?data.hikeDate||'':data.date||'';
- const name=(post?data.place:data.place||data.title)||data.title;
- const details={no:(post?'post-':'')+data.id,name,visits:[],listDetail:true,introduction:data.summary||''};
- if(post){
-  details.postId=data.id;
-  details.visits=[publishedVisit(data)];
-  const related=local(data.related);
-  if(gpsPath(related))details.gpsUrl=related.href;
-  return {kind,details};
- }
- if(kind==='alps'&&data.mountain){
-  const doc=await page('mountains.html');
-  const original=JSON.parse(doc.getElementById('mountain-data').textContent).find(m=>m.no===data.mountain);
-  if(!original)throw Error('연결된 명산 기록을 찾지 못했습니다.');
-  details.no=original.no;details.name=original.name;details.height=original.height;
-  details.visits=original.visits.some(v=>v.date===date)?original.visits:[...original.visits,{date}];
-  details.summaryDate=date;
-  if(href?.searchParams.has('record'))details.gpsUrl=href.href;
-  else if(data.id?.startsWith('photo-')===false&&href)details.gpsUrl=href.href;
-  return {kind:'mountains',details};
- }
+async function sourceVisit(kind,data){
+ const post=isPost(kind,data),date=recordDate(kind,data),storageNo=(post?'post-':'')+data.id;
+ const href=local(post?data.related:data.filename||data.url);
+ if(gpsPath(href)&&kind==='alps')href.searchParams.set('returnTo','alps');
+ const gpsUrls=gpsPath(href)?[href.href]:[];
+ if(post)return {...publishedVisit(data),storageNo,gpsUrls,postId:data.id};
  const stats=await gpsRecord(href,data);
- const recordKey=String(data.id).replace(/^ramblr-/,'');
- details.albumId=data.albumId||href?.searchParams.get('album')||(/^\d+$/.test(recordKey)?'o-'+recordKey:'');
- details.visits=[visit(stats,date)];
+ const recordKey=String(data.id).replace(/^ramblr-/,''),albumId=data.albumId||href?.searchParams.get('album')||(/^\d+$/.test(recordKey)?'o-'+recordKey:'');
+ return {...visit(stats,date),storageNo,gpsUrls,albumId};
+}
+async function assemble(card,entry){
+ const {kind,data}=entry,records=await relatedEntries(card,entry);
+ const dated=new Map();
+ for(const item of await Promise.all(records.map(record=>sourceVisit(kind,record)))){
+  const existing=dated.get(item.date);
+  if(!existing){dated.set(item.date,item);continue;}
+  existing.gpsUrls=[...new Set([...existing.gpsUrls,...item.gpsUrls])];
+  existing.albumId||=item.albumId;
+  existing.postId||=item.postId;
+ }
+ const visits=[...dated.values()];
+ const details={no:visits[0].storageNo,name:data.place||data.title,visits,listDetail:true,introduction:data.summary||''};
  if(kind==='alps'&&data.summits?.length===1)details.height=alpsSummits[data.summits[0]];
- if(gpsPath(href))details.gpsUrl=href.href;
- return {kind,details};
+ return details;
 }
 const dialog=make('dialog'),header=make('header'),heading=make('h2'),close=make('button','닫기 ×'),status=make('p');
 dialog.className='jk-list-hike-dialog';heading.id='jk-list-hike-title';dialog.setAttribute('aria-labelledby',heading.id);
@@ -83,6 +94,14 @@ let openVersion=0;
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 async function open(card){
  const entry=entries.get(card);if(!entry)return;
+ if(entry.kind==='alps'&&Number.isInteger(entry.data.mountain)){
+  const destination=new URL('mountains.html',location.href);
+  destination.searchParams.set('mountain',entry.data.mountain);
+  destination.searchParams.set('returnTo','alps');
+  if(datePattern.test(entry.data.date))destination.searchParams.set('date',entry.data.date);
+  location.href=destination.href;
+  return;
+ }
  const version=++openVersion;
  dialog.querySelector('.ux-record-panel')?.remove();
  heading.textContent=entry.data.title||entry.data.place||'산행 상세';
@@ -90,10 +109,10 @@ async function open(card){
  if(!dialog.open)dialog.showModal();
  dialog.scrollTop=0;close.focus();
  try{
-  const {kind,details}=await assemble(card,entry);
+  const details=await assemble(card,entry);
   if(version!==openVersion||!dialog.open)return;
   status.hidden=true;
-  window.HikeRecords.show(kind,details,dialog);
+  window.HikeRecords.show(entry.kind,details,dialog,recordDate(entry.kind,entry.data));
  }catch(e){if(version===openVersion&&dialog.open)status.textContent=e.message+' 창을 닫고 다시 열어 주세요.';}
 }
 window.JKListHikes={
