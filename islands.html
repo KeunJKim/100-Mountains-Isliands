@@ -12,8 +12,19 @@ main{padding:38px 0 80px}.stats{display:grid;grid-template-columns:repeat(3,minm
 .tablebox{border:1px solid var(--line);border-radius:12px;overflow:auto;background:#0e1b29}table{border-collapse:collapse;width:100%;min-width:700px}th{text-align:left;background:#1c3449;color:var(--accent);font-size:13px;padding:15px 14px;white-space:nowrap}td{padding:14px;border-top:1px solid var(--line);font-size:14px}tr:hover td{background:#14283a}td:nth-child(1){color:#b5c7d3}td:nth-child(2){font-weight:700}td:nth-child(5){font-variant-numeric:tabular-nums}.pill{font-size:12px;border:1px solid #728c6c;border-radius:18px;padding:4px 9px;color:#c5e9b7;white-space:nowrap}
 .empty{padding:35px;text-align:center;color:var(--muted);display:none}.bottom{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}.foot{border-top:1px solid var(--line);padding:27px;text-align:center;color:#89a0b2;font-size:12px}.detail{margin-top:21px;padding:18px;background:#102334;border:1px solid var(--line);border-radius:12px;display:none}.detail h2{margin:0 0 12px}.detail dl{display:grid;grid-template-columns:110px 1fr;gap:8px 15px}.detail dt{color:var(--accent)}.detail dd{margin:0}.detail .close{float:right;background:transparent;color:white;border:1px solid #7690a2;border-radius:8px;padding:6px 12px;cursor:pointer}.cert-inline{display:inline-block;margin-left:12px;color:#eacb86;font-size:11px;white-space:nowrap;font-weight:650}.rowbtn{font:inherit;background:none;border:0;color:inherit;text-decoration:underline;text-decoration-color:#65809a;text-underline-offset:3px;cursor:pointer;font-weight:700}
 @media(max-width:650px){.container{padding:0 15px}.stats{grid-template-columns:repeat(2,1fr)}.stats .stat:last-child{grid-column:1/-1}.head{padding:45px 0 52px}input,select{flex:auto;width:100%}.detail dl{grid-template-columns:80px 1fr}}
-.island-gps{margin-top:20px;border-top:1px solid #52778d;padding-top:14px}.island-gps h3,.island-gps h4{color:#ffe0a4;margin:14px 0 8px}.island-gps .visit{padding:12px 0}.island-gps .hike-course{padding:12px;border:1px solid #52778d;border-radius:9px;background:#143950}.island-gps .hike-map{height:clamp(240px,50vw,390px);overflow:hidden;isolation:isolate;border-radius:9px;background:#102235}.island-gps .hike-map>svg{width:100%;height:100%}.island-gps .hike-chart{width:100%;display:block;border:1px solid #52778d;border-radius:9px;background:#102235}.island-gps a{color:#ffe0a4}
+.island-gps{margin-top:20px;border-top:1px solid #52778d;padding-top:14px}.island-gps h3,.island-gps h4{color:#ffe0a4;margin:14px 0 8px}.island-gps .visit{padding:12px 0}.island-gps .hike-course{padding:12px;border:1px solid #52778d;border-radius:9px;background:#143950}.island-gps .hike-chart{width:100%;display:block;border:1px solid #52778d;border-radius:9px;background:#102235}.island-gps a{color:#ffe0a4}
 /* Date grouping moves visits out of .island-gps and into the detail panel. */
+dialog#detail .visit > .hike-map {
+  height: clamp(240px, 50vw, 390px);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 9px;
+  background: #102235;
+}
+dialog#detail .visit > .hike-map > svg {
+  width: 100%;
+  height: 100%;
+}
 dialog#detail .visit > .hike-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
