@@ -34,6 +34,11 @@
  html body .jk-season-filtered{display:none!important}
  html body .jk-season-no-results{padding:12px;border:1px dashed #baa47e;border-radius:7px;color:#6a5130;background:#fffaf0;font-size:13px}
  html body .jk-season-no-results[hidden]{display:none!important}
+ html body .jk-sticky-list-search{
+  display:flow-root;position:sticky;inset-block-start:var(--jk-list-search-top,0px);z-index:150;
+  padding-block:1px;background:#f4f0e6;
+ }
+ html:has(.jk-sticky-list-search){scroll-padding-top:var(--jk-list-search-inset,0px)}
  @media(max-width:600px){html body .jk-season-tools label{flex-basis:100%}html body .jk-season-tools .jk-season-select-label{flex:1 1 100%}}
  `;document.head.append(style);
  // Primary tourism sources support these destination highlights. No annual event date is inferred.
@@ -71,7 +76,29 @@
  const note=make('p',(primarySearch?'위 검색창에서 이름과 특징을 함께 찾고 지역·계절로 좁힐 수 있습니다. ':'')+(destinationPage?'추천 계절은 개인 방문일과 무관합니다. 장소별 관광 안내를 우선하고, 개별 자료가 없는 곳은 봄·가을 걷기를 추천합니다. 개화·적설·행사 일정·운항·통제는 방문 전 확인하세요.':'방문 계절은 기록 날짜 기준입니다. 볼거리 계절은 별도 안내이며, 개화·적설·행사 일정은 매년 달라집니다.'),'jk-season-note');
  const map=root.id==='entries',table=root.tagName==='TBODY';
  const anchor=map?root.closest('.panel').querySelector('.filters'):table?root.closest('.table-wrap'):root;
- if(!map)anchor.before(tools,note);
+ if(['mountains.html','islands.html','yeongnam-alps.html','other-hikes.html','overseas-trekking.html'].includes(page)){
+  const searchBar=make('section',null,'jk-sticky-list-search');
+  searchBar.setAttribute('aria-label','목록 검색 및 필터');
+  const originalBar=primarySearch?.closest('.toolbar,.controls');
+  (originalBar||anchor).before(searchBar);
+  if(originalBar)searchBar.append(originalBar);
+  const count=page==='islands.html'?document.getElementById('count'):null;
+  if(count)searchBar.append(count);
+  searchBar.append(tools);
+  anchor.before(note);
+  const navigation=document.getElementById('ux-navigation');
+  const measure=()=>{
+   const navStyle=navigation&&getComputedStyle(navigation);
+   const navHeight=navStyle&&['sticky','fixed'].includes(navStyle.position)
+    ?navigation.getBoundingClientRect().height+(parseFloat(navStyle.top)||0):0;
+   searchBar.style.setProperty('--jk-list-search-top',navHeight+'px');
+   document.documentElement.style.setProperty('--jk-list-search-inset',(navHeight+searchBar.getBoundingClientRect().height)+'px');
+  };
+  const sizes=new ResizeObserver(measure);
+  if(navigation)sizes.observe(navigation);
+  sizes.observe(searchBar);
+  measure();
+ }else if(!map)anchor.before(tools,note);
  const noResults=make('p',map?'검색 조건에 맞는 항목이 없습니다. 검색어나 지역을 바꿔주세요.':'계절·특징 조건에 맞는 항목이 없습니다. 전체 계절로 바꾸거나 검색어를 지워주세요.','jk-season-no-results');noResults.hidden=true;
  (table?root.closest('.table-wrap'):root).after(noResults);
  let memo=new WeakMap();
