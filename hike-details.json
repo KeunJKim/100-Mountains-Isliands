@@ -469,21 +469,36 @@
     },
     "89": {
       "hikeDate": "2025-12-14",
-      "route": "",
+      "route": "태백산국립공원 당골광장 -> 단군성전 -> 장군바위 -> 반재 -> 망경사 -> 태백산정상(천제단) -> 장군봉 -> 주목군락지 -> 망경사 -> 당골광장",
       "distanceKm": "",
       "duration": "",
       "summitElevationM": 1567,
       "elevationGainM": "",
-      "start": "",
-      "parking": "",
-      "difficulty": "",
+      "start": "당골광장(수변공원)",
+      "parking": "당골광장",
+      "difficulty": "보통",
       "weather": "",
       "notes": "",
       "blogUrl": "",
-      "updatedAt": "2026-11-14T10:48:26.846Z",
+      "updatedAt": "2026-12-01T12:12:31.872Z",
       "hiddenVisitDates": [
         "2025-12-15"
-      ]
+      ],
+      "visitsByDate": {
+        "2025-12-14": {
+          "route": "태백산국립공원 당골광장 -> 단군성전 -> 장군바위 -> 반재 -> 망경사 -> 태백산정상(천제단) -> 장군봉 -> 주목군락지 -> 망경사 -> 당골광장",
+          "distanceKm": "",
+          "duration": "",
+          "summitElevationM": 1567,
+          "elevationGainM": "",
+          "start": "당골광장(수변공원)",
+          "parking": "당골광장",
+          "difficulty": "보통",
+          "weather": "",
+          "notes": "",
+          "blogUrl": ""
+        }
+      }
     },
     "93": {
       "supplementExempt": true,
