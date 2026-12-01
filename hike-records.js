@@ -277,9 +277,18 @@ function showRecordDates(box,cards){
  }
  box.append(nav);
 }
+const editorExits=new WeakMap();
+function labelDetailReturn(parent,editing){
+ const button=parent.querySelector(':scope > .jk-bottom-close > button');
+ if(!button)return;
+ button.textContent=editing?'닫기 · 산행 상세로':'닫기 · 목록으로';
+ button.setAttribute('aria-label',editing?'수정창 닫고 산행 상세로 돌아가기':'산행 상세 닫고 목록으로 돌아가기');
+}
 function renderSummary(box,kind,rec,values=summaryValues(box,kind,rec)){
  const parent=box.parentElement;
  if(!parent)return;
+ editorExits.delete(parent);
+ labelDetailReturn(parent,false);
  delete parent.dataset.uxEditDate;
  const active=document.activeElement;
  const focusedDate=box.contains(active)&&active.matches('.ux-date-record > h4')?active.parentElement.dataset.hikeDate:'';
@@ -413,11 +422,28 @@ function renderForm(box,kind,rec,{selectedDate='',placeOnly=false}={}){
   parent.querySelector('.jk-gpx-companion-window')?.remove();
   renderSummary(box,kind,rec);
  };
- save.type='submit';cancel.type='button';cancel.onclick=()=>{
+ const leaveEditor=()=>{
+  if(save.disabled)return;
+  const url=new URL(location.href);
+  if(kind==='mountains'&&url.searchParams.get('edit')==='1'){
+   const originalDetail=url.searchParams.get('alpsDetail');
+   if(url.searchParams.get('returnTo')==='alps'&&originalDetail){
+    const destination=new URL('yeongnam-alps.html',url);
+    destination.searchParams.set('detail',originalDetail);
+    destination.searchParams.set('summit',url.searchParams.get('alpsFilter')||'전체');
+    if(selectedDate)destination.searchParams.set('date',selectedDate);
+    location.replace(destination.href);
+    return;
+   }
+   url.searchParams.delete('edit');
+   history.replaceState(history.state,'',url);
+  }
   backToSummary();
   if(hasSaved)box.append(savedNotice());
-  [...box.querySelectorAll('.ux-date-record')].find(card=>card.dataset.hikeDate===selectedDate)?.querySelector('button.ux-edit-btn')?.focus();
+  const previous=[...box.querySelectorAll('.ux-date-record')].find(card=>card.dataset.hikeDate===selectedDate);
+  if(previous)revealRecordPart(previous.querySelector('h4'));
  };
+ save.type='submit';cancel.type='button';cancel.onclick=leaveEditor;
  actions.append(save,cancel);
  const notice=el('div','','ux-status');notice.setAttribute('role','status');form.append(actions,notice);
  form.addEventListener('input',e=>{if(e.target!==tokenInput&&notice.classList.contains('ux-save-success')){notice.classList.remove('ux-save-success');notice.textContent='변경한 내용은 GitHub에 다시 저장해 주세요.';}});
@@ -474,6 +500,8 @@ function renderForm(box,kind,rec,{selectedDate='',placeOnly=false}={}){
  });
  releaseDatedVisits(box,true);
  parent.dataset.uxEditDate=selectedDate;
+ editorExits.set(parent,leaveEditor);
+ labelDetailReturn(parent,true);
  applyVisibility(parent,kind,rec);
  box.replaceChildren(form);
  (dateInput||grid.querySelector('textarea')).focus();
@@ -502,8 +530,21 @@ const cards=document.getElementById('cards');if(cards)new MutationObserver(refre
 const css=el('style');css.textContent='.ux-reference-info{margin:12px 0;padding:14px 16px;border:1px solid #bca57c;border-radius:10px;background:#f7f0e2;color:#303e2c}.ux-reference-info h4{margin:0 0 8px}.ux-reference-info p{margin:8px 0;line-height:1.7}.ux-reference-info a{color:#28556a;text-decoration:underline}.ux-reference-route{font-weight:700}.ux-deleted-visit{display:none!important}body:not(.jk-owner-mode) .ux-delete-tools{display:none!important}.ux-delete-tools{margin-top:18px;padding:15px;border:1px solid #be947b;border-radius:10px;background:#fff8ef}.ux-delete-tools h4{margin:0 0 8px}.ux-delete-tools p{font-size:13px}.ux-delete-tools label{display:block;font-weight:700}.ux-delete-tools select{display:block;width:100%;margin:8px 0;padding:10px;border:1px solid #b7a383;border-radius:7px;background:#fffdf8;color:#303a2c}.ux-delete-tools button{border:1px solid #aa7460;border-radius:20px;padding:9px 18px;background:#fff0e5;color:#823c28;font-weight:700;cursor:pointer}.ux-delete-tools .ux-delete-btn{display:block;margin-left:auto;background:#873e2b;color:#fff}.ux-restore-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}';document.head.append(css);
 function show(kind,rec,parent,selectedDate){
  if(!rec||!parent)return;
+ editorExits.delete(parent);
  delete parent.dataset.uxEditDate;
  parent.dataset.galleryAlbum=albumOf(kind,rec);
+ if(parent.matches('dialog')&&!activePanels.has(parent)){
+  const leave=e=>{
+   const exit=editorExits.get(parent);
+   if(!exit)return;
+   e.preventDefault();e.stopImmediatePropagation();exit();
+  };
+  parent.addEventListener('click',e=>{
+   const button=e.target.closest?.('#close,.jk-list-hike-close,.jk-bottom-close > button');
+   if(button?.closest('dialog')===parent)leave(e);
+  },true);
+  parent.addEventListener('cancel',leave);
+ }
  activePanels.get(parent)?.observer.disconnect();
  for(const n of parent.querySelectorAll('.ux-record-panel')){releaseDatedVisits(n,false);n.remove();}
  const observer=new MutationObserver(()=>{

@@ -111,6 +111,12 @@ async function assemble(card,entry){
  const {kind,data,group}=entry,records=await relatedEntries(card,entry);
  const dated=new Map();
  for(const item of await Promise.all(records.map(record=>sourceVisit(kind,record)))){
+  if(kind==='alps'&&group?.name&&item.editUrl){
+   const edit=new URL(item.editUrl);
+   edit.searchParams.set('alpsDetail',group.name);
+   edit.searchParams.set('alpsFilter',group.filter);
+   item.editUrl=edit.href;
+  }
   const existing=dated.get(item.date);
   if(!existing){dated.set(item.date,item);continue;}
   existing.gpsUrls=[...new Set([...existing.gpsUrls,...item.gpsUrls])];
@@ -134,7 +140,7 @@ close.type='button';close.className='jk-list-hike-close';close.onclick=()=>dialo
 status.setAttribute('role','status');header.append(heading,close);dialog.append(header,status);document.body.append(dialog);
 let openVersion=0;
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-async function open(card){
+async function open(card,returnDate){
  const entry=entries.get(card);if(!entry)return;
  const mountain=entry.group?entry.group.mountain:entry.data.mountain;
  if(entry.kind==='alps'&&Number.isInteger(mountain)){
@@ -156,7 +162,8 @@ async function open(card){
   const details=await assemble(card,entry);
   if(version!==openVersion||!dialog.open)return;
   status.hidden=true;
-  window.HikeRecords.show(entry.kind,details,dialog,entry.group?entry.group.selectedDate:recordDate(entry.kind,entry.data));
+  const date=returnDate||(entry.group?entry.group.selectedDate:recordDate(entry.kind,entry.data));
+  window.HikeRecords.show(entry.kind,details,dialog,date);
  }catch(e){if(version===openVersion&&dialog.open)status.textContent=e.message+' 창을 닫고 다시 열어 주세요.';}
 }
 window.JKListHikes={

@@ -1,6 +1,10 @@
 (() => {'use strict';
 const names=['전체','가지산','운문산','천황산','재약산','간월산','신불산','영축산','고헌산','문복산','연계 산행'];
 const list=document.getElementById('alps-records'),search=document.getElementById('alps-search'),sort=document.getElementById('alps-sort'),count=document.getElementById('alps-count'),filters=document.getElementById('summit-filters');let selected='전체',records=[],summitCovers={};
+const returnUrl=new URL(location.href);
+const returnFilter=returnUrl.searchParams.get('summit');
+let returnDetail=returnUrl.searchParams.get('detail');
+if(returnDetail&&names.includes(returnFilter))selected=returnFilter;
 const nationalDates = new Map();
 const coverStyle=document.createElement('style');coverStyle.textContent='.jk-alps-cover-row{display:flex;align-items:center;gap:9px;margin:5px 0;min-width:0}.jk-alps-cover-row .jk-alps-intro{flex:1;min-width:0;margin:0!important}.jk-alps-summit-cover{display:block;flex:0 0 76px;width:76px!important;height:64px!important;max-width:76px!important;object-fit:contain;background:#f5efdf;border:1px solid #dac9ae;border-radius:6px;box-sizing:border-box}';document.head.append(coverStyle);
 const el=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
@@ -104,7 +108,7 @@ function groupCard(name, group, matches) {
   card.append(searchable);
   const mountain = selected === '연계 산행' ? undefined : linkedMountains.get(name);
   window.JKListHikes.bind(card,'alps',latest,{
-    name,records:group,summary,mountain,storageNo:'summit-'+name,
+    name,records:group,summary,mountain,storageNo:'summit-'+name,filter:selected,
     selectedDate:search.value.trim() && matches.length===1 ? latest.date : ''
   });
   card.addEventListener('click',event=>{
@@ -130,9 +134,20 @@ function render() {
   const matchingDate = ({matches})=>sort.value==='old' ? matches.at(-1).date : matches[0].date;
   const direction = sort.value==='old' ? 1 : -1;
   groups.sort((a,b)=>direction*matchingDate(a).localeCompare(matchingDate(b)) || a.name.localeCompare(b.name,'ko'));
-  list.replaceChildren(...groups.map(({name,group,matches})=>groupCard(name,group,matches)));
+  const cards=groups.map(({name,group,matches})=>groupCard(name,group,matches));
+  list.replaceChildren(...cards);
   count.textContent = groups.length+'곳 · 전체 산행 기록 '+records.length+'건';
   document.getElementById('alps-empty').hidden = groups.length>0;
+  if(returnDetail){
+    const index=groups.findIndex(group=>group.name===returnDetail);
+    if(index>=0){
+      const date=returnUrl.searchParams.get('date');
+      returnDetail=null;
+      for(const key of ['detail','summit','date'])returnUrl.searchParams.delete(key);
+      history.replaceState(history.state,'',returnUrl);
+      window.JKListHikes.open(cards[index],date);
+    }
+  }
 }
 for (const name of names) {
   const button = el('button',name);
