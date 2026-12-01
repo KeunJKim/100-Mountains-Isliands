@@ -88,16 +88,26 @@ function loadHwangmaesanMap(container, routes, points) {
    });
  }
  leafletReady.then(L => {
-   if (!container.isConnected || !container.offsetWidth || !L) return;
-   container.replaceChildren();
-   const map = L.map(container,{scrollWheelZoom:true});
-   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
-     maxZoom:19,attribution:'&copy; OpenStreetMap contributors'
-   }).addTo(map);
-   routes.forEach(route => L.polyline(route,{color:'#176fc7',weight:4}).addTo(map));
-   L.circleMarker(points[0],{color:'#126641',fillColor:'#65e1a3',fillOpacity:1}).addTo(map).bindPopup(points.length===1?'기록 지점':'출발');
-   if(points.length>1)L.circleMarker(points.at(-1),{color:'#a44913',fillColor:'#ffbf76',fillOpacity:1}).addTo(map).bindPopup('종료');
-   map.fitBounds(points,{padding:[22,22],maxZoom:16});
+   if (!L || !container.isConnected) return;
+   const sizeObserver = new ResizeObserver(() => {
+     if (!container.isConnected) {
+       sizeObserver.disconnect();
+       return;
+     }
+     if (!container.clientWidth || !container.clientHeight) return;
+     sizeObserver.disconnect();
+     const preview = container.querySelector(':scope > svg');
+     const map = L.map(container,{scrollWheelZoom:true});
+     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+       maxZoom:19,attribution:'&copy; OpenStreetMap contributors'
+     }).addTo(map);
+     routes.forEach(route => L.polyline(route,{color:'#176fc7',weight:4}).addTo(map));
+     L.circleMarker(points[0],{color:'#126641',fillColor:'#65e1a3',fillOpacity:1}).addTo(map).bindPopup(points.length===1?'기록 지점':'출발');
+     if(points.length>1)L.circleMarker(points.at(-1),{color:'#a44913',fillColor:'#ffbf76',fillOpacity:1}).addTo(map).bindPopup('종료');
+     map.fitBounds(points,{padding:[22,22],maxZoom:16});
+     preview?.remove();
+   });
+   sizeObserver.observe(container);
  }).catch(() => {});
 }
 
