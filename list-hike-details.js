@@ -91,12 +91,13 @@ async function sourceVisit(kind,data){
   href.searchParams.set('date',date);
   const mountain=(await mountainCatalog().catch(()=>[])).find(item=>item.no===data.mountain);
   const values=mountain?await window.HikeRecords.read('mountains',mountain,date):{};
-  const editUrl=href.href,gpsUrls=recoveredGps?[recoveredGps.href]:[];
+  const editUrl=new URL(href),gpsUrls=recoveredGps?[recoveredGps.href]:[];
+  editUrl.searchParams.set('edit','1');
   if(href.searchParams.has('record')){
    href.searchParams.set('section','course');
    gpsUrls.push(href.href);
   }
-  return {...values,date,storageNo,sourceUrls,editUrl,albumId,gpsUrls};
+  return {...values,date,storageNo,sourceUrls,editUrl:editUrl.href,albumId,gpsUrls};
  }
  if(gpsPath(href)&&(kind==='alps'||kind==='other'))href.searchParams.set('returnTo',kind);
  const gps=gpsPath(href)?href:recoveredGps;
