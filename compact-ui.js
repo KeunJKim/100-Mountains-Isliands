@@ -17,6 +17,9 @@
  ].join(',');
  style.textContent=`
  html body{font-size:14px;line-height:1.65}
+ html body :is(#cards .jk-place-heading,#island-cards .jk-place-heading,#list .jk-other-heading){padding-right:38px!important}
+ html body :is(#cards .id,#island-cards .ux-id,#list .jk-other-no,#cards .jk-blog-list-number,.alb-num){font-variant-numeric:tabular-nums;font-weight:700}
+ html body .alb-num{width:2.2em!important}
  html body .jk-header-grid .jk-header-title{transform:none!important;font-size:16px!important;line-height:1.45!important}
  html body.jk-hiking-home .hero-copy h1,html body.jk-representative-home .hero-copy h1{zoom:1!important;transform:none!important;font-size:16px!important;line-height:1.3!important}
  html body.jk-hiking-home .hero-copy,html body.jk-representative-home .hero-copy{width:300px!important;padding:10px 12px!important}
@@ -159,10 +162,13 @@
     if(node.matches('h2,h3,.jk-place-heading strong,.jk-alps-title-link'))listSize=18;
     else if(node.matches('.jk-guide-intro,.jk-alps-intro,.jk-other-intro,.trek-copy p,p'))listSize=15;
     else if(node.matches('.jk-list-course-action,.jk-alps-source-action,.jk-alps-photo-action,.jk-other-group-action,.jk-list-region'))listSize=14;
-    else if(node.matches('small,.cert-inline,.jk-place-meta,.jk-other-facts,.jk-list-extra,.id,.ux-id,.jk-other-no,.jk-other-meta,.meta'))listSize=13;
+    else if(node.matches('.id,.ux-id,.jk-other-no'))listSize=16;
+    else if(node.matches('.jk-blog-list-number'))listSize=20;
+    else if(node.matches('small,.cert-inline,.jk-place-meta,.jk-other-facts,.jk-list-extra,.jk-other-meta,.meta'))listSize=13;
     else if(node.matches('.pill,.ux-marks span,.jk-season-tag,.jk-season-tags span'))listSize=12;
    }
    if(listPage&&node.matches(':is(.head,.hero,.intro) h1'))listSize=22;
+   if(page==='gallery.html'&&node.matches('.alb-num'))listSize=15;
    const textSize=Math.max(baseSize,listSize);
    const textLine=listSize?Math.max(baseLine,textSize*1.45):baseLine;
    const applied={'font-size':textSize.toFixed(3)+'px','line-height':textLine?textLine.toFixed(3)+'px':node.style.getPropertyValue('line-height')};

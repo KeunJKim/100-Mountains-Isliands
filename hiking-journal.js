@@ -129,10 +129,11 @@
   const used=new Set(),items=post.photos||[],journal=post.journal;
   const media=journal.media||[];
   const headings=journal.headings||[];
+  const heroMedia=Array.isArray(journal.heroMedia)?journal.heroMedia.filter(item=>items.includes(item.src)):[];
   body.classList.toggle('jk-journal-with-lead',journal.lead===true);
   const orderedMedia=['',...headings].flatMap(section=>media.filter(m=>m.section===section).map(m=>m.src));
   const lightItems=[...new Set([
-   ...(media.some(m=>m.src===items[0])?[]:items.slice(0,1)),
+   ...(heroMedia.length?heroMedia.map(item=>item.src):media.some(m=>m.src===items[0])?[]:items.slice(0,1)),
    ...orderedMedia.filter(src=>items.includes(src)),
    ...items
   ])];
@@ -141,11 +142,12 @@
    const f=document.createElement('figure'),b=document.createElement('button'),img=document.createElement('img'),c=document.createElement('figcaption');
    f.className='jk-journal-figure';b.type='button';b.setAttribute('aria-label',(caption||post.title)+' 크게 보기');img.src=src;img.alt=caption||post.title;img.loading='lazy';b.append(img);b.onclick=()=>showLight(lightItems,i);c.textContent=caption||post.title;f.append(b,c);target.append(f);
   }
-  if(!journal.media?.some(m=>m.src===items[0]))figure(items[0],journal.heroCaption,photos);
-  function mediaGroup(media){
+  if(heroMedia.length)mediaGroup(heroMedia,photos);
+  else if(!journal.media?.some(m=>m.src===items[0]))figure(items[0],journal.heroCaption,photos);
+  function mediaGroup(media,container=body){
    const available=media.filter(m=>items.includes(m.src)&&!used.has(m.src));
-   let target=body;
-   if(available.length>1){target=document.createElement('div');target.className='jk-journal-photo-row';target.style.setProperty('--photo-count',available.length);body.append(target)}
+   let target=container;
+   if(available.length>1){target=document.createElement('div');target.className='jk-journal-photo-row';target.style.setProperty('--photo-count',available.length);container.append(target)}
    for(const m of available)figure(m.src,m.caption,target);
    if(available.length>1){
     const images=[...target.querySelectorAll('img')];

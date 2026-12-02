@@ -91,7 +91,7 @@
   }
   const gallery=galleryLink(post,route);
   if(gallery){const link=node('a','이 날짜의 사진 모아 보기 →');link.href=gallery;link.className='jk-blog-route-note';section.append(link);}
-  const source=node('a','GPS 원본 기록 보기 ↗');
+  const source=node('a',route.sourceLabel||'GPS 원본 기록 보기 ↗');
   source.className='jk-blog-route-note';source.href=route.source;source.target='_blank';source.rel='noopener noreferrer';
   section.append(source);
   const show=()=>draw(canvas,route,pins,openPhoto).catch(()=>{
