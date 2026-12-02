@@ -76,7 +76,7 @@
   if(blogEditor(node)||node.matches(readableSummary))return;
   if(node.matches('.jk-record-photo-close')){for(const [key,value]of Object.entries({'min-height':'34px',height:'auto',padding:'6px 12px','font-size':'14px','line-height':'21px','border-radius':'7px'}))node.style.setProperty(key,value,'important');return;}
   if(node.closest('.jk-owner-dialog')){node.style.setProperty('min-height','40px','important');node.style.setProperty('padding','8px 12px','important');return;}
-  if(node.matches('.jk-alps-source-action')){for(const [key,value]of Object.entries({'font-size':'12px','line-height':'18px',padding:'4px 9px','min-height':'28px',height:'auto',margin:'0'}))node.style.setProperty(key,value,'important');return;}
+  if(node.matches('.jk-alps-source-action')){for(const [key,value]of Object.entries({'font-size':'14px','line-height':'21px',padding:'4px 9px','min-height':'31px',height:'auto',margin:'0'}))node.style.setProperty(key,value,'important');return;}
   if(done.has(node)||node.matches('.jk-profile-trigger,.jk-alps-photo-action')||!node.getClientRects().length)return;
   const c=getComputedStyle(node);if(c.display==='none')return;
   // Photograph thumbnails retain their image size; only their separate action buttons shrink.
@@ -115,7 +115,9 @@
  function scaleTypography(){
   const measurements=[];
   const searching=[...document.querySelectorAll('input[type="search"],input[id*="search"]')].some(input=>input.value.trim());
-  const listPage=['mountains.html','islands.html','yeongnam-alps.html','other-hikes.html','overseas-trekking.html','records-to-complete.html','blog.html'].includes(location.pathname.split('/').pop());
+  const page=location.pathname.split('/').pop();
+  const listPage=['mountains.html','islands.html','yeongnam-alps.html','other-hikes.html','overseas-trekking.html','records-to-complete.html','blog.html'].includes(page);
+  const listCards='#cards > .card,#island-cards > .ux-island-card,#alps-records > .record,#list > .card,#list > .other-record-item,#overseas-list > .trek-card';
   for(const node of document.querySelectorAll('body *:not(script):not(style):not(noscript)')){
    // Inline children also need their parent's line-box metrics reduced.
    if(node.matches('img,svg,canvas,iframe,br,hr,source,video,audio,path,polyline,polygon,circle,rect'))continue;
@@ -150,7 +152,19 @@
    const adminSize=location.pathname.endsWith('/other-hikes.html')?(node.matches('.toolbar-actions>a.btn')?13.013:node.matches('.other-admin>summary')?11.76:0):0;
    const gpsStatSize=document.getElementById('gpx-payload')?(node.matches('#stats>div>small')?14:node.matches('#stats>div>strong')?16:0):0;
    const requestedLabelSize=searchSize||ownerSize||adminSize||gpsStatSize||(node.matches('.photo-card .cardinfo strong')?13:node.matches('.photo-card .cardinfo small')?11:node.matches('.photo-card .photo-caption,#lb-photo-description')?14:node.matches('.jk-photo-nav button,.jk-photo-caption,.jk-record-photo-close')?14:node.matches('#cards .jk-list-region,#island-cards .jk-list-region')?13:node.matches('.jk-site-name')?16:node.matches('.jk-site-page')?13:node.matches('.jk-site-description,.jk-site-signature,.jk-site-divider,.stats .stat>span')?12:0);
-   const textSize=requestedLabelSize|| (listCourse?12:alpsPhoto?14:detailText?detailSize:mapReading?mapSize:size*ratio),textLine=adminSize?adminSize*1.65:requestedLabelSize?requestedLabelSize*1.5:listCourse?18:alpsPhoto?21:detailText?detailSize*1.6:mapReading?mapSize*1.5:line*ratio;
+   const baseSize=requestedLabelSize||(listCourse?12:alpsPhoto?14:detailText?detailSize:mapReading?mapSize:size*ratio);
+   const baseLine=adminSize?adminSize*1.65:requestedLabelSize?requestedLabelSize*1.5:listCourse?18:alpsPhoto?21:detailText?detailSize*1.6:mapReading?mapSize*1.5:line*ratio;
+   let listSize=0;
+   if(listPage&&node.closest(listCards)){
+    if(node.matches('h2,h3,.jk-place-heading strong,.jk-alps-title-link'))listSize=18;
+    else if(node.matches('.jk-guide-intro,.jk-alps-intro,.jk-other-intro,.trek-copy p,p'))listSize=15;
+    else if(node.matches('.jk-list-course-action,.jk-alps-source-action,.jk-alps-photo-action,.jk-other-group-action,.jk-list-region'))listSize=14;
+    else if(node.matches('small,.cert-inline,.jk-place-meta,.jk-other-facts,.jk-list-extra,.id,.ux-id,.jk-other-no,.jk-other-meta,.meta'))listSize=13;
+    else if(node.matches('.pill,.ux-marks span,.jk-season-tag,.jk-season-tags span'))listSize=12;
+   }
+   if(listPage&&node.matches(':is(.head,.hero,.intro) h1'))listSize=22;
+   const textSize=Math.max(baseSize,listSize);
+   const textLine=listSize?Math.max(baseLine,textSize*1.45):baseLine;
    const applied={'font-size':textSize.toFixed(3)+'px','line-height':textLine?textLine.toFixed(3)+'px':node.style.getPropertyValue('line-height')};
    node.style.setProperty('font-size',applied['font-size'],'important');
    if(line||detailText)node.style.setProperty('line-height',applied['line-height'],'important');
