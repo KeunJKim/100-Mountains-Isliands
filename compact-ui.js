@@ -125,7 +125,7 @@
    // Inline children also need their parent's line-box metrics reduced.
    if(node.matches('img,svg,canvas,iframe,br,hr,source,video,audio,path,polyline,polygon,circle,rect'))continue;
    if(node.matches(readableSummary))continue;
-   if(node.id==='article-title'||node.closest('.jk-hiking-journal,.jk-journal-hero')||blogEditor(node))continue;
+   if(node.matches('#article-title,#article-detail')||node.closest('.jk-hiking-journal,.jk-journal-hero')||blogEditor(node))continue;
    const c=getComputedStyle(node),size=px(c.fontSize),line=px(c.lineHeight);
    if(!size)continue;
    measurements.push([node,size,line]);
@@ -251,6 +251,9 @@
   });
   document.querySelectorAll(controls).forEach(compact);
   scaleTypography();
+  const articleDetail=document.getElementById('article-detail');
+  const articleCopy=document.querySelector('#article-body.jk-hiking-journal > p:not(:first-child)');
+  if(articleDetail)articleDetail.style.setProperty('--article-detail-size',articleCopy?getComputedStyle(articleCopy).fontSize:'');
   compactLayout();
   // Keep enlarged flyouts inside the viewport when their parent wraps to a new row.
   for(const drop of document.querySelectorAll('.jk-nav-group[open]>.jk-nav-drop,.jk-all-menu[open]>.jk-all-panel')){
