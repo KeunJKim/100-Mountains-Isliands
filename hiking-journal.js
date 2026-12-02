@@ -18,9 +18,10 @@
  #article-body.jk-hiking-journal h3::before{content:'◆';display:inline-block;margin-right:8px;color:#426348;font-size:.75em;vertical-align:2px}
  .jk-journal-overview{width:100%;margin:0;border:1px solid #ccd8cf;border-top:3px solid #557760;border-radius:9px;border-collapse:separate;border-spacing:0;overflow:hidden;table-layout:fixed;background:#fdfefa;color:#263a2e;font-size:16px;line-height:1.5}
  .jk-journal-overview tr+tr>*{border-top:1px solid #d8e0d8}
- .jk-journal-overview :is(th,td){padding:9px 12px;vertical-align:middle;text-align:start;overflow-wrap:anywhere}
- .jk-journal-overview col:nth-child(3n+1){width:2.8rem}
- .jk-journal-overview col:nth-child(3n+2){width:17%}
+ #article-body.jk-hiking-journal h3:has(+ :is(.jk-journal-overview,.jk-journal-guide-wrap)){margin-bottom:8px!important}
+ .jk-journal-overview :is(th,td){padding:6px 9px;vertical-align:middle;text-align:start;overflow-wrap:anywhere;word-break:keep-all}
+ .jk-journal-overview col:nth-child(3n+1){width:5%}
+ .jk-journal-overview col:nth-child(3n+2){width:14%}
  .jk-journal-overview th{background:#eef3ec!important;color:#2d4838!important;font-weight:700;border-inline-end:1px solid #ccd8cf}
  .jk-journal-overview td{font-variant-numeric:tabular-nums;border-color:#d8e0d8!important}
  .jk-journal-overview tr:hover td{background:#fdfefa!important}
@@ -29,16 +30,21 @@
  .jk-journal-overview .jk-overview-course td:last-child{background:#f0f5ee!important;color:#274333;font-weight:600}
  .jk-journal-guide th[scope=col]{border-bottom:1px solid #ccd8cf}
  .jk-journal-guide :is(th,td)+:is(th,td){border-inline-start:1px solid #d8e0d8}
- .jk-journal-guide th:first-child{width:19%}
- .jk-journal-guide th:nth-child(3){width:24%}
- .jk-journal-guide th:nth-child(4){width:16%}
- @media(max-width:650px){.jk-journal-guide-wrap{overflow-x:auto}.jk-journal-guide{display:table!important;min-width:510px}.jk-journal-guide tbody{display:table-row-group!important}.jk-journal-guide tr{display:table-row!important}}
- .jk-journal-overview-divider{margin:9px 0 10px;border:0;border-top:1px solid #d3ded3}
+ .jk-journal-guide-wrap{margin-bottom:8px;overflow-x:auto}
+ .jk-journal-guide-routes{min-width:720px}
+ .jk-journal-guide-routes th:nth-child(1){width:14%}
+ .jk-journal-guide-routes th:nth-child(2){width:52%}
+ .jk-journal-guide-routes th:nth-child(3){width:16%}
+ .jk-journal-guide-routes th:nth-child(4){width:18%}
+ .jk-journal-guide-status th:first-child{width:18%}
+ .jk-journal-guide-line{display:block}
+ @media(max-width:650px){.jk-journal-guide{display:table!important}.jk-journal-guide-status th:first-child{width:25%}.jk-journal-guide tbody{display:table-row-group!important}.jk-journal-guide tr{display:table-row!important}}
+ .jk-journal-overview-divider{margin:6px 0 8px;border:0;border-top:1px solid #d3ded3}
  @media(max-width:650px){
   .jk-journal-overview,.jk-journal-overview tbody{display:block}
   .jk-journal-overview colgroup{display:none}
-  .jk-journal-overview tr{display:grid;grid-template-columns:2.5rem minmax(5.75rem,27%) minmax(0,1fr)}
-  .jk-journal-overview :is(th,td){padding:7px 8px}
+  .jk-journal-overview tr{display:grid;grid-template-columns:2.15rem minmax(4.9rem,24%) minmax(0,1fr)}
+  .jk-journal-overview :is(th,td){padding:6px 8px}
   .jk-journal-overview tr>:nth-child(n+4){border-top:1px solid #d8e0d8}
   .jk-journal-overview td:nth-child(4){border-inline-start:0}
  }
@@ -110,16 +116,51 @@
   }
   node.append(document.createTextNode(text.slice(end)));
  }
+ function balancedGuideLines(value,split,join){
+  const parts=value.split(split);
+  if(parts.length<2)return [value];
+  const midpoint=value.length/2;
+  let i=1,length=parts[0].length;
+  for(let boundary=2;boundary<parts.length;boundary++){
+   const nextLength=length+join.length+parts[boundary-1].length;
+   if(Math.abs(nextLength-midpoint)>=Math.abs(length-midpoint))break;
+   i=boundary;length=nextLength;
+  }
+  return [parts.slice(0,i).join(join).trim(),parts.slice(i).join(join).trim()];
+ }
+ function courseGuideLines(value,column){
+  if(column===0)return value.includes('→')?balancedGuideLines(value,/(?=→)/,''):balancedGuideLines(value,/\s+/,' ');
+  if(column===1)return balancedGuideLines(value,/(?=→)/,'');
+  if(column===2){
+   const [distance,time]=value.split(' · ');
+   if(time?.startsWith('거리 미확인')&&/시간|분/.test(distance))return [time,distance];
+   if(time)return [distance,value.slice(distance.length+3)];
+  }
+  return [value];
+ }
  function appendGuideTable(body,block,section,labels){
-  const headers=section==='다른 등산 코스'?['코스','주요 경로','거리·시간','공식 안내']:['구분','확인 내용'];
+  const isCourse=section==='다른 등산 코스';
+  const headers=isCourse?['코스','주요 경로','거리·시간','공식 안내']:['구분','확인 내용'];
   const rows=block.split('\n').map(line=>line.split(' | '));
   if(rows.some(row=>row.length!==headers.length||row.some(value=>!value.trim())))return false;
   const wrap=document.createElement('div');wrap.className='jk-journal-guide-wrap';
-  const table=document.createElement('table');table.className='jk-journal-overview jk-journal-guide';table.setAttribute('aria-label',section);
+  const table=document.createElement('table');
+  table.className='jk-journal-overview jk-journal-guide '+(isCourse?'jk-journal-guide-routes':'jk-journal-guide-status');
+  table.setAttribute('aria-label',section);
   const head=table.createTHead().insertRow();
   for(const label of headers){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th);}
   const tbody=table.createTBody();
-  for(const data of rows){const row=tbody.insertRow();for(const value of data)appendText(row.insertCell(),value,labels);}
+  for(const data of rows){
+   const row=tbody.insertRow();
+   data.forEach((value,column)=>{
+    const cell=row.insertCell();
+    const lines=isCourse?courseGuideLines(value,column):[value];
+    if(lines.length===1){appendText(cell,value,labels);return;}
+    lines.forEach(line=>{
+     const span=document.createElement('span');span.className='jk-journal-guide-line';appendText(span,line,labels);cell.append(span,' ');
+    });
+   });
+  }
   wrap.append(table);body.append(wrap);return true;
  }
  window.JKHikingJournal={render(post,{body,photos,showLight}){
