@@ -6,14 +6,16 @@
  const hikeDialog=':is(dialog#details,dialog#detail.detail,dialog.jk-list-hike-dialog)';
  const summaryFields=':is(.ux-record-panel .ux-date-record > .ux-info,.jk-summary-section > .jk-detail-info-grid)';
  const recordLinks=':is(.ux-record-panel .ux-date-record > .ux-actions,.ux-date-record .jk-gps-map-actions,body:has(#gpx-payload) :is(#links,.jk-gps-map-actions)) > :is(a,button), .jk-other-record-return';
- const readableSummary=[
+ const readableElements=[
   '.ux-record-panel .ux-date-record > :is(h4,.ux-help,.ux-empty)',
   summaryFields+' :is(dt,dd,dd a)',
   '.ux-record-panel .ux-course-dates > :is(span,button)',
   hikeDialog+' :is(.dhead #dialogTitle,#detail-title,#close,header h2,.jk-list-hike-close)',
   hikeDialog+' > .jk-editor-window-bar > :is(span,button)',
   '.jk-summary-section > h3',
-  recordLinks
+  recordLinks,
+  '#summit-filters > button',
+  '#alps-records .jk-alps-title'
  ].join(',');
  style.textContent=`
  html body{font-size:14px;line-height:1.65}
@@ -76,7 +78,7 @@
  const px=s=>Number.parseFloat(s)||0;
  const blogEditor=node=>(location.pathname.endsWith('/blog.html')&&node.closest('#admin-view'))||node.closest('body.jk-representative-home .jk-home-background-dialog');
  function compact(node){
-  if(blogEditor(node)||node.matches(readableSummary))return;
+  if(blogEditor(node)||node.matches(readableElements))return;
   if(node.matches('.jk-record-photo-close')){for(const [key,value]of Object.entries({'min-height':'34px',height:'auto',padding:'6px 12px','font-size':'14px','line-height':'21px','border-radius':'7px'}))node.style.setProperty(key,value,'important');return;}
   if(node.closest('.jk-owner-dialog')){node.style.setProperty('min-height','40px','important');node.style.setProperty('padding','8px 12px','important');return;}
   if(node.matches('.jk-alps-source-action')){for(const [key,value]of Object.entries({'font-size':'14px','line-height':'21px',padding:'4px 9px','min-height':'31px',height:'auto',margin:'0'}))node.style.setProperty(key,value,'important');return;}
@@ -124,7 +126,7 @@
   for(const node of document.querySelectorAll('body *:not(script):not(style):not(noscript)')){
    // Inline children also need their parent's line-box metrics reduced.
    if(node.matches('img,svg,canvas,iframe,br,hr,source,video,audio,path,polyline,polygon,circle,rect'))continue;
-   if(node.matches(readableSummary))continue;
+   if(node.matches(readableElements))continue;
    if(node.matches('#article-title,#article-detail')||node.closest('.jk-hiking-journal,.jk-journal-hero')||blogEditor(node))continue;
    const c=getComputedStyle(node),size=px(c.fontSize),line=px(c.lineHeight);
    if(!size)continue;
@@ -177,7 +179,7 @@
    fontStates.set(node,{original,applied});
   }
   for(const node of document.querySelectorAll(controls+',h1,h2,h3,h4,p')){
-   if(blogEditor(node)||node.closest('.jk-owner-dialog')||node.matches('.jk-record-photo-close')||node.matches(readableSummary)||spacingDone.has(node)||!node.getClientRects().length)continue;
+   if(blogEditor(node)||node.closest('.jk-owner-dialog')||node.matches('.jk-record-photo-close')||node.matches(readableElements)||spacingDone.has(node)||!node.getClientRects().length)continue;
    const c=getComputedStyle(node);
    if(node.matches(controls)&&!node.querySelector('img')){
     const pads=['top','right','bottom','left'].map(side=>[side,px(c.getPropertyValue('padding-'+side))]);
@@ -244,7 +246,7 @@
   for(const menu of document.querySelectorAll('.ux-context-links')){if(!menu.querySelector('a[href*="overseas-trekking.html"]')){const a=document.createElement('a');a.href='https://keunjkim.github.io/100-Mountains-Isliands/overseas-trekking.html';a.textContent='해외트래킹';menu.append(a);}}
 
   document.querySelectorAll('h1,h2,h3,h4,p').forEach(node=>{
-   if(node.id==='article-title'||node.matches('#article-body.jk-journal-with-lead > p:first-child')||blogEditor(node)||node.matches(readableSummary))return;
+   if(node.id==='article-title'||node.matches('#article-body.jk-journal-with-lead > p:first-child')||blogEditor(node)||node.matches(readableElements))return;
    if(texts.has(node)||!node.getClientRects().length)return;
    const size=px(getComputedStyle(node).fontSize),cap={H1:30,H2:24,H3:19,H4:17,P:16}[node.tagName];
    if(size>cap)node.style.setProperty('font-size',cap+'px','important');texts.add(node);
