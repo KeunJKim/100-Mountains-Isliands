@@ -553,7 +553,21 @@
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
       "referenceRoute": "대흥사 → 일지암 → 만일암터 → 만일재 → 구름다리 → 만일재 → 가련봉 → 오심재 → 고계봉 → 집단시설지구",
       "referenceRouteSource": "https://www.foresttrip.go.kr/pot/cc/hm/selectHndfmsmtnMngmeDtl.do?fmmntArcd=08&fmmntSeq=71971&nowPage=1&preSrchArea=08&preSrchWrd=&srchArea=08&srchWrd=",
-      "referenceRouteSourceLabel": "숲나들e 두륜산 추천코스"
+      "referenceRouteSourceLabel": "숲나들e 두륜산 추천코스",
+      "updatedAt": "2026-12-03T03:10:40.404Z",
+      "visitsByDate": {
+        "2022-01-09": {
+          "route": "대흥사 일주문주차장 -> 대흥사 -> 만일재 -> 두륜산(가련봉) -> 도승봉 -> 대흥사 -> 일주문주차장",
+          "start": "대흥사 일주문 주차장",
+          "parking": "대흥사 일주문 주차장",
+          "difficulty": "보통"
+        }
+      },
+      "route": "대흥사 일주문주차장 -> 대흥사 -> 만일재 -> 두륜산(가련봉) -> 도승봉 -> 대흥사 -> 일주문주차장",
+      "start": "대흥사 일주문 주차장",
+      "parking": "대흥사 일주문 주차장",
+      "difficulty": "보통",
+      "hikeDate": "2022-01-09"
     },
     "46": {
       "hikeDate": "2022-03-12",
