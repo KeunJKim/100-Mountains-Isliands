@@ -66,7 +66,7 @@
  #article-photos.jk-journal-hero{display:block;margin:18px 0 26px!important}
  #article-photos.jk-journal-hero:empty{display:none;margin:0!important}
  #article-body.jk-hiking-journal a{font-size:inherit!important;line-height:inherit!important;text-decoration:underline;text-underline-offset:3px}
- #article-body.jk-hiking-journal.jk-journal-with-lead > p:first-child{font-size:18px!important}
+ #article-body.jk-hiking-journal.jk-journal-with-lead > p:first-child{font-size:19px!important}
  @media(max-width:600px){#article-body.jk-hiking-journal p{font-size:16px!important}.jk-journal-figure{margin:16px 0 22px!important}}
  `;
  document.head.append(style);
@@ -177,12 +177,11 @@
  window.JKHikingJournal={render(post,{body,photos,showLight}){
   body.classList.remove('jk-hiking-journal','jk-journal-with-lead');photos.classList.remove('jk-journal-hero');
   if(post.journal?.version!==1)return false;
-  body.replaceChildren();photos.replaceChildren();body.classList.add('jk-hiking-journal');photos.classList.add('jk-journal-hero');
+  body.replaceChildren();photos.replaceChildren();body.classList.add('jk-hiking-journal','jk-journal-with-lead');photos.classList.add('jk-journal-hero');
   const used=new Set(),items=post.photos||[],journal=post.journal;
   const media=journal.media||[];
   const headings=journal.headings||[];
   const heroMedia=Array.isArray(journal.heroMedia)?journal.heroMedia.filter(item=>items.includes(item.src)):[];
-  body.classList.toggle('jk-journal-with-lead',journal.lead===true);
   const orderedMedia=['',...headings].flatMap(section=>media.filter(m=>m.section===section).map(m=>m.src));
   const lightItems=[...new Set([
    ...(heroMedia.length?heroMedia.map(item=>item.src):media.some(m=>m.src===items[0])?[]:items.slice(0,1)),
