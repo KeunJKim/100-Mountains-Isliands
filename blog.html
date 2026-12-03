@@ -29,7 +29,8 @@ html body #list-view #cards>.card>.jk-season-tags{grid-column:1 / -1;grid-row:4;
 @media(max-width:600px){#list-view #cards{grid-template-columns:minmax(0,1fr)}}
 .card .body{padding:17px}
 #article-view > :is(#article-type,#article-title,#article-detail,#article-list-links,#article-body){padding-inline:5mm 3mm}
-#article-view > #back{margin-inline:5mm 3mm;font-size:18px!important;line-height:1.45!important;min-height:42px!important;padding:8px 16px!important}
+#article-view .jk-blog-map{isolation:isolate}
+#article-view > #back{position:sticky;top:calc(var(--blog-nav-height,0px) + 8px);z-index:20;margin-inline:5mm 3mm;font-size:18px!important;line-height:1.45!important;min-height:42px!important;padding:8px 16px!important}
 
 #article-photos img{max-height:530px}
 @media(max-width:700px){.hero{padding:38px 0 30px}.photos{grid-template-columns:1fr}}
@@ -130,11 +131,15 @@ html body #admin-view .saved button{font-size:14px!important;padding:6px 10px!im
 <div id="lightbox" class="lightbox hidden" role="dialog" aria-label="사진 확대 보기"><button id="close-lightbox" class="close" aria-label="닫기">×</button><button id="prev" type="button" aria-label="이전 사진">← 이전 사진</button><img id="big-photo" alt="산행 사진 확대"><button id="next" type="button" aria-label="다음 사진">다음 사진 →</button><button id="return-photo" type="button">전 페이지로 돌아가기</button></div>
 <script src="hiking-journal.js?v=20261203-intro-19"></script>
 <script src="blog-list-numbers.js?v=20261129-linked-course"></script>
-<script src="blog-route.js?v=20261203-map-inset"></script>
+<script src="blog-route.js?v=20261203-sticky-list"></script>
 <script>
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
+const navigation=$('ux-navigation');
+const syncListButtonOffset=()=>$('article-view').style.setProperty('--blog-nav-height',navigation.getBoundingClientRect().height+'px');
+syncListButtonOffset();
+new ResizeObserver(syncListButtonOffset).observe(navigation);
 const REPO='KeunJKim/100-Mountains-Isliands',DATA='blog-posts.json';
 const S={posts:[],filter:'all',token:'',admin:false,current:null,pendingEdit:null,editing:null,photos:[],lightPhotos:[],lightIndex:0};
 const cat={mountain:'BAC 100대명산',island:'BAC 섬&산100',other:'명산외산행',overseas:'해외트래킹'};

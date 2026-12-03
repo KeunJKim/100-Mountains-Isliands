@@ -145,7 +145,8 @@
     else addRoute(section,route,post,showLight);
     if(new URLSearchParams(location.search).get('view')==='gps'){
      const header=document.getElementById('ux-navigation');
-     section.style.scrollMarginTop=((header?.getBoundingClientRect().height||0)+12)+'px';
+     const listButton=document.getElementById('back');
+     section.style.scrollMarginTop=((header?.getBoundingClientRect().height||0)+(listButton?.getBoundingClientRect().height||0)+20)+'px';
      requestAnimationFrame(()=>{if(section.isConnected)section.scrollIntoView({block:'start',behavior:'instant'});});
     }
    }).catch(()=>section.remove());
