@@ -36,6 +36,8 @@
  .jk-journal-guide-routes th:nth-child(2){width:52%}
  .jk-journal-guide-routes th:nth-child(3){width:16%}
  .jk-journal-guide-routes th:nth-child(4){width:18%}
+ .jk-journal-guide-routes td:nth-child(2){text-wrap:balance;word-break:keep-all}
+ .jk-journal-guide-routes .jk-journal-route-step{display:inline-block;max-width:100%;vertical-align:baseline}
  .jk-journal-guide-status th:first-child{width:18%}
  .jk-journal-guide-line{display:block}
  @media(max-width:650px){.jk-journal-guide{display:table!important}.jk-journal-guide-status th:first-child{width:25%}.jk-journal-guide tbody{display:table-row-group!important}.jk-journal-guide tr{display:table-row!important}}
@@ -130,7 +132,6 @@
  }
  function courseGuideLines(value,column){
   if(column===0)return value.includes('→')?balancedGuideLines(value,/(?=→)/,''):balancedGuideLines(value,/\s+/,' ');
-  if(column===1)return balancedGuideLines(value,/(?=→)/,'');
   if(column===2){
    const [distance,time]=value.split(' · ');
    if(time?.startsWith('거리 미확인')&&/시간|분/.test(distance))return [time,distance];
@@ -154,6 +155,15 @@
    const row=tbody.insertRow();
    data.forEach((value,column)=>{
     const cell=row.insertCell();
+    if(isCourse&&column===1&&value.includes('→')){
+     value.split(/\s*→\s*/).forEach((step,index)=>{
+      const span=document.createElement('span');span.className='jk-journal-route-step';
+      if(index)cell.append(' ');
+      appendText(span,index?'→ '+step:step,labels);
+      cell.append(span);
+     });
+     return;
+    }
     const lines=isCourse?courseGuideLines(value,column):[value];
     if(lines.length===1){appendText(cell,value,labels);return;}
     lines.forEach(line=>{
