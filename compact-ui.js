@@ -16,7 +16,7 @@
   recordLinks,
   '#summit-filters > button',
   '#alps-records .jk-alps-title',
-  '#article-view > :is(#back,#article-type,#article-list-links),#article-list-links a'
+  '#article-view #back,#article-view > :is(#article-type,#article-list-links),#article-list-links a'
  ].join(',');
  style.textContent=`
  html body{font-size:14px;line-height:1.65}
