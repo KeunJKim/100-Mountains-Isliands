@@ -4,8 +4,53 @@
  if(document.getElementById('jk-gps-map-style'))return;
  const base='https://keunjkim.github.io/100-Mountains-Isliands/';
  const style=document.createElement('style');style.id='jk-gps-map-style';
- style.textContent='.jk-gps-map-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.jk-gps-map-actions a,.jk-gps-map-actions button,.jk-gps-large-close{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 14px;border:1px solid #a48a61;border-radius:22px;background:#fff3d9;color:#29462a!important;font:700 13px/1.45 "Malgun Gothic",sans-serif;text-decoration:none;cursor:pointer}html body .jk-gps-map-actions button{background:#fff3d9!important;color:#173847!important}.jk-gps-map-actions :focus-visible,.jk-gps-large-close:focus-visible{outline:3px solid #b67425;outline-offset:3px}.jk-gps-large-dialog{position:fixed;inset:0;width:min(1400px,96vw);max-width:96vw;height:92dvh;max-height:94dvh;box-sizing:border-box;padding:14px;border:1px solid #a48a61;border-radius:14px;background:#fffdf8;color:#29462a;overflow:hidden}.jk-gps-large-dialog>.jk-editor-window-bar{flex-shrink:0;margin-bottom:0!important}.jk-gps-large-dialog.jk-editor-window{min-height:320px}.jk-gps-large-dialog[open]{display:flex;flex-direction:column;gap:10px}.jk-gps-large-dialog::backdrop{background:transparent;pointer-events:none}.jk-gps-paired-map.jk-editor-window{min-height:180px!important}.jk-gps-paired-editor.jk-editor-window{min-height:180px!important}.jk-gps-large-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}.jk-gps-large-head h2{flex:1;min-width:120px;font:700 19px/1.4 "Malgun Gothic",sans-serif;margin:0}.jk-gps-large-dialog .jk-expanded-map{height:auto!important;min-height:0!important;flex:1;width:100%!important;display:block!important;margin:0!important}.jk-gps-large-footer{padding-right:46px;display:flex;justify-content:flex-end;flex-shrink:0}.jk-gps-large-dialog .jk-expanded-map>svg{height:100%;width:100%}@media(max-width:600px){.jk-gps-large-dialog{width:98vw;max-width:98vw;height:94dvh;padding:9px}.jk-gps-large-head h2{font-size:16px}.jk-gps-map-actions a,.jk-gps-map-actions button{font-size:12px;padding:8px 11px}}';document.head.append(style);
+ style.textContent='.jk-gps-map-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.jk-gps-map-actions a,.jk-gps-map-actions button,.jk-gps-large-close{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 14px;border:1px solid #a48a61;border-radius:22px;background:#fff3d9;color:#29462a!important;font:700 13px/1.45 "Malgun Gothic",sans-serif;text-decoration:none;cursor:pointer}html body .jk-gps-map-actions button{background:#fff3d9!important;color:#173847!important}.jk-gps-map-actions :focus-visible,.jk-gps-large-close:focus-visible{outline:3px solid #b67425;outline-offset:3px}.jk-gps-large-dialog{position:fixed;inset:0;width:min(1400px,96vw);max-width:96vw;height:92dvh;max-height:94dvh;box-sizing:border-box;padding:14px;border:1px solid #a48a61;border-radius:14px;background:#fffdf8;color:#29462a;overflow:hidden}.jk-gps-large-dialog>.jk-editor-window-bar{flex-shrink:0;margin-bottom:0!important}.jk-gps-large-dialog.jk-editor-window{min-height:320px}.jk-gps-large-dialog[open]{display:flex;flex-direction:column;gap:10px}.jk-gps-large-dialog::backdrop{background:transparent;pointer-events:none}.jk-gps-large-dialog:not(.jk-gps-paired-map)::backdrop{pointer-events:auto}.jk-gps-paired-map.jk-editor-window{min-height:180px!important}.jk-gps-paired-editor.jk-editor-window{min-height:180px!important}.jk-gps-large-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}.jk-gps-large-head h2{flex:1;min-width:120px;font:700 19px/1.4 "Malgun Gothic",sans-serif;margin:0}.jk-gps-large-dialog .jk-expanded-map{height:auto!important;min-height:0!important;flex:1;width:100%!important;display:block!important;margin:0!important}.jk-gps-large-footer{padding-right:46px;display:flex;justify-content:flex-end;flex-shrink:0}.jk-gps-large-dialog .jk-expanded-map>svg{height:100%;width:100%}@media(max-width:600px){.jk-gps-large-dialog{width:98vw;max-width:98vw;height:94dvh;padding:9px}.jk-gps-large-head h2{font-size:16px}.jk-gps-map-actions a,.jk-gps-map-actions button{font-size:12px;padding:8px 11px}}';document.head.append(style);
  const valid=p=>p&&Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon))&&Math.abs(Number(p.lat))<=90&&Math.abs(Number(p.lon))<=180;
+ function isolateMapInput(dialog,editor,opener){
+  const controller=new AbortController();
+  const options={capture:true,signal:controller.signal};
+  const paneOf=target=>dialog.contains(target)?dialog:editor?.contains(target)?editor:null;
+  const containsPoint=(pane,event)=>{
+   const rect=pane.getBoundingClientRect();
+   return event.clientX>=rect.left&&event.clientX<rect.right&&event.clientY>=rect.top&&event.clientY<rect.bottom;
+  };
+  const block=event=>{event.preventDefault();event.stopImmediatePropagation();};
+  let active=opener.closest('.ux-form')&&editor?editor:dialog;
+  let activation,heldPointer,skipClick=false;
+  dialog.tabIndex=-1;
+  document.addEventListener('focusin',event=>{
+   const pane=paneOf(event.target);
+   if(pane)active=pane;
+  },options);
+  document.addEventListener('pointerdown',event=>{
+   skipClick=false;
+   const pane=paneOf(event.target);
+   if(pane===active){heldPointer=event.pointerId;return;}
+   if(editor&&pane&&event.button===0&&!containsPoint(active,event)){
+    activation={pane,id:event.pointerId,x:event.clientX,y:event.clientY};
+   }
+   block(event);
+  },options);
+  document.addEventListener('pointerup',event=>{
+   if(heldPointer===event.pointerId){heldPointer=null;return;}
+   const start=activation;
+   activation=null;
+   if(start?.id===event.pointerId&&paneOf(event.target)===start.pane&&
+      Math.hypot(event.clientX-start.x,event.clientY-start.y)<=6){
+    active=start.pane;
+    active.focus({preventScroll:true});
+   }
+   skipClick=true;
+   block(event);
+  },options);
+  document.addEventListener('pointercancel',()=>{activation=null;heldPointer=null;},options);
+  for(const type of ['click','dblclick','auxclick','contextmenu','wheel','pointerover','mouseover','pointermove']){
+   document.addEventListener(type,event=>{
+    if(paneOf(event.target)!==active||(type==='click'&&event.detail>0&&skipClick))block(event);
+   },{...options,passive:false});
+  }
+  return ()=>controller.abort();
+ }
  function decodeFirst(encoded){let i=0,lat=0,lon=0;for(let axis=0;axis<2;axis++){let shift=0,value=0,b;do{if(i>=encoded.length||shift>30)return null;b=encoded.charCodeAt(i++)-63;value|=(b&31)<<shift;shift+=5;}while(b>=32);const delta=(value&1)?~(value>>1):value>>1;if(axis===0)lat=delta;else lon=delta;}return{lat:lat/1e5,lon:lon/1e5};}
  let sources;
  function loadSources(){if(!sources)sources=fetch(base+'ramblr-supplements.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json();}).catch(()=>({}));return sources;}
@@ -27,7 +72,7 @@
   if(available.length){const independent=document.createElement('button');independent.type='button';independent.className='jk-gps-large-close';independent.textContent='독립 창으로 보기 ↗';independent.onclick=()=>{const popup=window.open(base+'gpx-companion.html?v=20261124-independent1','_blank','popup=yes,width=900,height=760,resizable=yes,scrollbars=yes');if(!popup){independent.textContent='팝업 허용 후 다시 열기 ↗';return;}const payload={title:title.textContent,records:available.map(g=>({routes:g.routes||[],distanceKm:g.distanceKm,elapsed:g.elapsed,title:g.title||''}))};const receive=e=>{if(e.source!==popup||e.origin!==location.origin||e.data!=='jk-gpx-ready')return;popup.postMessage({type:'jk-gpx-records',payload},location.origin);window.removeEventListener('message',receive);};window.addEventListener('message',receive);setTimeout(()=>window.removeEventListener('message',receive),30000);};head.insertBefore(independent,top);}
   const footer=document.createElement('div');footer.className='jk-gps-large-footer';const bottom=top.cloneNode(true);bottom.textContent='닫기 · 산행 기록으로';footer.append(bottom);dialog.append(head);(editor||document.body).append(dialog);map.classList.add('jk-expanded-map');dialog.append(map,footer);
   const resize=()=>requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
-  const sizeObserver=new ResizeObserver(resize);sizeObserver.observe(dialog);let closed=false,restoreButtons=[];
+  const sizeObserver=new ResizeObserver(resize);sizeObserver.observe(dialog);let closed=false,restoreButtons=[],releaseInput;
   const position=(panel,left,top,width,height)=>{window.JKEditorWindows?.reset(panel);for(const [key,value]of Object.entries({position:'fixed',inset:'auto',left:left+'px',top:top+'px',right:'auto',bottom:'auto',margin:'0',width:width+'px',height:height+'px','box-sizing':'border-box','max-width':'calc(100vw - 24px)','max-height':'calc(100dvh - 24px)'}))panel.style.setProperty(key,value,'important');};
   const arrange=()=>{if(!editor)return;const pad=12,gap=16;
    if(innerWidth>=1050){const width=Math.floor((innerWidth-pad*2-gap)/2);position(dialog,pad,pad,width,innerHeight-pad*2);position(editor,pad+width+gap,pad,innerWidth-pad*2-gap-width,innerHeight-pad*2);}
@@ -35,10 +80,10 @@
    resize();
   };
   const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();}};
-  const close=()=>{if(closed)return;closed=true;sizeObserver.disconnect();window.removeEventListener('resize',onViewport);document.removeEventListener('keydown',key,true);for(const button of restoreButtons)button.removeEventListener('click',pairedRestore,true);editor?.removeEventListener('close',close);if(dialog.matches(':popover-open'))dialog.hidePopover();dialog.removeAttribute('open');dialog.dispatchEvent(new Event('close'));map.classList.remove('jk-expanded-map');if(marker.isConnected)marker.replaceWith(map);dialog.remove();if(editor){editor.classList.remove('jk-gps-paired-editor');window.JKEditorWindows?.reset(editor);editor.style.cssText=originalStyle;window.JKEditorWindows?.setOffset(editor,originalOffset?.x||0,originalOffset?.y||0);}resize();opener.focus({preventScroll:true});};
+  const close=()=>{if(closed)return;closed=true;releaseInput?.();sizeObserver.disconnect();window.removeEventListener('resize',onViewport);document.removeEventListener('keydown',key,true);for(const button of restoreButtons)button.removeEventListener('click',pairedRestore,true);editor?.removeEventListener('close',close);if(dialog.matches(':popover-open'))dialog.hidePopover();dialog.removeAttribute('open');dialog.dispatchEvent(new Event('close'));map.classList.remove('jk-expanded-map');if(marker.isConnected)marker.replaceWith(map);dialog.remove();if(editor){editor.classList.remove('jk-gps-paired-editor');window.JKEditorWindows?.reset(editor);editor.style.cssText=originalStyle;window.JKEditorWindows?.setOffset(editor,originalOffset?.x||0,originalOffset?.y||0);}resize();opener.focus({preventScroll:true});};
   const pairedRestore=e=>{if(!editor)return;e.preventDefault();e.stopImmediatePropagation();arrange();};dialog.addEventListener('jk-gps-close',close);
   let viewport=innerWidth+'x'+innerHeight;const onViewport=()=>{const next=innerWidth+'x'+innerHeight;if(next===viewport)return;viewport=next;arrange();};
-  top.onclick=bottom.onclick=close;editor?.addEventListener('close',close);document.addEventListener('keydown',key,true);window.addEventListener('resize',onViewport);if(editor){editor.classList.add('jk-gps-paired-editor');dialog.classList.add('jk-gps-paired-map');}dialog.showPopover();window.JKEditorWindows?.refresh();restoreButtons=[dialog,editor].filter(Boolean).flatMap(panel=>[...panel.querySelectorAll(':scope>.jk-editor-window-bar button')]);for(const button of restoreButtons)button.addEventListener('click',pairedRestore,true);arrange();resize();
+  top.onclick=bottom.onclick=close;editor?.addEventListener('close',close);document.addEventListener('keydown',key,true);window.addEventListener('resize',onViewport);if(editor){editor.classList.add('jk-gps-paired-editor');dialog.classList.add('jk-gps-paired-map');}dialog.showPopover();window.JKEditorWindows?.refresh();restoreButtons=[dialog,editor].filter(Boolean).flatMap(panel=>[...panel.querySelectorAll(':scope>.jk-editor-window-bar button:not(.jk-record-scroll-top)')]);for(const button of restoreButtons)button.addEventListener('click',pairedRestore,true);arrange();releaseInput=isolateMapInput(dialog,editor,opener);resize();
  }
  function enhance(map){
   if(map.dataset.gpsActionsReady)return;map.dataset.gpsActionsReady='1';

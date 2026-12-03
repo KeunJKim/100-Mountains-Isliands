@@ -3,6 +3,9 @@
  'use strict';if(window.JKEditorWindows)return;
  const windows=new Map(),handles=new WeakSet();let moving=null,resizeClickUntil=0;
  const style=document.createElement('style');style.textContent=`
+ html:has(dialog:modal,.jk-gps-large-dialog:popover-open,#lightbox.open),
+ html:has(#article-view):has(#lightbox:not(.hidden)){overflow:hidden;scrollbar-gutter:stable}
+ dialog:modal,.jk-editor-window{overscroll-behavior:contain}
  .jk-editor-window{--jk-editor-x:0px;--jk-editor-y:0px;translate:var(--jk-editor-x,0px) var(--jk-editor-y,0px)!important;resize:none!important;overflow:auto;min-width:min(320px,calc(100vw - 32px));min-height:180px}
  .jk-editor-drag-handle{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
  .jk-editor-window.jk-editor-dragging .jk-editor-drag-handle{cursor:grabbing}
@@ -14,6 +17,12 @@
 
  .jk-editor-window-bar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;min-height:36px!important;padding:6px 12px!important;margin:0 0 12px!important;border:1px solid #ad9878;border-radius:8px;background:#e9efdf;color:#344c40;font:700 14px/1.5 'Malgun Gothic',sans-serif!important;box-sizing:border-box}
  .jk-editor-window-bar span{flex:1}.jk-editor-window-bar button{font:700 13px/1.5 'Malgun Gothic',sans-serif!important;padding:4px 10px!important;border:1px solid #a48a61;border-radius:7px;background:#fffaf0;color:#344c40;cursor:pointer}
+ .jk-editor-window-bar .jk-record-scroll-top{display:none;white-space:nowrap}
+ .jk-hike-record-window>.jk-editor-window-bar .jk-record-scroll-top{display:inline-block}
+ @media(max-width:520px){
+  .jk-hike-record-window>.jk-editor-window-bar{gap:5px;padding-inline:6px!important}
+  .jk-hike-record-window>.jk-editor-window-bar>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ }
  .jk-editor-window-bar::before{content:'';position:absolute;z-index:-1;pointer-events:none;left:calc(-1 * var(--jk-editor-pad-left,0px));right:calc(-1 * (var(--jk-editor-pad-right,0px) + var(--jk-editor-close-width,0px)));top:calc(-1 * var(--jk-editor-pad-top,0px));bottom:-8px;background:#fffdf8}
  .jk-editor-window-bar::after{content:'';position:absolute;inset:-1px;z-index:0;pointer-events:none;border:1px solid #ad9878;border-radius:8px;background:#e9efdf}
  .jk-editor-window-bar>span,.jk-editor-window-bar>button{position:relative;z-index:1}
@@ -71,6 +80,7 @@
  function controls(panel){
   const state=windows.get(panel),bar=document.createElement('div');bar.className='jk-editor-window-bar';
   const label=document.createElement('span');label.textContent='⠿ 창 이동 · 이 막대를 잡고 끌어주세요';bar.append(label);
+  const scrollTop=document.createElement('button');scrollTop.type='button';scrollTop.className='jk-record-scroll-top';scrollTop.textContent='목록 맨 위로 ↑';scrollTop.onclick=()=>panel.scrollTo({top:0,behavior:'instant'});bar.append(scrollTop);
   const restore=document.createElement('button');restore.type='button';restore.textContent='위치·크기 복원';restore.onclick=()=>{finish();for(const key of ['width','height','box-sizing','max-width','max-height']){const saved=state.original[key];if(saved[0])panel.style.setProperty(key,saved[0],saved[1]);else panel.style.removeProperty(key);}reset(panel);state.pin();};bar.append(restore);panel.prepend(bar);bind(bar,panel);
   const handle=document.createElement('button');handle.type='button';handle.className='jk-editor-size-handle';handle.textContent='⤡';handle.setAttribute('aria-label','창 크기 조절');handle.title='이 손잡이를 끌어 창 크기 조절';panel.append(handle);
   state.pin=()=>{handle.style.top=(panel.scrollTop+panel.clientHeight-40)+'px';const style=getComputedStyle(panel);for(const side of ['left','right','top'])panel.style.setProperty('--jk-editor-pad-'+side,style.getPropertyValue('padding-'+side));const close=panel.querySelector(':scope>#close'),cs=close&&getComputedStyle(close);panel.style.setProperty('--jk-editor-close-width',close&&cs.cssFloat==='right'?(close.getBoundingClientRect().width+parseFloat(cs.marginLeft||0)+parseFloat(cs.marginRight||0))+'px':'0px');};panel.addEventListener('scroll',state.pin,{passive:true});new ResizeObserver(state.pin).observe(panel);state.pin();

@@ -387,13 +387,14 @@ function openGpsAlongsideEditor(form,box){
  const parent=box.closest('dialog[open],[role="dialog"][aria-modal="true"]');if(!parent)return;
  const date=form.elements.hikeDate?.value;let finished=false,timer,observer;
  const clean=()=>{finished=true;clearTimeout(timer);observer?.disconnect();window.removeEventListener('jk-gps-map-ready',attempt);parent.removeEventListener('close',clean);form.elements.hikeDate?.removeEventListener('change',clean);};
- const reveal=()=>requestAnimationFrame(()=>{if(!form.isConnected)return;const bar=parent.querySelector(':scope>.jk-editor-window-bar'),gap=(bar?.getBoundingClientRect().height||0)+24;parent.scrollTop=Math.max(0,parent.scrollTop+form.getBoundingClientRect().top-parent.getBoundingClientRect().top-gap);});
  function attempt(){
   if(finished)return;if(!form.isConnected||form.elements.hikeDate?.value!==date){clean();return;}
-  const existing=parent.querySelector('.jk-gps-large-dialog');if(existing?.dataset.hikeDate===date){clean();reveal();return;}
+   const existing=parent.querySelector('.jk-gps-large-dialog');if(existing?.dataset.hikeDate===date){clean();return;}
   const visit=[...parent.querySelectorAll('.visit')].find(v=>visitDate(v)===date&&!v.classList.contains('ux-deleted-visit'));
   const map=visit?.querySelector('.hike-map,.tranggle-gps-map');if(!map||!window.JKGpsMapActions?.open)return;
-  clean();window.JKGpsMapActions.open(map,form.querySelector('button'));reveal();
+   const top=parent.scrollTop;
+   clean();window.JKGpsMapActions.open(map,form.querySelector('button'));
+   parent.scrollTo({top,behavior:'instant'});
  }
  observer=new MutationObserver(attempt);observer.observe(parent,{childList:true,subtree:true});window.addEventListener('jk-gps-map-ready',attempt);parent.addEventListener('close',clean);form.elements.hikeDate?.addEventListener('change',clean);
  timer=setTimeout(()=>{if(finished)return;clean();if(!form.isConnected)return;const note=el('p','선택한 산행일에 연결된 GPS 지도를 자동으로 열지 못했습니다. 수정은 계속할 수 있습니다.','ux-help ux-gps-auto-status');note.setAttribute('role','status');form.querySelector('.ux-form-grid')?.before(note);},8000);
@@ -405,7 +406,9 @@ function renderForm(box,kind,rec,{selectedDate='',placeOnly=false}={}){
  const values=infoOf(kind,rec,placeOnly?(datesOf(kind,rec,parent)[0]||''):selectedDate);
  const form=el('form',null,'ux-form');form.autocomplete='off';
  const task=placeOnly?'장소 공통 정보 수정':selectedDate?selectedDate+' 산행 기록 수정':'산행 기록 추가';
- form.append(el('h3',(rec.name||rec.island)+' · '+task));
+ const heading=el('h3',(rec.name||rec.island)+' · '+task);
+ heading.tabIndex=-1;
+ form.append(heading);
  if(!placeOnly)form.append(gpsCompanionButton(box,kind,rec,form));
  const formFields=fieldsFor(values).filter(([field])=>placeOnly!==(field==='hikeDate'||visitFields.includes(field)));
  const grid=el('div',null,'ux-form-grid');formFields.forEach(f=>grid.append(fieldNode(f,values[f[0]])));
@@ -442,6 +445,7 @@ function renderForm(box,kind,rec,{selectedDate='',placeOnly=false}={}){
   if(hasSaved)box.append(savedNotice());
   const previous=[...box.querySelectorAll('.ux-date-record')].find(card=>card.dataset.hikeDate===selectedDate);
   if(previous)revealRecordPart(previous.querySelector('h4'));
+  else parent.scrollTo({top:0,behavior:'instant'});
  };
  save.type='submit';cancel.type='button';cancel.onclick=leaveEditor;
  actions.append(save,cancel);
@@ -504,7 +508,9 @@ function renderForm(box,kind,rec,{selectedDate='',placeOnly=false}={}){
  labelDetailReturn(parent,true);
  applyVisibility(parent,kind,rec);
  box.replaceChildren(form);
- (dateInput||grid.querySelector('textarea')).focus();
+ heading.focus({preventScroll:true});
+ parent.scrollTo({top:0,behavior:'instant'});
+ if(!parent.matches('dialog'))heading.scrollIntoView({block:'nearest',behavior:'instant'});
  if(selectedDate&&!rec.listDetail)openGpsAlongsideEditor(form,box);
 }
 const activePanels=new Map();
@@ -559,8 +565,13 @@ function show(kind,rec,parent,selectedDate){
  box.setAttribute('aria-label','산행 정보 추가와 수정');
  const head=parent.querySelector('.dhead');
  if(head)head.insertAdjacentElement('afterend',box);else parent.append(box);
+ if(parent.matches('dialog')){
+  parent.classList.add('jk-hike-record-window');
+  parent.querySelector('#close,.jk-list-hike-close')?.focus({preventScroll:true});
+ }
+ parent.scrollTo({top:0,behavior:'instant'});
  ready.then(()=>{
-  if(!box.isConnected)return;
+   if(!box.isConnected||parent.matches('dialog:not([open])'))return;
   const editRequested=kind==='mountains'&&isDate(selectedDate)&&new URLSearchParams(location.search).get('edit')==='1';
   if(editRequested&&datesOf(kind,rec,parent).includes(selectedDate)){
    const openEdit=()=>{
@@ -573,10 +584,10 @@ function show(kind,rec,parent,selectedDate){
    parent.addEventListener('close',()=>window.removeEventListener('jk-owner-connected',openEdit),{once:true});
   }
   renderSummary(box,kind,rec);applyVisibility(parent,kind,rec);
-  if(isDate(selectedDate)&&box.querySelector('.ux-course-dates')){
-   const heading=box.querySelector('.ux-date-record[data-hike-date="'+selectedDate+'"]>h4');
-   if(heading)revealRecordPart(heading);
-  }
+   const selectedHeading=isDate(selectedDate)&&box.querySelector('.ux-course-dates')&&
+    box.querySelector('.ux-date-record[data-hike-date="'+selectedDate+'"]>h4');
+   if(selectedHeading)revealRecordPart(selectedHeading);
+   else parent.scrollTo({top:0,behavior:'instant'});
  });
 }
 const summaryStyle=el('style');summaryStyle.textContent=`

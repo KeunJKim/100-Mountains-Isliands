@@ -108,8 +108,7 @@ function groupCard(name, group, matches) {
   card.append(searchable);
   const mountain = selected === '연계 산행' ? undefined : linkedMountains.get(name);
   window.JKListHikes.bind(card,'alps',latest,{
-    name,records:group,summary,mountain,storageNo:'summit-'+name,filter:selected,
-    selectedDate:search.value.trim() && matches.length===1 ? latest.date : ''
+    name,records:group,summary,mountain,storageNo:'summit-'+name,filter:selected
   });
   card.addEventListener('click',event=>{
     if (!event.target.closest('a,button,[role="link"]') && window.getSelection()?.isCollapsed) open.click();

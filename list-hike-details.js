@@ -147,7 +147,7 @@ async function open(card,returnDate){
   const destination=new URL('mountains.html',location.href);
   destination.searchParams.set('mountain',mountain);
   destination.searchParams.set('returnTo','alps');
-  const date=entry.group?entry.group.selectedDate:entry.data.date;
+  const date=returnDate||(!entry.group?entry.data.date:'');
   if(datePattern.test(date))destination.searchParams.set('date',date);
   location.href=destination.href;
   return;
@@ -157,13 +157,12 @@ async function open(card,returnDate){
  heading.textContent=entry.group?.name||entry.data.title||entry.data.place||'산행 상세';
  status.hidden=false;status.textContent='산행 정보를 불러오는 중입니다.';
  if(!dialog.open)dialog.showModal();
- dialog.scrollTop=0;close.focus();
+ dialog.scrollTop=0;close.focus({preventScroll:true});
  try{
   const details=await assemble(card,entry);
   if(version!==openVersion||!dialog.open)return;
   status.hidden=true;
-  const date=returnDate||(entry.group?entry.group.selectedDate:recordDate(entry.kind,entry.data));
-  window.HikeRecords.show(entry.kind,details,dialog,date);
+  window.HikeRecords.show(entry.kind,details,dialog,returnDate);
  }catch(e){if(version===openVersion&&dialog.open)status.textContent=e.message+' 창을 닫고 다시 열어 주세요.';}
 }
 window.JKListHikes={

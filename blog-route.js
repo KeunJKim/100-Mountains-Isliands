@@ -6,7 +6,8 @@
  style.textContent=`
  .jk-blog-route{margin:22px 0;white-space:normal}
  .jk-blog-route .jk-blog-map{height:clamp(300px,49vh,470px);border:1px solid #d8c6a6;border-radius:9px;background:#f4f0e6}
- .jk-blog-route figure{margin:0}
+ .jk-blog-route :is(.jk-blog-map,figure){margin-inline:1cm}
+ .jk-blog-route figure{margin-block:0}
  .jk-blog-route figure img{display:block;max-width:100%;max-height:460px;margin-inline:auto;border-radius:9px;object-fit:contain}
  .jk-blog-route figcaption,.jk-blog-route .jk-blog-route-note{display:block;margin-top:8px;font-size:14px;line-height:1.5}
  .jk-blog-route .jk-blog-map-photo{display:block;width:140px;max-height:120px;object-fit:contain;margin-top:6px}
