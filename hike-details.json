@@ -532,6 +532,22 @@
       "difficulty": "보통",
       "hikeDate": "2022-10-16"
     },
+    "30": {
+      "updatedAt": "2026-12-03T03:01:29.198Z",
+      "visitsByDate": {
+        "2022-05-29": {
+          "route": "도림사 주차장 -> 동학산 신선바위 -> 동학산 정상 -> 배넘어재 전망대 -> 주차장복귀",
+          "start": "도림사 주차장",
+          "parking": "도림사 주차장",
+          "difficulty": "쉬움"
+        }
+      },
+      "route": "도림사 주차장 -> 동학산 신선바위 -> 동학산 정상 -> 배넘어재 전망대 -> 주차장복귀",
+      "start": "도림사 주차장",
+      "parking": "도림사 주차장",
+      "difficulty": "쉬움",
+      "hikeDate": "2022-05-29"
+    },
     "31": {
       "supplementExempt": true,
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
