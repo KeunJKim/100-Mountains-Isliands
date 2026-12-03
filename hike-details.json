@@ -71,7 +71,7 @@
       "weather": "",
       "notes": "",
       "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-gajisan-munboksan-20210523",
-      "updatedAt": "2026-11-30T12:13:47.128Z",
+      "updatedAt": "2026-12-03T01:23:49.879Z",
       "introduction": "영남알프스의 최고봉 1,241m 문복산 연계산행",
       "visitsByDate": {
         "2021-02-27": {
@@ -96,6 +96,12 @@
           "route": "석남터널 밀양방향 -> 중봉 -> 가지산정상 -> 원점복귀",
           "start": "석남터널 밀양방향",
           "parking": "석남터널 밀양방향",
+          "difficulty": "보통"
+        },
+        "2022-02-12": {
+          "route": "밀양 상양마을 복지회관 부근 → 아랫재 → 운문산 정상 → 아랫재 → 가지산 정상 → 아랫재 → 상양마을 원점회귀",
+          "start": "밀양 상양마을 복지회관 부근",
+          "parking": "밀양 상양마을 복지회관 부근",
           "difficulty": "보통"
         }
       }
