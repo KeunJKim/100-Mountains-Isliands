@@ -16,7 +16,7 @@
   recordLinks,
   '#summit-filters > button',
   '#alps-records .jk-alps-title',
-  '#article-list-links,#article-list-links a'
+  '#article-view > :is(#back,#article-type,#article-list-links),#article-list-links a'
  ].join(',');
  style.textContent=`
  html body{font-size:14px;line-height:1.65}
@@ -254,9 +254,9 @@
   });
   document.querySelectorAll(controls).forEach(compact);
   scaleTypography();
-  const articleDetail=document.getElementById('article-detail');
+  const article=document.getElementById('article-view');
   const articleCopy=document.querySelector('#article-body.jk-hiking-journal > p:not(:first-child)');
-  if(articleDetail)articleDetail.style.setProperty('--article-detail-size',articleCopy?getComputedStyle(articleCopy).fontSize:'');
+  if(article)article.style.setProperty('--article-detail-size',articleCopy?getComputedStyle(articleCopy).fontSize:'');
   compactLayout();
   // Keep enlarged flyouts inside the viewport when their parent wraps to a new row.
   for(const drop of document.querySelectorAll('.jk-nav-group[open]>.jk-nav-drop,.jk-all-menu[open]>.jk-all-panel')){
