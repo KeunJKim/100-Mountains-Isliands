@@ -83,7 +83,7 @@ const menu=document.querySelector('#ux-navigation .ux-menu')||document.querySele
 const bar=menu.closest('.ux-bar')||brand.closest('header .wrap,header .bar')||menu.parentElement;bar.classList.add('jk-header-grid');brand.classList.add('jk-header-title');menu.classList.add('jk-compact-menu');menu.setAttribute('aria-label','전체 산행 분류 메뉴');
 let crumb=document.querySelector('#ux-navigation .ux-breadcrumb');if(!crumb){crumb=document.createElement('div');crumb.className='jk-header-breadcrumb';crumb.textContent=location.pathname==='/'?'대표 홈 · JK 의 산하정복':'대표 홈 › 산행 기록';}crumb.classList.add('jk-header-breadcrumb');bar.append(crumb);
 const base='https://keunjkim.github.io/100-Mountains-Isliands/';
-const sections=[['BAC 100대명산',[['명산 목록','mountains.html'],['명산 지도','mountains-map.html'],['명산 사진','gallery.html?group=mountain']]],['BAC 섬&산100',[['섬&산 목록','islands.html'],['섬&산 지도','islands-map.html'],['섬&산 사진','gallery.html?group=island']]],['영남알프스',[['영남알프스 산행','yeongnam-alps.html'],['영남알프스 지도','yeongnam-alps-map.html'],['영남알프스 사진','gallery.html?group=alps']]],['해외트래킹',[['해외트래킹 기록','overseas-trekking.html'],['해외트래킹 글쓰기','blog.html?compose=overseas']]],['사진 갤러리',[['전체 사진','gallery.html'],['명산 사진','gallery.html?group=mountain'],['섬&산 사진','gallery.html?group=island'],['영남알프스 사진','gallery.html?group=alps'],['명산외산행 사진','gallery.html?group=other']]],['산행 기록',[['산행 블로그','blog.html'],['명산외산행','other-hikes.html'],['해외트래킹','overseas-trekking.html'],['기록 보충 목록','records-to-complete.html'],['GPS 산행기 작성','gpx-import.html'],['관리자 메뉴','?manage=1']]]];
+const sections=[['BAC 100대명산',[['명산 목록','mountains.html'],['명산 지도','mountains-map.html'],['명산 사진','gallery.html?group=mountain']]],['BAC 섬&산100',[['섬&산 목록','islands.html'],['섬&산 지도','islands-map.html'],['섬&산 사진','gallery.html?group=island']]],['영남알프스',[['영남알프스 산행','yeongnam-alps.html'],['영남알프스 지도','yeongnam-alps-map.html'],['영남알프스 사진','gallery.html?group=alps']]],['해외트래킹',[['해외트래킹 기록','overseas-trekking.html'],['해외트래킹 사진','gallery.html?group=overseas'],['트래킹지 소개','overseas-trekking.html#trekking-destinations'],['해외트래킹 글쓰기','blog.html?compose=overseas']]],['사진 갤러리',[['전체 사진','gallery.html'],['명산 사진','gallery.html?group=mountain'],['섬&산 사진','gallery.html?group=island'],['영남알프스 사진','gallery.html?group=alps'],['명산외산행 사진','gallery.html?group=other'],['해외트래킹 사진','gallery.html?group=overseas']]],['산행 기록',[['산행 블로그','blog.html'],['명산외산행','other-hikes.html'],['해외트래킹','overseas-trekking.html'],['기록 보충 목록','records-to-complete.html'],['GPS 산행기 작성','gpx-import.html'],['관리자 메뉴','?manage=1']]]];
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 const link=(label,path,showConnect=false)=>{
  const a=el('a',label);
@@ -97,7 +97,8 @@ const link=(label,path,showConnect=false)=>{
   e.preventDefault();
   window.JKOwnerSession?.open();
  };
- if(new URL(a.href).pathname===location.pathname&&!a.href.includes('?'))a.setAttribute('aria-current','page');
+ const target=new URL(a.href);
+ if(target.pathname===location.pathname&&!target.search&&!target.hash)a.setAttribute('aria-current','page');
  return a;
 };
 const ownerStyle=el('style');ownerStyle.textContent='body:not(.jk-owner-mode) :is(.jk-site-admin-entry,.jk-private-nav){display:none!important}';document.head.append(ownerStyle);
@@ -108,7 +109,13 @@ const groups=[...menu.querySelectorAll('details')];const close=except=>{for(cons
 const alignDrop=g=>{if(!g.open)return;const drop=g.querySelector(':scope>.jk-nav-drop');if(!drop)return;drop.style.setProperty('--jk-nav-shift','0px');const r=drop.getBoundingClientRect(),anchor=g.querySelector('summary').getBoundingClientRect();const left=Math.max(12,Math.min(innerWidth-r.width-12,anchor.left+anchor.width/2-r.width/2));const shift=left-r.left;drop.style.setProperty('--jk-nav-shift',shift+'px');};
 const dropSizes=new ResizeObserver(entries=>{for(const entry of entries)alignDrop(entry.target.parentElement);});for(const drop of menu.querySelectorAll('.jk-nav-drop'))dropSizes.observe(drop);window.addEventListener('resize',()=>{for(const g of groups)alignDrop(g);});
 for(const g of groups){let timer;const summary=g.querySelector('summary');const show=()=>{clearTimeout(timer);close(g);g.open=true;summary.setAttribute('aria-expanded','true');alignDrop(g);};g.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')show();});g.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'){clearTimeout(timer);timer=setTimeout(()=>{g.open=false;summary.setAttribute('aria-expanded','false');},150);}});g.addEventListener('focusin',e=>{if(e.target!==summary||summary.matches(':focus-visible'))show();});g.addEventListener('focusout',e=>{if(!g.contains(e.relatedTarget))g.open=false;});g.addEventListener('toggle',()=>{summary.setAttribute('aria-expanded',String(g.open));if(g.open){close(g);alignDrop(g);}});}
-document.addEventListener('click',e=>{if(!menu.contains(e.target))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'){const active=groups.find(g=>g.open);close();if(active)active.querySelector('summary').focus();close();}});
+document.addEventListener('click',e=>{
+ if(!menu.contains(e.target)){close();return;}
+ const link=e.target.closest('a[href]');
+ if(!link)return;
+ const target=new URL(link.href);
+ if(target.origin===location.origin&&target.pathname===location.pathname&&target.search===location.search&&target.hash)close();
+});document.addEventListener('keydown',e=>{if(e.key==='Escape'){const active=groups.find(g=>g.open);close();if(active)active.querySelector('summary').focus();close();}});
 })();
 /* 모든 페이지에서 동일한 관리자 연결 창 사용 */
 (() => {'use strict';const menu=document.querySelector('.jk-compact-menu');if(!menu)return;const entry=document.createElement('a');entry.className='jk-site-admin-entry';entry.textContent='관리자 메뉴';entry.href='?manage=1';entry.setAttribute('data-nosnippet','');const all=menu.querySelector('.jk-all-menu');if(all)all.before(entry);else menu.append(entry);entry.onclick=e=>{e.preventDefault();if(window.JKOwnerSession.getToken())window.JKOwnerSession.open();};})();
@@ -123,7 +130,7 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target))close();});doc
 (()=>{const s=document.createElement("script");s.src="https://keunjkim.github.io/100-Mountains-Isliands/gallery-context.js?v=20261120-islands1";document.head.append(s);})();
 
 /* 목록 정리·위치 유지·사진 저장 억제 */
-(()=>{const s=document.createElement("script");s.src="https://keunjkim.github.io/100-Mountains-Isliands/list-refinements.js?v=20261201-sticky-search";document.head.append(s);})();
+(()=>{const s=document.createElement("script");s.src="https://keunjkim.github.io/100-Mountains-Isliands/list-refinements.js?v=20261204-overseas-nav";document.head.append(s);})();
 
 /* 공통 메뉴와 목록의 방향키 이동 */
 (()=>{const s=document.createElement('script');s.src='https://keunjkim.github.io/100-Mountains-Isliands/keyboard-navigation.js?v=20261120-keys2';document.head.append(s);})();
