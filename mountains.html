@@ -358,6 +358,7 @@ const selectedParams=new URLSearchParams(location.search);const selectedNo=Numbe
 if(selectedMountain){const selectedDate=selectedParams.get('date');showDetails(selectedMountain,selectedDate);const recordId=selectedParams.get('record');if(!selectedDate&&/^\d+$/.test(recordId||''))requestAnimationFrame(()=>{const link=[...details.querySelectorAll('.visit a[href]')].find(a=>a.href.endsWith('/'+recordId));link?.closest('.visit')?.scrollIntoView({block:'start'});});}
 })();
 </script>
-<script src="site-nav.js?v=20261120-position1"></script>
-<script src="ramblr-media.js?v=20261112"></script><script src="local-photo-links.js?v=20261120-photo1"></script><script defer src="samsung-health-records.js?v=20261130-dated-sections"></script></body>
+<script src="site-nav.js?v=20261204-common"></script>
+<script src="ramblr-media.js?v=20261112"></script><script src="local-photo-links.js?v=20261120-photo1"></script><script defer src="samsung-health-records.js?v=20261130-dated-sections"></script><script defer src="visit-counter.js?v=20261204-common"></script>
+</body>
 </html>

@@ -2,7 +2,7 @@
 import json
 import time
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 target = Path(__file__).with_name('visit-stats.json')
@@ -25,7 +25,15 @@ for page in ['index.html', 'blog.html']:
             if not result['weekly'] <= result['monthly'] <= result['total']:
                 raise ValueError('Inconsistent statistics response')
             snapshot['pages'][page] = {key: result[key] for key in ['total', 'weekly', 'monthly']}
-            snapshot['pages'][page]['updatedAt'] = datetime.now(timezone.utc).isoformat()
+            now = datetime.now(timezone.utc)
+            snapshot['pages'][page]['updatedAt'] = now.isoformat()
+            if page == 'blog.html' and isinstance(result.get('items'), list):
+                today_on = now.astimezone(timezone(timedelta(hours=9))).date().isoformat()
+                days = [point for series in result['items'] for point in series['data']]
+                values = [point['value'] for point in days if point['day'] == today_on]
+                today = sum(values) if all(type(value) is int and value >= 0 for value in values) else None
+                if today is not None and today <= result['weekly']:
+                    snapshot['pages'][page].update(today=today, todayOn=today_on)
             print(page, snapshot['pages'][page])
             break
         except Exception as error:

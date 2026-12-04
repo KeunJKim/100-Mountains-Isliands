@@ -10,8 +10,21 @@
 :root{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;color:#102f4b;background:#f0f5fa}
 *{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit}
 .page{width:min(88vw,1800px,calc((100dvh - 160px)*1349/759));max-width:1800px;margin:clamp(24px,7vh,90px) auto 0;box-shadow:0 12px 36px #204b681f;background:white}
-.stage{position:relative;width:100%;aspect-ratio:1349/759;overflow:hidden;background:#d7ebf7}
-.stage>img{width:100%;height:100%;object-fit:fill;display:block}
+.stage{display:grid;grid-template-areas:"picture-menu" "visit-counter" "photo" "mobile-menu";width:100%;background:#fff}
+.home-picture-menu{grid-area:picture-menu;position:relative;aspect-ratio:1349/74;background:#0b325f url("home-visual-lower-trail.png") top center/100% auto no-repeat}
+.home-visit-counter{grid-area:visit-counter;min-width:0;background:#f0ebdf}
+.home-visit-counter .jk-visit-counter{padding-block:5px}
+.home-photo{grid-area:photo;position:relative;aspect-ratio:1349/685;overflow:hidden;container-type:inline-size;background:#d7ebf7}
+.home-photo>img{position:absolute;inset:auto 0 0;width:100%;height:auto;display:block}
+.home-picture-menu .hotspot{top:5.13%;height:88.21%}
+.home-photo .hotspot{top:67.4453%;height:16.0584%}
+.completion-badge{position:absolute;top:clamp(6px,1.35cqw,20px);display:grid;justify-items:center;gap:2px;width:clamp(70px,11cqw,145px);padding:clamp(3px,.8cqw,12px) 2px;border:1px solid var(--badge-rim);border-radius:clamp(7px,1.25cqw,17px);outline:1px solid var(--badge-rim);outline-offset:-4px;background:var(--badge-background);color:#fff9df;box-shadow:0 3px 11px #11273f44;font-size:clamp(8px,1.14cqw,15px);font-weight:700;line-height:1.18;text-align:center;white-space:nowrap;pointer-events:none}
+.completion-badge strong{font-size:clamp(12px,2cqw,26px);letter-spacing:.11em;margin-inline-start:.11em}
+.completion-badge--mountains{left:clamp(6px,1.5cqw,24px);--badge-background:#123e30;--badge-rim:#e2c98e}
+.completion-badge--islands{right:clamp(6px,1.5cqw,24px);--badge-background:#113e61;--badge-rim:#c8e5ec}
+@media(max-width:700px){.stage{grid-template-areas:"picture-menu" "photo" "mobile-menu" "visit-counter"}}
+@media(max-width:480px){.completion-badge{outline-offset:-3px}}
+
 .hotspot{position:absolute;display:block;border-radius:12px;transition:box-shadow .2s,background .2s;z-index:2}
 .hotspot:hover,.hotspot:focus-visible{outline:3px solid #56ca68;outline-offset:-3px;background:#ffffff24;box-shadow:0 0 0 4px #ffffff5c}
 /* Coordinates reflect the original supplied 1349x759 composition. */
@@ -32,7 +45,7 @@
 .stage .hotspot[class*="tile-"]::before{content:"";position:absolute;inset:calc(-6 / 110 * 100%) calc(-6 / 116 * 100%);background-image:url("home-button-backdrop.png");background-size:1053.90625% 622.131148%;background-position:var(--tile-clean-x) 83.202512%;mask-image:linear-gradient(to right,transparent,#000 2px,#000 calc(100% - 2px),transparent),linear-gradient(to bottom,transparent,#000 2px,#000 calc(100% - 2px),transparent);mask-composite:intersect;pointer-events:none}
 .stage .hotspot[class*="tile-"]:is(:hover,:focus-visible) .tile-art{outline:3px solid #56ca68;outline-offset:-3px;box-shadow:0 0 0 4px #ffffff5c}
 .tile-art{display:block;position:absolute;inset:0;border-radius:17%;background-image:url("home-visual-lower-trail.png");background-size:1105.737705% 654.310345%;background-position:var(--tile-image-x) 82.892690%;pointer-events:none}
-.mobile-links{display:none;padding:16px;background:#082d58;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mobile-links{grid-area:mobile-menu;display:none;padding:16px;background:#082d58;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .mobile-links a{display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid #8ec7e7;border-radius:10px;color:white;padding:12px 7px;font-size:14px;font-weight:700}
 .mobile-links a:first-child{grid-column:span 2;color:#c7fb98}
 .extra{padding:6px 26px 26px;background:#fff;color:#183e5b;font-size:14px}
@@ -48,7 +61,7 @@
 .search-wrap{padding:clamp(16px,10vh,100px) 12px}.search-card{width:min(620px,100%);max-height:calc(100dvh - 32px);overflow:auto}.search-card input{font-size:18px;line-height:1.5;min-height:48px}.search-card button{font-size:16px;line-height:1.5}.search-results{gap:8px}.search-results a{font-size:18px;line-height:1.5;padding:12px 14px;align-items:center;flex-wrap:wrap;row-gap:4px;overflow-wrap:anywhere}.search-results small{font-size:14px;line-height:1.5}#search-feedback{font-size:15px;line-height:1.6}
 .search-card input,.search-results a{font-size:20.7px}.search-card input{min-height:49px;padding:9px 12px}.search-results small{font-size:16.2px}#search-feedback{font-size:16.2px}.search-card{width:min(680px,100%)}
 .search-card form{align-items:center}.search-card button{font-size:13.3px;min-height:41px;padding:8px 13px}.search-card input{font-size:17.2px;min-height:41px;padding:7px 10px}.mobile-links #mobile-search{padding:10px;font-size:12px}
-@media(max-width:700px){.page{width:100%;max-width:none;margin:0}.mobile-links{display:grid}.extra{padding:16px}.stage{overflow:hidden}.stage .hotspot{display:none}}
+@media(max-width:700px){.page{width:100%;max-width:none;margin:0}.mobile-links{display:grid}.extra{padding:16px}.stage{overflow:hidden}.stage .hotspot{display:none}.home-picture-menu{background-color:#0b325f}}
 .intro{width:min(720px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:clamp(18px,3.4vw,36px);background:#f6fafb;border:1px solid #d6e4e9;border-radius:16px;box-shadow:0 20px 60px #06162560;overflow:auto;overscroll-behavior:contain}
 .intro::backdrop{background:#041b34ad}
 .intro-actions{display:flex;justify-content:flex-end;margin:0 0 8px}
@@ -63,7 +76,7 @@
 <main class="page">
   <h1 class="sr-only">산길 바다길 — BAC 인증 기반 100산·100섬 여정</h1>
   <section class="stage" aria-label="산길 바다길 홈페이지 첫 화면">
-    <img src="home-visual-lower-trail.png" alt="산과 바다가 펼쳐진 산길 바다길 홈페이지. BAC 100대명산 및 100섬 여행기, 산행 여행 정보, 사진 갤러리, 여행 이야기" fetchpriority="high">
+    <div class="home-picture-menu" role="navigation" aria-label="산행 홈 상단 메뉴">
     <a class="hotspot nav-home" href="./" aria-label="홈"></a>
     <a class="hotspot nav-mountains" href="mountains.html" aria-label="100산 산행기"></a>
     <a class="hotspot nav-islands" href="islands.html" aria-label="100섬 여행기"></a>
@@ -72,17 +85,24 @@
     <a class="hotspot nav-stories" href="blog.html" aria-label="여행 이야기"></a>
     <a class="hotspot nav-about" href="#about" aria-label="소개" aria-haspopup="dialog" aria-controls="about"></a>
     <button class="hotspot nav-search" id="open-search" aria-label="산·섬·산행 기록 검색" aria-controls="search-panel" aria-expanded="false"></button>
+    </div>
+    <div class="home-visit-counter" data-visit-counter></div>
+    <div class="home-photo">
+    <img src="home-visual-lower-trail.png" alt="산과 바다가 펼쳐진 산길 바다길 홈페이지. BAC 100대명산 및 100섬 여행기, 산행 여행 정보, 사진 갤러리, 여행 이야기" width="1349" height="759" fetchpriority="high">
+    <span class="completion-badge completion-badge--mountains"><span>BAC 100대명산</span><strong>완등</strong></span>
+    <span class="completion-badge completion-badge--islands"><span>섬&amp;산 100</span><strong>완등</strong></span>
     <a class="hotspot tile-mountains" href="mountains.html" aria-label="100산 산행기 바로가기"><span class="tile-art" aria-hidden="true"></span></a>
     <a class="hotspot tile-islands" href="islands.html" aria-label="100섬 여행기 바로가기"><span class="tile-art" aria-hidden="true"></span></a>
     <a class="hotspot tile-info" href="other-hikes.html" aria-label="산행·여행 정보 바로가기"><span class="tile-art" aria-hidden="true"></span></a>
     <a class="hotspot tile-gallery" href="gallery.html" aria-label="사진 갤러리 바로가기"><span class="tile-art" aria-hidden="true"></span></a>
     <a class="hotspot tile-stories" href="blog.html" aria-label="여행 이야기 바로가기"><span class="tile-art" aria-hidden="true"></span></a>
-  </section>
+    </div>
   <nav class="mobile-links" aria-label="휴대전화용 메뉴">
     <a href="./">산길 바다길 홈</a><a href="mountains.html">⛰ 100산 산행기</a><a href="islands.html">🏝 100섬 여행기</a>
     <a href="other-hikes.html">산행·여행 정보</a><a href="gallery.html">사진 갤러리</a><a href="blog.html">여행 이야기</a>
     <a href="#about" aria-haspopup="dialog" aria-controls="about">소개</a>
   <button id="mobile-search" type="button" aria-controls="search-panel" aria-expanded="false">산·섬·산행 기록 검색</button></nav>
+  </section>
   <section class="extra" id="additional-links" aria-label="추가 산행 기록 연결">
     <p><strong>산길 바다길</strong> — 직접 걸으며 기록한 산과 섬, 그 길의 이야기</p>
     <div class="extra-links">
@@ -142,5 +162,6 @@
   openLinkedAbout();
 })();
 </script>
+<script defer src="visit-counter.js?v=20261204-common"></script>
 </body>
 </html>

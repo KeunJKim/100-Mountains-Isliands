@@ -81,6 +81,7 @@ document.getElementById('alps-record-link').href=d.recordUrl;const q=encodeURICo
 const area=[128.8,35.35,129.3,35.9];if(area){document.querySelector('.mapbox iframe').src='https://www.openstreetmap.org/export/embed.html?bbox='+area.join('%2C')+'&layer=mapnik';document.getElementById('mapcaption').textContent='영남알프스 지역 지도 · 선택된 정상의 정확한 위치는 네이버·구글 지도에서 확인하세요.'}else{document.querySelector('.mapbox iframe').src='https://www.openstreetmap.org/export/embed.html?bbox=124.0%2C32.8%2C132.6%2C39.3&layer=mapnik';document.getElementById('mapcaption').textContent='전국 지도 · 복합 지역은 정확한 위치를 네이버 지도로 확인하세요'}}
 rows.forEach((row,i)=>row.addEventListener('click',()=>selectItem(i)));
 </script><script src="site-extras.js?v=20261130-wheel-zoom"></script>
-<script src="site-nav.js?v=20261120-position1"></script>
+<script src="site-nav.js?v=20261204-common"></script>
 <script defer src="map-layout.js?v=20261129-search-fit"></script>
+<script defer src="visit-counter.js?v=20261204-common"></script>
 </body></html>

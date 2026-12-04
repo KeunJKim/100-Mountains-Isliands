@@ -145,5 +145,6 @@ $('close').addEventListener('click',()=>{$('detail').close()});
 ['search','region','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',draw));
 draw();const selectedIsland=records.find(r=>r.no===Number(new URLSearchParams(location.search).get('island')));if(selectedIsland)window.addEventListener('load',()=>openIsland(selectedIsland),{once:true});
 </script><script src="island-gps.js?v=20261201-inline-map"></script>
-<script src="site-nav.js?v=20261120-position1"></script>
-<script src="ramblr-media.js?v=20261112"></script><script defer src="tranggle-records.js?v=20261130-wheel-zoom"></script></body></html>
+<script src="site-nav.js?v=20261204-common"></script>
+<script src="ramblr-media.js?v=20261112"></script><script defer src="tranggle-records.js?v=20261130-wheel-zoom"></script><script defer src="visit-counter.js?v=20261204-common"></script>
+</body></html>
