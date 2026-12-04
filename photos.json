@@ -382,6 +382,22 @@
       "height": 1440,
       "builtIn": false,
       "deletedAt": "2026-12-04T07:44:08.687Z"
+    },
+    {
+      "id": "baekdusan-202406-138",
+      "group": "overseas",
+      "albumId": "o-baekdusan-202406",
+      "title": "백두산 북파 · 138",
+      "date": "2024-06-28",
+      "src": "photos/baekdusan-202406/138.webp",
+      "path": "photos/baekdusan-202406/138.webp",
+      "category": "overseas",
+      "dateSource": "capture-timestamp",
+      "capturedAtLocal": "2024-06-28T13:36:37",
+      "width": 1440,
+      "height": 1080,
+      "builtIn": false,
+      "deletedAt": "2026-12-04T07:44:59.611Z"
     }
   ],
   "photos": [
@@ -96302,20 +96318,6 @@
       "category": "overseas",
       "dateSource": "capture-timestamp",
       "capturedAtLocal": "2024-06-28T13:34:06",
-      "width": 1440,
-      "height": 1080
-    },
-    {
-      "id": "baekdusan-202406-138",
-      "group": "overseas",
-      "albumId": "o-baekdusan-202406",
-      "title": "백두산 북파 · 138",
-      "date": "2024-06-28",
-      "src": "photos/baekdusan-202406/138.webp",
-      "path": "photos/baekdusan-202406/138.webp",
-      "category": "overseas",
-      "dateSource": "capture-timestamp",
-      "capturedAtLocal": "2024-06-28T13:36:37",
       "width": 1440,
       "height": 1080
     },
