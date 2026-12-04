@@ -334,6 +334,22 @@
       "height": 810,
       "builtIn": false,
       "deletedAt": "2026-12-04T07:42:37.230Z"
+    },
+    {
+      "id": "baekdusan-202406-supplement-005",
+      "albumId": "o-baekdusan-202406",
+      "group": "overseas",
+      "category": "overseas",
+      "title": "백두산 가는 길 · 추가 005",
+      "date": "2024-06-26",
+      "src": "photos/baekdusan-202406/supplement-005.webp",
+      "path": "photos/baekdusan-202406/supplement-005.webp",
+      "dateSource": "capture-timestamp",
+      "capturedAtLocal": "2024-06-26T18:07:07",
+      "width": 1140,
+      "height": 1440,
+      "builtIn": false,
+      "deletedAt": "2026-12-04T07:43:25.389Z"
     }
   ],
   "photos": [
@@ -96932,20 +96948,6 @@
       "dateSource": "capture-timestamp",
       "capturedAtLocal": "2024-06-26T17:53:39",
       "width": 1086,
-      "height": 1440
-    },
-    {
-      "id": "baekdusan-202406-supplement-005",
-      "albumId": "o-baekdusan-202406",
-      "group": "overseas",
-      "category": "overseas",
-      "title": "백두산 가는 길 · 추가 005",
-      "date": "2024-06-26",
-      "src": "photos/baekdusan-202406/supplement-005.webp",
-      "path": "photos/baekdusan-202406/supplement-005.webp",
-      "dateSource": "capture-timestamp",
-      "capturedAtLocal": "2024-06-26T18:07:07",
-      "width": 1140,
       "height": 1440
     },
     {
