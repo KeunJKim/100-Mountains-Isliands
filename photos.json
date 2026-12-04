@@ -350,6 +350,22 @@
       "height": 1440,
       "builtIn": false,
       "deletedAt": "2026-12-04T07:43:25.389Z"
+    },
+    {
+      "id": "baekdusan-202406-supplement-006",
+      "albumId": "o-baekdusan-202406",
+      "group": "overseas",
+      "category": "overseas",
+      "title": "백두산 서파 · 추가 006",
+      "date": "2024-06-27",
+      "src": "photos/baekdusan-202406/supplement-006.webp",
+      "path": "photos/baekdusan-202406/supplement-006.webp",
+      "dateSource": "capture-timestamp",
+      "capturedAtLocal": "2024-06-27T09:03:16",
+      "width": 1112,
+      "height": 1440,
+      "builtIn": false,
+      "deletedAt": "2026-12-04T07:43:55.111Z"
     }
   ],
   "photos": [
@@ -96948,20 +96964,6 @@
       "dateSource": "capture-timestamp",
       "capturedAtLocal": "2024-06-26T17:53:39",
       "width": 1086,
-      "height": 1440
-    },
-    {
-      "id": "baekdusan-202406-supplement-006",
-      "albumId": "o-baekdusan-202406",
-      "group": "overseas",
-      "category": "overseas",
-      "title": "백두산 서파 · 추가 006",
-      "date": "2024-06-27",
-      "src": "photos/baekdusan-202406/supplement-006.webp",
-      "path": "photos/baekdusan-202406/supplement-006.webp",
-      "dateSource": "capture-timestamp",
-      "capturedAtLocal": "2024-06-27T09:03:16",
-      "width": 1112,
       "height": 1440
     },
     {
