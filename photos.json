@@ -318,6 +318,22 @@
       },
       "builtIn": false,
       "deletedAt": "2026-11-12T23:46:49.054Z"
+    },
+    {
+      "id": "nepal-abc-20161021-183",
+      "albumId": "o-nepal-abc-20161021",
+      "group": "overseas",
+      "category": "overseas",
+      "title": "네팔 안나푸르나 · 183",
+      "date": "2016-11-01",
+      "src": "photos/nepal-abc-20161021/183.webp",
+      "path": "photos/nepal-abc-20161021/183.webp",
+      "capturedAtLocal": "2016-11-01T21:40:18",
+      "dateSource": "EXIF",
+      "width": 1440,
+      "height": 810,
+      "builtIn": false,
+      "deletedAt": "2026-12-04T07:42:37.230Z"
     }
   ],
   "photos": [
@@ -100032,20 +100048,6 @@
       "dateSource": "EXIF",
       "width": 1440,
       "height": 960
-    },
-    {
-      "id": "nepal-abc-20161021-183",
-      "albumId": "o-nepal-abc-20161021",
-      "group": "overseas",
-      "category": "overseas",
-      "title": "네팔 안나푸르나 · 183",
-      "date": "2016-11-01",
-      "src": "photos/nepal-abc-20161021/183.webp",
-      "path": "photos/nepal-abc-20161021/183.webp",
-      "capturedAtLocal": "2016-11-01T21:40:18",
-      "dateSource": "EXIF",
-      "width": 1440,
-      "height": 810
     },
     {
       "id": "nepal-abc-20161021-184",
