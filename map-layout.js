@@ -41,7 +41,7 @@
  function outerHeight(node){const c=getComputedStyle(node);if(c.display==='none')return 0;return node.getBoundingClientRect().height+(Number.parseFloat(c.marginTop)||0)+(Number.parseFloat(c.marginBottom)||0);}
  function apply(){
   if(!layout.isConnected)return;wrapHelp();
-  const contentWidth=innerWidth>=1000?'calc(70% - 16.8px)':'calc(100% - 24px)';
+  const contentWidth='var(--jk-page-width, min(1200px, calc(100% - 32px)))';
   put(main,{width:contentWidth,'max-width':'none',padding:'4px 0',margin:'0 auto','min-height':'0'});
   each('.intro',{padding:'4px 0',margin:'0',height:'auto','min-height':'0'});
   each('.intro>.wrap',{width:contentWidth,'max-width':'none',margin:'0 auto',padding:'0'});

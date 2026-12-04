@@ -1,0 +1,27 @@
+:root {
+  --jk-page-width: min(1200px, calc(100% - 32px));
+}
+
+html body > main:is(.wrap, .container, .page, #details),
+html body > header > :is(.wrap, .container),
+html body > .top > .container,
+html body > .seo-topics,
+html body .jk-header-grid,
+html body .ux-context-links,
+html body .jk-visit-counter {
+  box-sizing: border-box;
+  width: var(--jk-page-width) !important;
+  max-width: none !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}
+
+html body .home-visit-counter .jk-visit-counter {
+  width: 100% !important;
+}
+
+@media (min-width: 1151px) {
+  html body .jk-header-grid:not(.jk-record-header-stacked) .jk-compact-menu {
+    max-width: min(940px, calc(100vw - 282px));
+  }
+}
