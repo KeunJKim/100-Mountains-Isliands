@@ -756,14 +756,16 @@
           "route": "전득이고개 주차장 -> 해명산 정상 -> 원점복귀",
           "start": "전득이고개 주차장",
           "parking": "전득이고개 주차장",
-          "difficulty": "보통"
+          "difficulty": "보통",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-seokmodo-20231008"
         }
       },
       "route": "전득이고개 주차장 -> 해명산 정상 -> 원점복귀",
       "start": "전득이고개 주차장",
       "parking": "전득이고개 주차장",
       "difficulty": "보통",
-      "hikeDate": "2023-10-08"
+      "hikeDate": "2023-10-08",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-seokmodo-20231008"
     },
     "3": {
       "updatedAt": "2026-12-05T11:35:51.754Z",
@@ -772,14 +774,16 @@
           "route": "대청도 청실홍실펜션 -> 매바위전망대(주차장) -> 삼각산정상 -> 광두정자각 -> 서풍받이 -> 바당바위 -> 광난두 정자각",
           "start": "청실홍실 펜션",
           "parking": "청실홍실펜션, 매바위전망대주차장, 광난두정자각주차장",
-          "difficulty": "보통"
+          "difficulty": "보통",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-daecheongdo-20260813"
         }
       },
       "route": "대청도 청실홍실펜션 -> 매바위전망대(주차장) -> 삼각산정상 -> 광두정자각 -> 서풍받이 -> 바당바위 -> 광난두 정자각",
       "start": "청실홍실 펜션",
       "parking": "청실홍실펜션, 매바위전망대주차장, 광난두정자각주차장",
       "difficulty": "보통",
-      "hikeDate": "2026-08-13"
+      "hikeDate": "2026-08-13",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-daecheongdo-20260813"
     },
     "4": {
       "updatedAt": "2026-12-05T11:58:24.399Z",
