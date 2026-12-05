@@ -224,11 +224,12 @@
       "difficulty": "보통",
       "weather": "",
       "notes": "계방산",
-      "blogUrl": "",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-gyebangsan-20211011",
       "updatedAt": "2026-11-29T06:19:08.562Z",
       "visitsByDate": {
         "2023-08-16": {
-          "route": "운두령 주차장 -> 계방산 정상 -> 원점복귀"
+          "route": "운두령 주차장 -> 계방산 정상 -> 원점복귀",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-gyebangsan-20230816"
         }
       }
     },
@@ -242,7 +243,7 @@
       "difficulty": "보통",
       "weather": "",
       "notes": "",
-      "blogUrl": "",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-gwanaksan-20221119",
       "updatedAt": "2026-11-29T06:23:36.964Z"
     },
     "11": {
