@@ -1,0 +1,17 @@
+#blog-record-manager .jk-record-tools{align-items:center;flex-wrap:wrap;margin-block:10px}
+#blog-record-manager input[type=search]{flex:1 1 220px;min-width:0}
+#blog-record-manager select{width:auto;max-width:100%}
+.jk-record-scroll{max-width:100%;overflow:auto;border:1px solid #d6c8af;border-radius:8px}
+.jk-record-table{width:100%;min-width:780px;border-collapse:collapse;text-align:left;font-size:14px}
+.jk-record-table th,.jk-record-table td{padding:9px 10px;border-bottom:1px solid #e0d4be;vertical-align:top}
+.jk-record-table th{background:#e7eddf;color:#274334}
+.jk-record-table tr:nth-child(even){background:#f8f4ea}
+.jk-record-table :is(a,small){display:block;margin-bottom:3px}
+.jk-record-table a{color:#185170;text-underline-offset:2px}
+.jk-record-table .button{display:block;margin-bottom:4px}
+.jk-record-dialog{width:min(560px,calc(100% - 24px));border:1px solid #bda981;border-radius:13px;padding:18px;background:#fdfbf4;color:#294539}
+.jk-record-dialog::backdrop{background:#26352fc0}
+.jk-record-dialog input[type=checkbox],#blog-publish-review input[type=checkbox]{width:auto;margin-inline-end:6px}
+.jk-record-dialog input[type=url]{margin-block:5px 8px}
+#blog-publish-review:not([hidden]){display:block;margin-block:9px;padding:12px;background:#f3eee2;border:1px solid #ccb48c;border-radius:8px}
+#blog-publish-review ul{margin:6px 0;padding-inline-start:22px}
