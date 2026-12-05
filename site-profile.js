@@ -101,7 +101,7 @@ const link=(label,path,showConnect=false)=>{
  if(target.pathname===location.pathname&&!target.search&&!target.hash)a.setAttribute('aria-current','page');
  return a;
 };
-const ownerStyle=el('style');ownerStyle.textContent='body:not(.jk-owner-mode) :is(.jk-site-admin-entry,.jk-private-nav){display:none!important}';document.head.append(ownerStyle);
+const ownerStyle=el('style');ownerStyle.textContent='body:not(.jk-owner-mode) .jk-private-nav{display:none!important}';document.head.append(ownerStyle);
 menu.replaceChildren(link('대표 홈','https://keunjkim.github.io/'),link('산행 홈',base));
 for(const [title,items] of sections){const group=el('details',null,'jk-nav-group'),summary=el('summary',title+' ⌄'),drop=el('div',null,'jk-nav-drop');summary.setAttribute('aria-expanded','false');for(const [name,path] of items)drop.append(link(name,path,title==='산행 기록'));group.append(summary,drop);menu.append(group);}
 const all=el('details',null,'jk-all-menu'),allSummary=el('summary','☰ 전체 메뉴'),panel=el('div',null,'jk-all-panel');allSummary.setAttribute('aria-expanded','false');const homes=el('section');homes.append(el('strong','홈으로'),link('대표 홈','https://keunjkim.github.io/'),link('산행 홈',base));panel.append(homes);for(const [title,items]of sections){const section=el('section');section.append(el('strong',title));for(const [name,path]of items)section.append(link(name,path));panel.append(section);}all.append(allSummary,panel);menu.append(all);
@@ -118,7 +118,7 @@ document.addEventListener('click',e=>{
 });document.addEventListener('keydown',e=>{if(e.key==='Escape'){const active=groups.find(g=>g.open);close();if(active)active.querySelector('summary').focus();close();}});
 })();
 /* 모든 페이지에서 동일한 관리자 연결 창 사용 */
-(() => {'use strict';const menu=document.querySelector('.jk-compact-menu');if(!menu)return;const entry=document.createElement('a');entry.className='jk-site-admin-entry';entry.textContent='관리자 메뉴';entry.href='?manage=1';entry.setAttribute('data-nosnippet','');const all=menu.querySelector('.jk-all-menu');if(all)all.before(entry);else menu.append(entry);entry.onclick=e=>{e.preventDefault();if(window.JKOwnerSession.getToken())window.JKOwnerSession.open();};})();
+(() => {'use strict';const menu=document.querySelector('.jk-compact-menu');if(!menu)return;const entry=document.createElement('a');entry.className='jk-site-admin-entry';entry.textContent='관리자 메뉴';entry.href='?manage=1';entry.setAttribute('data-nosnippet','');const all=menu.querySelector('.jk-all-menu');if(all)all.before(entry);else menu.append(entry);entry.onclick=e=>{if(!window.JKOwnerSession)return;e.preventDefault();window.JKOwnerSession.open();};})();
 
 /* 모든 산행 목록·GPX 산행기의 지도 연결 기능 */
 (()=>{const s=document.createElement("script");s.src="https://keunjkim.github.io/100-Mountains-Isliands/gps-map-actions.js?v=20261203-record-top";document.head.append(s);})();
