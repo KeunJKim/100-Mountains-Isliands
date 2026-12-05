@@ -749,6 +749,22 @@
       "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-gyodongdo-20231008",
       "hikeDate": "2023-10-08"
     },
+    "2": {
+      "updatedAt": "2026-12-05T11:27:06.028Z",
+      "visitsByDate": {
+        "2023-10-08": {
+          "route": "천득이고개 주차장 -> 해명산 정상 -> 원점복귀",
+          "start": "천득이고개 주차장",
+          "parking": "천득이고개 주차장",
+          "difficulty": "보통"
+        }
+      },
+      "route": "천득이고개 주차장 -> 해명산 정상 -> 원점복귀",
+      "start": "천득이고개 주차장",
+      "parking": "천득이고개 주차장",
+      "difficulty": "보통",
+      "hikeDate": "2023-10-08"
+    },
     "8": {
       "supplementExempt": true,
       "supplementExemptReason": "도로 옆 서해 최북단 백령도비에서 바로 인증하는 장소입니다. GPS 이동 기록이 없어 기록보충 목록에서 제외합니다."
