@@ -1,6 +1,8 @@
 {
   "version": 1,
   "entries": [
+    {"postId":"gubyeongsan-20220911","date":"2022-09-11","type":"main","url":"https://blog.naver.com/kunjkim/224505956960","checked":true},
+    {"postId":"gubongsan-jinan-20220410","date":"2022-04-10","type":"main","url":"https://blog.naver.com/kunjkim/224505958003","checked":true},
     {"postId":"seokmodo-20231008","date":"2023-10-08","type":"main","url":"https://blog.naver.com/kunjkim/224505486697","checked":true},
     {"postId":"daecheongdo-20260813","date":"2026-08-13","type":"main","url":"https://blog.naver.com/kunjkim/224505487148","checked":true},
     {"postId":"shinbul-20261003","date":"2026-10-03","type":"main","url":"https://blog.naver.com/kunjkim/224496886722","checked":false},
