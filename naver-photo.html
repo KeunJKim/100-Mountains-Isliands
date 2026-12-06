@@ -8,20 +8,37 @@
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100svh; background: #171b19; color: #f5f6f2; font: 16px/1.55 system-ui, sans-serif; }
-    header { position: sticky; z-index: 1; top: 0; padding: 12px clamp(12px, 3vw, 28px); background: #212a24; border-bottom: 1px solid #3d5144; }
+    header { position: sticky; z-index: 1; top: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px clamp(12px, 3vw, 28px); background: #212a24; border-bottom: 1px solid #3d5144; }
     #back { display: inline-flex; min-height: 44px; align-items: center; padding: 8px 16px; border-radius: 9px; background: #eef4eb; color: #203c2a; font-weight: 700; text-decoration: none; }
     #back:hover, #back:focus-visible { background: #d0ead5; }
     #back:focus-visible { outline: 3px solid #a2e2b5; outline-offset: 3px; }
+    .photo-nav:not([hidden]) { display: flex; align-items: center; gap: 8px; }
+    .photo-nav button { min-height: 44px; padding: 6px 12px; border: 1px solid #819b88; border-radius: 9px; font: inherit; font-weight: 700; color: #f5f6f2; background: #314838; cursor: pointer; }
+    .photo-nav button:hover:not(:disabled) { background: #42614b; }
+    .photo-nav button:focus-visible { outline: 3px solid #a2e2b5; outline-offset: 3px; }
+    .photo-nav button:disabled { border-color: #637768; background: #27342c; color: #b9c8bc; cursor: default; }
+    #position { min-width: 6ch; text-align: center; font-variant-numeric: tabular-nums; }
     main { max-width: 1440px; margin: auto; padding: 16px; text-align: center; }
     #status { margin: 14px 0; }
     figure { margin: 0; }
     img { display: block; max-width: 100%; max-height: calc(100svh - 135px); width: auto; height: auto; margin: 0 auto; object-fit: contain; border-radius: 12px; }
     figcaption { margin: 10px 0 0; color: #e0e8e0; }
+    @media (max-width: 520px) {
+      .photo-nav:not([hidden]) { width: 100%; justify-content: space-between; }
+      img { max-height: calc(100svh - 187px); }
+    }
   </style>
-  <script defer src="naver-photo.js?v=20261206"></script>
+  <script defer src="naver-photo.js?v=20261206-2"></script>
 </head>
 <body>
-  <header><a id="back" href="https://blog.naver.com/kunjkim">← 네이버 글로 돌아가기</a></header>
+  <header>
+    <a id="back" href="https://blog.naver.com/kunjkim">← 네이버 글로 돌아가기</a>
+    <nav class="photo-nav" aria-label="사진 넘겨보기" hidden>
+      <button id="previous" type="button" aria-keyshortcuts="ArrowLeft">‹ 이전 사진</button>
+      <span id="position" aria-live="polite"></span>
+      <button id="next" type="button" aria-keyshortcuts="ArrowRight">다음 사진 ›</button>
+    </nav>
+  </header>
   <main>
     <p id="status" role="status">사진을 불러오는 중입니다.</p>
     <figure hidden>

@@ -10,7 +10,12 @@
   const status = document.querySelector('#status');
   const caption = document.querySelector('#caption');
   const figure = image.closest('figure');
+  const navigation = document.querySelector('.photo-nav');
+  const previous = document.querySelector('#previous');
+  const next = document.querySelector('#next');
+  const position = document.querySelector('#position');
   const site = new URL('.', location.href);
+  const photoFilename = /^[a-z0-9_.-]+\.(?:jpe?g|png|webp|avif)$/i;
 
   async function read(name) {
     const response = await fetch(new URL(name, site));
@@ -31,7 +36,7 @@
     try {
       const url = new URL(src, site);
       const path = url.pathname;
-      if (url.origin !== site.origin || !path.endsWith('/' + filename)) return null;
+      if (url.origin !== site.origin || !photoFilename.test(path.split('/').pop())) return null;
       if (![new URL('photos/', site).pathname, new URL('blog-images/', site).pathname].some(directory => path.startsWith(directory))) return null;
       return url;
     } catch {
@@ -39,8 +44,95 @@
     }
   }
 
+  function photoList(post, route, date) {
+    const pins = route?.tracks?.find(track => track.date === date)?.pins
+      || ((route?.date === date || (!route?.date && !route?.tracks?.length)) ? route?.pins : undefined) || [];
+    const sameDate = !date || date === post.hikeDate;
+    const originals = sameDate ? post.photos || [] : [];
+    const {media = [], heroCaption} = sameDate ? post.journal || {} : {};
+    const candidates = [
+      {src: originals[0], caption: heroCaption},
+      ...media,
+      ...originals.slice(1).map(src => ({src})),
+      ...pins,
+    ];
+    const ordered = new Map();
+    for (const candidate of candidates) {
+      const url = photoUrl(candidate.src);
+      if (!url) continue;
+      const file = url.pathname.split('/').pop();
+      const existing = ordered.get(file);
+      if (existing) {
+        if (candidate.number && candidate.caption) existing.caption = candidate.caption;
+        else existing.caption ||= candidate.caption;
+      } else {
+        ordered.set(file, {file, url, caption: candidate.caption});
+      }
+    }
+    return [...ordered.values()];
+  }
+
+  function showPhotos(post, photos, selected) {
+    let current = selected;
+    let renderNumber = 0;
+
+    async function render(index, updateAddress = false) {
+      if (index < 0 || index >= photos.length) return;
+      current = index;
+      const currentRender = ++renderNumber;
+      const photo = photos[index];
+      if (updateAddress) {
+        const address = new URL(location.href);
+        address.searchParams.set('photo', photo.file);
+        history.replaceState(history.state, '', address);
+      }
+
+      const focused = document.activeElement;
+      previous.disabled = index === 0;
+      next.disabled = index === photos.length - 1;
+      if (focused === previous && previous.disabled) next.focus();
+      if (focused === next && next.disabled) previous.focus();
+      position.textContent = `${index + 1} / ${photos.length}`;
+      navigation.hidden = photos.length < 2;
+      if (figure.hidden) {
+        status.textContent = '사진을 불러오는 중입니다.';
+        status.hidden = false;
+      }
+
+      const preview = new Image();
+      preview.src = photo.url.href;
+      try {
+        await preview.decode();
+      } catch {
+        if (currentRender !== renderNumber) return;
+        figure.hidden = true;
+        status.textContent = '사진을 불러오지 못했습니다.';
+        status.hidden = false;
+        return;
+      }
+      if (currentRender !== renderNumber) return;
+
+      const title = photo.caption || `${post.title} 산행 사진`;
+      image.alt = title;
+      image.src = preview.src;
+      caption.textContent = title;
+      figure.hidden = false;
+      status.hidden = true;
+    }
+
+    previous.addEventListener('click', () => render(current - 1, true));
+    next.addEventListener('click', () => render(current + 1, true));
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      render(current + (event.key === 'ArrowLeft' ? -1 : 1), true);
+    });
+    return render(selected);
+  }
+
   async function show() {
-    if (!/^[a-z0-9-]+$/i.test(postId || '') || !/^[a-z0-9_.-]+\.(?:jpe?g|png|webp|avif)$/i.test(filename || '')) throw new Error('invalid selection');
+    if (!/^[a-z0-9-]+$/i.test(postId || '') || !photoFilename.test(filename || '')) throw new Error('invalid selection');
 
     const publication = read('blog-publications.json').then(data => {
       const records = data.entries.filter(item => item.postId === postId && /^\d+$/.test(naverLogNo(item.url)));
@@ -61,22 +153,11 @@
     });
 
     if (!post) throw new Error('missing post');
-    const route = routeRecords[postId];
-    const pins = route?.tracks?.find(item => item.date === (published?.date || post.hikeDate))?.pins || route?.pins || [];
-    const pin = pins.find(item => photoUrl(item.src));
-    const media = post.journal?.media?.find(item => photoUrl(item.src));
-    const photo = pin || media || (post.photos || []).map(src => ({src})).find(item => photoUrl(item.src));
-    if (!photo) throw new Error('missing photo');
-
-    const url = photoUrl(photo.src);
-    const title = photo.caption || (post.photos?.[0] === photo.src && post.journal?.heroCaption) || (post.title + ' 산행 사진');
-    image.alt = title;
-    image.src = url.href;
-    await image.decode();
+    const orderedPhotos = photoList(post, routeRecords[postId], published?.date || post.hikeDate);
+    const selected = orderedPhotos.findIndex(photo => photo.file === filename);
+    if (selected < 0) throw new Error('missing photo');
     document.title = post.title + ' · 사진 보기';
-    caption.textContent = title;
-    figure.hidden = false;
-    status.hidden = true;
+    await showPhotos(post, orderedPhotos, selected);
   }
 
   show().catch(() => {
