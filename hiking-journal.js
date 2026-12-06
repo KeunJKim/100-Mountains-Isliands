@@ -70,8 +70,10 @@
  @media(max-width:600px){#article-body.jk-hiking-journal p{font-size:16px!important}.jk-journal-figure{margin:16px 0 22px!important}}
  `;
  document.head.append(style);
+ // New publications use plain numbers. Edits retain the publication's original creation date.
+ const plainOverviewNumbersSince=Date.parse('2026-12-06T04:25:43Z');
  let detailsRequest;
- function appendOverviewRow(rows,label,value){
+ function appendOverviewRow(rows,label,value,numberSuffix){
   const short=label!=='산행강도'&&label!=='산행코스'&&label.length+value.length<=42;
   const last=rows.lastElementChild;
   const pair=short&&last?.classList.contains('jk-overview-pair-open');
@@ -83,7 +85,7 @@
    row.classList.remove('jk-overview-pair-open');
   }else if(short)row.classList.add('jk-overview-pair-open');
   number.className='jk-overview-number';
-  number.textContent=rows.querySelectorAll('.jk-overview-number').length+'.';
+  number.textContent=rows.querySelectorAll('.jk-overview-number').length+numberSuffix;
   heading.scope='row';
   heading.textContent=label;
   row.append(heading);
@@ -91,7 +93,7 @@
   cell.colSpan=pair?1:4;
   cell.textContent=value;
  }
- function addRecordedCourse(post,overview){
+ function addRecordedCourse(post,overview,numberSuffix){
   if([...overview.querySelectorAll("th")].some(heading=>heading.textContent==="산행코스"))return;
   const keys={mountain:'mountains',island:'islands'};
   const key=keys[post.category];
@@ -108,7 +110,7 @@
    const visit=hike?.hikeDate===post.hikeDate?hike:hike?.visitsByDate?.[post.hikeDate];
    const route=typeof visit?.route==='string'?visit.route.trim():'';
    if(!overview.isConnected||!route)return;
-   appendOverviewRow(overview,'산행코스',route.replace(/\s*->\s*/g,' → '));
+   appendOverviewRow(overview,'산행코스',route.replace(/\s*->\s*/g,' → '),numberSuffix);
   });
  }
  function appendText(node,text,labels){
@@ -179,6 +181,7 @@
   if(post.journal?.version!==1)return false;
   body.replaceChildren();photos.replaceChildren();body.classList.add('jk-hiking-journal','jk-journal-with-lead');photos.classList.add('jk-journal-hero');
   const used=new Set(),items=post.photos||[],journal=post.journal;
+  const numberSuffix=Date.parse(post.createdAt)>=plainOverviewNumbersSince?'':'.';
   const media=journal.media||[];
   const headings=journal.headings||[];
   const heroMedia=Array.isArray(journal.heroMedia)?journal.heroMedia.filter(item=>items.includes(item.src)):[];
@@ -230,12 +233,12 @@
     const rows=table.createTBody();
     for(const line of block.trim().split('\n').map(text=>text.trim()).filter(Boolean)){
      const separator=line.indexOf(' | ');
-     if(separator<0)appendOverviewRow(rows,'산행 정보',line);
-     else appendOverviewRow(rows,line.slice(0,separator),line.slice(separator+3));
+     if(separator<0)appendOverviewRow(rows,'산행 정보',line,numberSuffix);
+     else appendOverviewRow(rows,line.slice(0,separator),line.slice(separator+3),numberSuffix);
     }
     divider.className='jk-journal-overview-divider';
     body.append(table,divider);
-    addRecordedCourse(post,rows);
+    addRecordedCourse(post,rows,numberSuffix);
    }
    else if(['다른 등산 코스','탐방로 개방·통제'].includes(section)&&appendGuideTable(body,block,section,journal.linkLabels||{}))continue;
    else{const p=document.createElement('p'),first=block.trim().split('\n')[0];if(/[.!?。]$/.test(first)&&!/^https:\/\//.test(first)&&!/^[^·\n]{1,24}\s·/.test(first))p.className='jk-journal-description';appendText(p,block,journal.linkLabels||{});body.append(p)}
