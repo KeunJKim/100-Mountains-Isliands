@@ -219,7 +219,8 @@
    if(!block.trim())continue;
    if((journal.headings||[]).includes(block.trim())){
     flush();section=block.trim();
-    if(section==='다음 방문 참고')window.JKBlogRoute?.insert(post,body,showLight);
+    if(section==='GPS 산행 지도'){window.JKBlogRoute?.insert(post,body,showLight);continue;}
+    if(section==='다음 방문 참고'&&!headings.includes('GPS 산행 지도'))window.JKBlogRoute?.insert(post,body,showLight);
     const h=document.createElement('h3');h.textContent=section;body.append(h);
    }
    else if(/^(?:이날의 )?산행 한눈에$/.test(section)&&!overviewDone){
@@ -240,7 +241,7 @@
     body.append(table,divider);
     addRecordedCourse(post,rows,numberSuffix);
    }
-   else if(['다른 등산 코스','탐방로 개방·통제'].includes(section)&&appendGuideTable(body,block,section,journal.linkLabels||{}))continue;
+   else if(['다른 등산 코스','탐방로 개방·통제','탐방로 개방·통제와 준비물'].includes(section)&&appendGuideTable(body,block,section,journal.linkLabels||{}))continue;
    else{const p=document.createElement('p'),first=block.trim().split('\n')[0];if(/[.!?。]$/.test(first)&&!/^https:\/\//.test(first)&&!/^[^·\n]{1,24}\s·/.test(first))p.className='jk-journal-description';appendText(p,block,journal.linkLabels||{});body.append(p)}
   }
   flush();mediaGroup(items.filter(src=>!used.has(src)).map(src=>({src,caption:(journal.media||[]).find(m=>m.src===src)?.caption})));
