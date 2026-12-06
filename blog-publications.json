@@ -1,6 +1,8 @@
 {
   "version": 1,
   "entries": [
+    {"postId":"geumosan-20211017","date":"2021-10-17","type":"main","url":"https://blog.naver.com/kunjkim/224506226165","checked":true},
+    {"postId":"geumjeongsan-20210605","date":"2021-06-05","type":"main","url":"https://blog.naver.com/kunjkim/224506227573","checked":true},
     {"postId":"geumsusan-20230218","date":"2023-02-18","type":"main","url":"https://blog.naver.com/kunjkim/224505984694","checked":true},
     {"postId":"gubyeongsan-20220911","date":"2022-09-11","type":"main","url":"https://blog.naver.com/kunjkim/224505956960","checked":true},
     {"postId":"gubongsan-jinan-20220410","date":"2022-04-10","type":"main","url":"https://blog.naver.com/kunjkim/224505958003","checked":true},
