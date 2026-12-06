@@ -12,7 +12,7 @@
     "recordGallery": "https://keunjkim.github.io/100-Mountains-Isliands/gallery.html?group=mountain&album=m-21&date=2021-10-10",
     "certDate": "2021-10-10",
     "hikeDate": "2021-10-10",
-    "related": "https://www.ramblr.com/web/mymap/trip/761717/3455611",
+    "related": "https://blog.naver.com/kunjkim/224506775158",
     "photos": [
       "https://keunjkim.github.io/100-Mountains-Isliands/photos/local-993d51545166cebb0e77.jpg",
       "https://keunjkim.github.io/100-Mountains-Isliands/photos/local-75237a180ebff471b2c5.jpg",
@@ -73,7 +73,8 @@
         "https://www.pc.go.kr/portal/participation/participation-openplace/participation-openplace-all?articleSeq=323615": "평창군 오대산 여행 안내",
         "https://woljeongsa.org/bbs/content.php?co_id=105020&device=pc&tabs=3": "월정사 주변 식당 안내",
         "https://reservation.knps.or.kr/contents/C/serviceGuide.do?parkId=B06": "공단 소금강산야영장 안내"
-      }
+      },
+      "photoViewerOrder": "gps"
     }
   },
   {
@@ -89,7 +90,7 @@
     "recordGallery": "https://keunjkim.github.io/100-Mountains-Isliands/gallery.html?group=mountain&album=m-20&date=2021-11-05",
     "certDate": "2021-11-05",
     "hikeDate": "2021-11-05",
-    "related": "https://www.ramblr.com/web/mymap/trip/761717/3545523",
+    "related": "https://blog.naver.com/kunjkim/224506775140",
     "photos": [
       "https://keunjkim.github.io/100-Mountains-Isliands/photos/local-a4af5028803554d8152c.jpg",
       "https://keunjkim.github.io/100-Mountains-Isliands/photos/local-fe38309791e6985f2508.jpg",
@@ -152,7 +153,8 @@
         "https://www.jeongeup.go.kr/culture/index.jeongeup?menuCd=DOM_000000605001002005": "정읍시 내장산명인관",
         "https://tour.jb.go.kr/travel/info/view.do?category_top_id=a&contentsSid=30&ctnt_id=24463&menuCd=DOM_000000110002000000": "전북 관광 쌍화차거리",
         "https://reservation.knps.or.kr/contents/E/serviceGuide.do?deptId=B331001": "공단 생활관 이용 안내"
-      }
+      },
+      "photoViewerOrder": "gps"
     }
   },
   {
@@ -168,7 +170,7 @@
     "recordGallery": "https://keunjkim.github.io/100-Mountains-Isliands/gallery.html?group=mountain&album=m-19&date=2021-10-23",
     "certDate": "2021-10-23",
     "hikeDate": "2021-10-23",
-    "related": "https://www.ramblr.com/web/mymap/trip/761717/3499039",
+    "related": "https://blog.naver.com/kunjkim/224506775113",
     "photos": [
       "https://keunjkim.github.io/100-Mountains-Isliands/photos/local-e4f58cf25b57f5d64191.jpg",
       "https://keunjkim.github.io/100-Mountains-Isliands/photos/local-5c8ed04e8d4a56e9c038.jpg",
@@ -228,7 +230,8 @@
         "https://www1.pohang.go.kr/dept/contents.do?mid=0602030000": "포항시 주변 여행 안내",
         "https://pohang.go.kr/phtour/wmap/tourInformation/view.do?tour_info_idx=570": "포항시 죽도어시장 안내",
         "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=0269e260-5049-441f-a241-b381dca5127f": "관광공사 숙박 안내"
-      }
+      },
+      "photoViewerOrder": "gps"
     }
   },
   {

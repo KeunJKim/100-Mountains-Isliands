@@ -69,7 +69,12 @@
         ordered.set(file, {file, url, caption: candidate.caption});
       }
     }
-    return [...ordered.values()];
+    const photos = [...ordered.values()];
+    if (post.journal?.photoViewerOrder === 'gps') {
+      const numbers = new Map(pins.map(pin => [photoUrl(pin.src)?.pathname.split('/').pop(), pin.number]));
+      photos.sort((a, b) => (numbers.get(a.file) ?? Infinity) - (numbers.get(b.file) ?? Infinity));
+    }
+    return photos;
   }
 
   function showPhotos(post, photos, selected) {
