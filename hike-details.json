@@ -426,7 +426,7 @@
       "difficulty": "보통",
       "weather": "",
       "notes": "",
-      "blogUrl": "",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-dalmasan-20210323",
       "updatedAt": "2026-11-29T09:09:19.941Z"
     },
     "23": {
@@ -439,11 +439,12 @@
       "difficulty": "어려움",
       "weather": "",
       "notes": "",
-      "blogUrl": "",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-daedunsan-20211107",
       "updatedAt": "2026-11-29T09:45:56.512Z",
       "visitsByDate": {
         "2023-10-29": {
-          "route": "대둔산도립공원 소형주차장 -> 대둔산케이블카 -> 등심정휴게소 -> 금강구름다리 -> 대둔산정상 -> 칠성봉 -> 낙조대 -> 칠성봉전망대 -> 용문골 -> 주차장"
+          "route": "대둔산도립공원 소형주차장 -> 대둔산케이블카 -> 등심정휴게소 -> 금강구름다리 -> 대둔산정상 -> 칠성봉 -> 낙조대 -> 칠성봉전망대 -> 용문골 -> 주차장",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-daedunsan-20231029"
         }
       }
     },
@@ -457,7 +458,7 @@
       "difficulty": "보통",
       "weather": "",
       "notes": "",
-      "blogUrl": "",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-daeyasan-20221106",
       "updatedAt": "2026-11-29T09:51:26.219Z"
     },
     "25": {
