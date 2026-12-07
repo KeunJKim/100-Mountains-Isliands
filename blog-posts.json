@@ -12,7 +12,7 @@
     "recordGallery": "https://keunjkim.github.io/100-Mountains-Isliands/gallery.html?group=mountain&album=m-24&date=2022-11-06",
     "certDate": "2022-11-06",
     "hikeDate": "2022-11-06",
-    "related": "https://www.ramblr.com/web/mymap/trip/761717/4810150",
+    "related": "https://blog.naver.com/kunjkim/224506807645",
     "photos": [
       "https://keunjkim.github.io/100-Mountains-Isliands/photos/update-20261120-325c5387c1e7948ee73bf664.webp",
       "https://keunjkim.github.io/100-Mountains-Isliands/photos/update-20261120-df479c6f583f0c9cb1002c7c.webp",
@@ -67,7 +67,8 @@
         "https://www.diningcode.com/profile.php?rid=1LYMLnC5I2xC": "수정식당 메뉴·위치",
         "https://www.gbmg.go.kr/tour/contents.do?mId=0606040000": "문경시 아자개장터 안내",
         "https://www.foresttrip.go.kr/pot/rm/ri/selectRcrfrIntrdDtlView.do?hmpgId=0245&menuId=002001": "숲나들e 휴양림 안내"
-      }
+      },
+      "photoViewerOrder": "gps"
     }
   },
   {
@@ -83,7 +84,7 @@
     "recordGallery": "https://keunjkim.github.io/100-Mountains-Isliands/gallery.html?group=mountain&album=m-23&date=2023-10-29",
     "certDate": "2021-11-07",
     "hikeDate": "2023-10-29",
-    "related": "https://www.ramblr.com/web/mymap/trip/761717/6216855",
+    "related": "https://blog.naver.com/kunjkim/224506807629",
     "photos": [
       "https://keunjkim.github.io/100-Mountains-Isliands/photos/update-20261120-f1db60454625940c4107f19c.webp",
       "https://keunjkim.github.io/100-Mountains-Isliands/photos/update-20261120-af9d389714a9a66d2670deef.webp",
@@ -149,7 +150,8 @@
         "https://daedunsancablecar.com/": "케이블카 당일 운행 안내",
         "https://www.diningcode.com/profile.php?rid=bDZwS3uaBRBt": "산산산 메뉴·위치",
         "https://www.diningcode.com/profile.php?rid=rnM2rqLpyP4k": "대둔산애산사랑 메뉴·위치"
-      }
+      },
+      "photoViewerOrder": "gps"
     }
   },
   {
@@ -165,7 +167,7 @@
     "recordGallery": "https://keunjkim.github.io/100-Mountains-Isliands/gallery.html?group=mountain&album=m-23&date=2021-11-07",
     "certDate": "2021-11-07",
     "hikeDate": "2021-11-07",
-    "related": "https://www.ramblr.com/web/mymap/trip/761717/3552766",
+    "related": "https://blog.naver.com/kunjkim/224506807587",
     "photos": [
       "https://keunjkim.github.io/100-Mountains-Isliands/photos/local-a4354a3a44420bf1ea87.jpg",
       "https://keunjkim.github.io/100-Mountains-Isliands/photos/local-e1e330b110816443b110.jpg",
@@ -225,7 +227,8 @@
         "https://daedunsancablecar.com/": "케이블카 당일 운행 안내",
         "https://www.diningcode.com/profile.php?rid=bDZwS3uaBRBt": "산산산 메뉴·위치",
         "https://www.diningcode.com/profile.php?rid=rnM2rqLpyP4k": "대둔산애산사랑 메뉴·위치"
-      }
+      },
+      "photoViewerOrder": "gps"
     }
   },
   {
@@ -241,7 +244,7 @@
     "recordGallery": "https://keunjkim.github.io/100-Mountains-Isliands/gallery.html?group=mountain&album=m-22&date=2021-03-23",
     "certDate": "2021-03-23",
     "hikeDate": "2021-03-23",
-    "related": "https://www.everytrail.co.kr/hiking/haenam-dalmasan/mihwangsa",
+    "related": "https://blog.naver.com/kunjkim/224506807563",
     "photos": [
       "https://keunjkim.github.io/100-Mountains-Isliands/photos/dalma-0e9226a7514c7f58.webp",
       "https://keunjkim.github.io/100-Mountains-Isliands/photos/dalma-5ddf9ba0b8599465.webp"
@@ -278,7 +281,8 @@
         "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=d60fc635-1251-4352-8a1e-c1881646063f": "땅끝해뜰마을 숙소 안내",
         "https://www.everytrail.co.kr/hiking/haenam-dalmasan/mihwangsa": "미황사~달마봉 참고 지도 ↗",
         "https://keunjkim.github.io/100-Mountains-Isliands/gallery.html?group=mountain&album=m-22&date=2021-03-23": "이날 사진 모아 보기 ↗"
-      }
+      },
+      "photoViewerOrder": "gps"
     }
   },
   {

@@ -1,6 +1,10 @@
 {
   "version": 1,
   "entries": [
+    {"postId":"dalmasan-20210323","date":"2021-03-23","type":"main","url":"https://blog.naver.com/kunjkim/224506807563","checked":true},
+    {"postId":"daedunsan-20211107","date":"2021-11-07","type":"main","url":"https://blog.naver.com/kunjkim/224506807587","checked":true},
+    {"postId":"daedunsan-20231029","date":"2023-10-29","type":"main","url":"https://blog.naver.com/kunjkim/224506807629","checked":true},
+    {"postId":"daeyasan-20221106","date":"2022-11-06","type":"main","url":"https://blog.naver.com/kunjkim/224506807645","checked":true},
     {"postId":"naeyeonsan-20211023","date":"2021-10-23","type":"main","url":"https://blog.naver.com/kunjkim/224506775113","checked":true},
     {"postId":"naejangsan-20211105","date":"2021-11-05","type":"main","url":"https://blog.naver.com/kunjkim/224506775140","checked":true},
     {"postId":"noinbong-20211010","date":"2021-10-10","type":"main","url":"https://blog.naver.com/kunjkim/224506775158","checked":true},
