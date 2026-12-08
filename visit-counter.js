@@ -63,7 +63,7 @@
 
   // Only a real blog page load contributes to the existing blog counter.
   if (location.protocol === 'https:' && location.hostname === 'keunjkim.github.io'
-      && location.pathname.endsWith('/' + blogPage)) {
+      && (location.pathname.endsWith('/' + blogPage) || document.body.dataset.standalonePost)) {
     const badge = new Image();
     badge.className = 'counter-badge';
     badge.alt = '오늘·누적 방문 조회수';

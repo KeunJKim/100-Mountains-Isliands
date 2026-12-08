@@ -53,9 +53,22 @@
  new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-gallery-album']});
  document.addEventListener('click',event=>{const link=event.target.closest('a[href*="gallery.html"]');if(link&&/사진.*갤러리.*(보기|추가|관리)/.test(link.textContent)){const album=context(link);if(album)update(link,album);}},true);
  // 해외트래킹 글에는 글에 첨부한 사진만 연결합니다. 현재 등록된 글을 기준으로 처리합니다.
- if(location.pathname.endsWith('/blog.html'))fetch('blog-posts.json?fresh='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(data=>{
+ const standalonePost=document.body.dataset.standalonePost;
+ if(standalonePost||location.pathname.endsWith('/blog.html'))fetch('blog-posts.json?fresh='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(data=>{
   const posts=Array.isArray(data)?data:data.posts||[];
-  const connect=()=>{const id=decodeURIComponent(location.hash.replace(/^#post-/,'')),post=posts.find(p=>p.id===id&&p.category==='overseas'),view=document.getElementById('article-view');if(!view)return;let link=document.getElementById('linked-post-gallery');if(!post){link?.remove();return;}if(!link){link=document.createElement('a');link.id='linked-post-gallery';link.className='btn';link.textContent='사진 갤러리에서 보기 →';document.getElementById('article-photos').after(link);}const url=new URL('gallery.html',location.href);url.searchParams.set('post',post.id);url.searchParams.set('place',post.place||post.title||'해외트래킹');if(link.href!==url.href)link.href=url.href;};
+  const connect=()=>{
+   const id=location.hash.startsWith('#post-')?decodeURIComponent(location.hash.slice(6)):standalonePost;
+   const post=posts.find(p=>p.id===id&&p.category==='overseas');
+   let link=document.getElementById('linked-post-gallery');
+   if(!post){link?.remove();return;}
+   if(!link){
+    link=document.createElement('a');link.id='linked-post-gallery';link.className='btn';
+    link.textContent='사진 갤러리에서 보기 →';document.getElementById('article-photos').after(link);
+   }
+   const url=new URL('gallery.html',location.href);
+   url.searchParams.set('post',post.id);url.searchParams.set('place',post.place||post.title||'해외트래킹');
+   if(link.href!==url.href)link.href=url.href;
+  };
   let pending=false;new MutationObserver(()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;connect();});}).observe(document.getElementById('article-title'),{childList:true,subtree:true});window.addEventListener('hashchange',connect);connect();
  }).catch(e=>console.warn('해외트래킹 사진 연결 확인 실패',e));
  schedule();

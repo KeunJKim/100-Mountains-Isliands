@@ -28,6 +28,7 @@ html body #list-view #cards>.card>.jk-season-tags{grid-column:1 / -1;grid-row:4;
 @media(max-width:900px){#list-view #cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#list-view #cards{grid-template-columns:minmax(0,1fr)}}
 .card .body{padding:17px}
+#cards h3 a{color:inherit;text-decoration:none}
 #article-view > :is(#article-type,#article-title,#article-detail,#article-list-links,#article-body){padding-inline:5mm 3mm}
 #article-view .jk-blog-map{isolation:isolate}
 #article-view > .blog-list-return{position:sticky;top:calc(var(--blog-nav-height,0px) + 8px);z-index:20;display:flex;justify-content:flex-end;padding-inline-end:3mm;background:var(--pane)}
@@ -90,7 +91,7 @@ button.button:focus-visible,.row .button:focus-visible{outline:3px solid #ffe0a4
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://keunjkim.github.io/100-Mountains-Isliands/blog.html#webpage","url":"https://keunjkim.github.io/100-Mountains-Isliands/blog.html","name":"산행 블로그 · 100대명산·섬&산100의 이야기 | JK 의 산하정복","description":"김종근(JK·KJK)의 산행 블로그. 블랙야크 BAC 100대명산·섬앤산100, 명산외산행과 해외트래킹의 코스·날짜·사진을 글로 기록합니다.","inLanguage":"ko-KR","isPartOf":{"@id":"https://keunjkim.github.io/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JK 의 산하정복 대표 홈","item":"https://keunjkim.github.io/"},{"@type":"ListItem","position":2,"name":"산행 홈","item":"https://keunjkim.github.io/100-Mountains-Isliands/"},{"@type":"ListItem","position":3,"name":"산행 블로그 · 100대명산·섬&산100의 이야기","item":"https://keunjkim.github.io/100-Mountains-Isliands/blog.html"}]}]}</script>
 <meta name="author" content="김종근 (종근 · JK · KJK)">
 <link rel="stylesheet" href="https://keunjkim.github.io/100-Mountains-Isliands/site-profile.css?v=20261127-submenu-text-center1">
-<script defer src="https://keunjkim.github.io/100-Mountains-Isliands/site-profile.js?v=20261205-alps-blog"></script>
+<script defer src="https://keunjkim.github.io/100-Mountains-Isliands/site-profile.js?v=20261208-search-pages"></script>
 <link rel="stylesheet" href="layout-refinements.css?v=20261113-detail1">
 <style>
 html body:not(.jk-owner-mode) :is(#open-admin,.blog-edit-tools,#edit-start-bottom,#copy-body-bottom,#share,#edit,#delete,#copy-status){display:none!important}
@@ -197,8 +198,44 @@ function appendPostSearchTags(card,body){
  tags.hidden=true;
  card.append(tags);
 }
-function cardTitle(title){const heading=element('h3');const number=title.match(/^(\[\d{3}(?:·\d{3})*\]) (.+)$/);if(number)heading.append(element('span','jk-blog-list-number',number[1]),' '+number[2]);else heading.textContent=title;return heading;}
-function render(){const box=$('cards');box.replaceChildren();const posts=S.posts.filter(p=>S.filter==='all'||(S.filter==='alps'?isAlpsMountainPost(p):p.category===S.filter)).sort(window.JKBlogListNumbers.compare);toggle('empty',!posts.length);posts.forEach(p=>{const card=element('article','card');card.tabIndex=0;card.setAttribute('role','button');appendPostSearchTags(card,p.body);if(p.photos?.length){const img=element('img');img.src=p.photos[0];img.alt=p.title;img.loading='lazy';card.append(img)}const inside=element('div','body');inside.append(element('div','meta',(cat[p.category]||'산행')+' · '+(p.certDate?'BAC 인증일 '+p.certDate:(p.hikeDate||''))),cardTitle(p.title),element('p','',p.summary||(p.body||'').slice(0,140)));card.append(inside);card.addEventListener('click',()=>openPost(p.id,'push'));card.addEventListener('keydown',e=>{if(e.key==='Enter')openPost(p.id,'push')});box.append(card)})}
+function cardTitle(post){
+ const heading=element('h3'),link=element('a');
+ link.href='post-'+encodeURIComponent(post.id)+'.html';
+ const number=post.title.match(/^(\[\d{3}(?:·\d{3})*\]) (.+)$/);
+ if(number)link.append(element('span','jk-blog-list-number',number[1]),' '+number[2]);
+ else link.textContent=post.title;
+ heading.append(link);
+ return heading;
+}
+function render(){
+ const box=$('cards');
+ box.replaceChildren();
+ const posts=S.posts.filter(p=>S.filter==='all'||(S.filter==='alps'?isAlpsMountainPost(p):p.category===S.filter)).sort(window.JKBlogListNumbers.compare);
+ toggle('empty',!posts.length);
+ for(const post of posts){
+  const card=element('article','card');
+  card.tabIndex=0;
+  card.setAttribute('role','button');
+  appendPostSearchTags(card,post.body);
+  if(post.photos?.length){
+   const img=element('img');
+   img.src=post.photos[0];img.alt=post.title;img.loading='lazy';
+   card.append(img);
+  }
+  const inside=element('div','body');
+  inside.append(element('div','meta',(cat[post.category]||'산행')+' · '+(post.certDate?'BAC 인증일 '+post.certDate:(post.hikeDate||''))),cardTitle(post),element('p','',post.summary||(post.body||'').slice(0,140)));
+  card.append(inside);
+  card.addEventListener('click',event=>{
+   if(event.target.closest('a')){
+    if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+    event.preventDefault();
+   }
+   openPost(post.id,'push');
+  });
+  card.addEventListener('keydown',event=>{if(event.target===card&&event.key==='Enter')openPost(post.id,'push');});
+  box.append(card);
+ }
+}
 function resetListSearch(){document.querySelectorAll('#list-view .jk-season-tools input').forEach(n=>{n.value='';n.dispatchEvent(new Event('input',{bubbles:true}));});document.querySelectorAll('#list-view .jk-season-tools select').forEach(n=>{n.selectedIndex=0;n.dispatchEvent(new Event('change',{bubbles:true}));});window.JKSearchSession?.reset();}
 function browse(updateHistory=true){toggle('blog-record-manager',false);window.JKBlogRoute?.clear();$('admin-view').classList.remove('jk-blog-login');toggle('list-view',true);toggle('article-view',false);toggle('admin-view',false);S.current=null;resetListSearch();if(updateHistory)history.replaceState(null,'',listUrl());render();scrollTo(0,0)}
 function appendLegacyStays(stays,body){
@@ -219,7 +256,7 @@ function appendLegacyStays(stays,body){
  section.append(element('p','',stays.note));
  body.append(section);
 }
-function openPost(id,mode='replace'){const p=S.posts.find(x=>x.id===id);if(!p)return;toggle('blog-record-manager',false);window.JKBlogRoute?.clear();S.current=id;$('admin-view').classList.remove('jk-blog-login');toggle('list-view',false);toggle('article-view',true);toggle('admin-view',false);$('article-type').textContent=cat[p.category]||'산행';$('article-title').textContent=p.title;window.JKBlogListNumbers.links(p,$('article-list-links'));$('article-detail').textContent=[p.place,p.certDate&&'BAC 인증일 '+p.certDate,p.hikeDate&&'산행일 '+p.hikeDate].filter(Boolean).join(' · ');$('article-body').textContent=p.body||'';const photoArea=$('article-photos');photoArea.replaceChildren();(p.photos||[]).forEach((src,i)=>{const b=element('button'),img=element('img');img.src=src;img.loading='lazy';img.alt=p.title+' 사진 '+(i+1);b.append(img);b.onclick=()=>showLight(p.photos,i);photoArea.append(b)});if(!window.JKHikingJournal?.render(p,{body:$('article-body'),photos:photoArea,showLight})){window.JKBlogRoute?.insert(p,$('article-body'),showLight);appendLegacyStays(p.stays,$('article-body'));}appendRecordLinks(p);const link=allowedLink(p.related);$('naver-link').textContent=link&&new URL(link).hostname==='blog.naver.com'?'관련 네이버 블로그 글':p.journal?'관련 원본 기록':'관련 네이버 블로그 글';toggle('naver-link',!!link);if(link)$('naver-link').href=link;$('edit-start').textContent=$('edit-start-bottom').textContent=S.admin?'글 수정':'관리자 연결 후 수정';toggle('edit',S.admin);toggle('delete',S.admin);if(mode!=='none'){
+function openPost(id,mode='replace'){const p=S.posts.find(x=>x.id===id);if(!p)return;toggle('blog-record-manager',false);window.JKBlogRoute?.clear();S.current=id;$('admin-view').classList.remove('jk-blog-login');toggle('list-view',false);toggle('article-view',true);toggle('admin-view',false);$('article-type').textContent=cat[p.category]||'산행';$('article-title').textContent=p.title;window.JKBlogListNumbers.links(p,$('article-list-links'));$('article-detail').textContent=[p.place,p.certDate&&'BAC 인증일 '+p.certDate,p.hikeDate&&'산행일 '+p.hikeDate].filter(Boolean).join(' · ');$('article-body').textContent=p.body||'';const photoArea=$('article-photos');photoArea.replaceChildren();(p.photos||[]).forEach((src,i)=>{const b=element('button'),img=element('img');img.src=src;img.loading='lazy';img.alt=p.title+' 사진 '+(i+1);b.append(img);b.onclick=()=>showLight(p.photos,i);photoArea.append(b)});if(!window.JKHikingJournal?.render(p,{body:$('article-body'),photos:photoArea,showLight})){window.JKBlogRoute?.insert(p,$('article-body'),showLight);appendLegacyStays(p.stays,$('article-body'));}appendRecordLinks(p);const link=allowedLink(p.related);$('naver-link').textContent=link&&new URL(link).hostname==='blog.naver.com'?'관련 네이버 블로그 글':p.journal?'관련 원본 기록':'관련 네이버 블로그 글';toggle('naver-link',!!link);if(link)$('naver-link').href=link;$('edit-start').textContent=$('edit-start-bottom').textContent=S.admin?'글 수정':'관리자 연결 후 수정';toggle('edit',S.admin);toggle('delete',S.admin);if(mode!=='none'&&!(mode==='replace'&&id===standalonePost())){
   const url=listUrl()+'#post-'+encodeURIComponent(id);
   if(mode==='push')history.pushState({jkBlogFromList:true},'',url);
   else history.replaceState(history.state,'',url);
@@ -230,15 +267,22 @@ function nextLight(n){if(!S.lightPhotos.length)return;S.lightIndex=(S.lightIndex
 $('close-lightbox').onclick=closeLight;$('return-photo').onclick=closeLight;$('prev').onclick=()=>nextLight(-1);$('next').onclick=()=>nextLight(1);$('lightbox').onclick=e=>{if(e.target===$('lightbox'))closeLight()};document.addEventListener('keydown',e=>{if($('lightbox').classList.contains('hidden'))return;if(e.key==='Escape')closeLight();if(e.key==='ArrowLeft')nextLight(-1);if(e.key==='ArrowRight')nextLight(1)});
 document.querySelectorAll('[data-filter]').forEach(btn=>btn.onclick=()=>{S.filter=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('selected',b===btn));resetListSearch();render()});
 $('open-admin').onclick=()=>{if(!S.admin&&!window.JKOwnerSession?.getToken())return;toggle('blog-record-manager',false);toggle('list-view',false);toggle('article-view',false);toggle('admin-view',true);toggle('login-view',!S.admin);toggle('editor-view',S.admin);scrollTo(0,0)};
-const returnToPost=()=>{S.pendingEdit=null;if(S.current)openPost(S.current);else browse();};$('close-admin').onclick=returnToPost;$('cancel-edit').onclick=returnToPost;$('back').onclick=$('back-bottom').onclick=()=>{
- if(history.state?.jkBlogFromList)history.back();else browse();
+const returnToPost=()=>{S.pendingEdit=null;if(S.current)openPost(S.current);else browse();};$('close-admin').onclick=returnToPost;$('cancel-edit').onclick=returnToPost;$('back').onclick=$('back-bottom').onclick=event=>{
+ event.preventDefault();
+ if(history.state?.jkBlogFromList)history.back();
+ else if(standalonePost())location.assign(listUrl());
+ else browse();
 };
+function standalonePost(){
+ const id=document.body.dataset.standalonePost;
+ return id&&location.pathname.endsWith('/post-'+id+'.html')?id:'';
+}
 function listUrl(){
  const params=new URLSearchParams(location.search);params.delete('compose');if(params.get('view')==='gps')params.delete('view');
- return location.pathname+(params.size?'?'+params:'');
+ return new URL('blog.html',location.href).pathname+(params.size?'?'+params:'');
 }
 function postIdFromHash(){
- if(!location.hash.startsWith('#post-'))return '';
+ if(!location.hash.startsWith('#post-'))return standalonePost();
  try{return decodeURIComponent(location.hash.slice(6));}catch{return '';}
 }
 window.addEventListener('popstate',()=>{
@@ -378,5 +422,5 @@ load();
 })();
 </script>
 <script src="site-nav.js?v=20261204-common"></script>
-<script defer src="visit-counter.js?v=20261204-common"></script>
+<script defer src="visit-counter.js?v=20261208-search-pages"></script>
 </body></html>

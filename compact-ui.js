@@ -77,7 +77,7 @@
  const controls='button,input[type="button"],input[type="submit"],a.button,a.btn,a.action,a.ux-edit-btn,a.jk-gallery-action,.jk-compact-menu> a,.jk-compact-menu>details>summary,.jk-nav-drop>a,.jk-all-panel a,.jk-management-grid>a,.jk-gps-map-actions>a,.jk-management-choices>a,.jk-home-card-stage .card,a[role="button"],a.jk-token-create,.quick-nav>a,.ux-context-links>a,.toolbar>a,.links>a';
  const done=new WeakSet(),texts=new WeakSet();
  const px=s=>Number.parseFloat(s)||0;
- const blogEditor=node=>(location.pathname.endsWith('/blog.html')&&node.closest('#admin-view'))||node.closest('body.jk-representative-home .jk-home-background-dialog');
+ const blogEditor=node=>((document.body.dataset.standalonePost||location.pathname.endsWith('/blog.html'))&&node.closest('#admin-view'))||node.closest('body.jk-representative-home .jk-home-background-dialog');
  function compact(node){
   if(blogEditor(node)||node.matches(readableElements))return;
   if(node.matches('.jk-record-photo-close')){for(const [key,value]of Object.entries({'min-height':'34px',height:'auto',padding:'6px 12px','font-size':'14px','line-height':'21px','border-radius':'7px'}))node.style.setProperty(key,value,'important');return;}

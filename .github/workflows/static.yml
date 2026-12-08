@@ -32,6 +32,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Refresh visitor statistics
         run: python3 update-visit-stats.py
+      - name: Generate searchable hiking posts and sitemap
+        run: node generate-blog-pages.cjs
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
