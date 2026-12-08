@@ -489,16 +489,18 @@
       "difficulty": "보통",
       "weather": "",
       "notes": "",
-      "blogUrl": "",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-deogyusan-20240128",
       "updatedAt": "2026-11-29T10:34:13.445Z",
       "distanceKm": 17.57,
       "duration": "7시간 38분 20초",
       "visitsByDate": {
         "2021-12-05": {
-          "route": "무주덕유산리조트 설천주차장2 -> 관광곤도라 -> 설천봉 -> 덕유산 정상 -> 설천봉 -> 관광곤도라 -> 설천주차장2"
+          "route": "무주덕유산리조트 설천주차장2 -> 관광곤도라 -> 설천봉 -> 덕유산 정상 -> 설천봉 -> 관광곤도라 -> 설천주차장2",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-deogyusan-20211205"
         },
         "2025-03-09": {
-          "route": "덕유산국립공원 구천동주차장 -> 덕유대야영장 -> 백련사 -> 덕유산 정상 -> 원점복귀"
+          "route": "덕유산국립공원 구천동주차장 -> 덕유대야영장 -> 백련사 -> 덕유산 정상 -> 원점복귀",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-deogyusan-20250309"
         }
       }
     },
