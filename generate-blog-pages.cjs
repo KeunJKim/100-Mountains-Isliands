@@ -19,6 +19,7 @@ const fileName = id => 'post-' + id + '.html';
 const generated = '<!-- Generated from blog-posts.json -->';
 const articleDate = post => post.hikeDate || post.certDate || '';
 const dateLabel = post => articleDate(post).replaceAll('-', '.');
+const articleTitle = post => [post.title, dateLabel(post), '산행기'].filter(Boolean).join(' · ');
 const dateValue = date => /^\d{4}-\d{2}-\d{2}/.test(date || '') && Number.isFinite(Date.parse(date)) ? date : '';
 const latestUpdate = post => dateValue(post.updatedAt) || dateValue(post.createdAt);
 
@@ -95,7 +96,7 @@ function fallbackCards() {
 
 function articlePage(post) {
   const canonical = new URL(fileName(post.id), site).href;
-  const title = [post.title, dateLabel(post), '산행기'].filter(Boolean).join(' · ');
+  const title = articleTitle(post);
   const description = summary(post);
   const images = (post.photos || []).map(httpsUrl).filter(Boolean);
   const caption = post.journal?.heroCaption || post.title + ' 산행 사진';
@@ -170,4 +171,38 @@ const newUrls = posts.map(post => {
 });
 write('sitemap.xml', refreshed.replace('</urlset>',
   '<!-- Generated post URLs -->\n' + newUrls.join('\n') + '\n<!-- End generated post URLs -->\n</urlset>'));
-console.log(posts.length + '개의 산행기 주소를 생성했습니다.');
+
+const feedPosts = posts
+  .map(post => ({post, published: dateValue(post.createdAt) || latestUpdate(post)}))
+  .filter(({published}) => published)
+  .sort((a, b) => Date.parse(b.published) - Date.parse(a.published))
+  .slice(0, 30);
+const feedUrl = new URL('blog-rss.xml', site).href;
+const xml = text => escape(String(text).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, ''));
+const feed = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+  '  <channel>',
+  '    <title>산길 바다길 산행기</title>',
+  '    <link>' + xml(blogLink) + '</link>',
+  '    <description>직접 걸은 명산과 섬, 영남알프스의 산행일자·코스·사진·GPS 기록</description>',
+  '    <language>ko</language>',
+  '    <atom:link href="' + xml(feedUrl) + '" rel="self" type="application/rss+xml"/>',
+  ...(latest ? ['    <lastBuildDate>' + new Date(latest).toUTCString() + '</lastBuildDate>'] : []),
+  ...feedPosts.flatMap(({post, published}) => {
+    const url = xml(new URL(fileName(post.id), site).href);
+    return [
+      '    <item>',
+      '      <title>' + xml(articleTitle(post)) + '</title>',
+      '      <link>' + url + '</link>',
+      '      <guid isPermaLink="true">' + url + '</guid>',
+      '      <pubDate>' + new Date(published).toUTCString() + '</pubDate>',
+      '      <description>' + xml(plainBody(post)) + '</description>',
+      '    </item>',
+    ];
+  }),
+  '  </channel>',
+  '</rss>',
+].join('\n') + '\n';
+write('blog-rss.xml', feed);
+console.log(posts.length + '개의 산행기 주소와 최근 글 ' + feedPosts.length + '편의 RSS를 생성했습니다.');
