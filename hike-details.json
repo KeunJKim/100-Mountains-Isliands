@@ -858,6 +858,17 @@
         }
       }
     },
+    "47": {
+      "updatedAt": "2026-12-09T12:51:49.582Z",
+      "visitsByDate": {
+        "2022-04-02": {
+          "route": "백룡동굴주차장 -> 왼쪽으로등산 -> 백운산 정상 -> 왼쪽 동강쪽 하산 -> 원점복귀",
+          "start": "백룡동굴 주차장",
+          "parking": "백룡동굴 주차장",
+          "difficulty": "보통"
+        }
+      }
+    },
     "58": {
       "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-shinbul-20261003",
       "updatedAt": "2026-11-29T05:08:33.757Z",
