@@ -829,19 +829,34 @@
     },
     "46": {
       "hikeDate": "2022-03-12",
-      "route": "백운사 주차장 - 상백운암 - 만경대 - 백운산 정상 - 원점복귀",
+      "route": "백운사 주차장 -> 상백운암 -> 만경대 -> 백운산 정상 -> 원점복귀",
       "distanceKm": 5,
       "duration": "전체 2시간 30분",
       "summitElevationM": 1228,
       "elevationGainM": "",
       "start": "백운사 주차장",
-      "parking": "자차",
+      "parking": "백운사 주차장",
       "difficulty": "보통",
       "weather": "초봄",
       "notes": "산행하기 좋은 시간에~~",
       "blogUrl": "",
-      "updatedAt": "2026-11-22T04:17:31.582Z",
-      "introduction": "낙엽 깔린 산길과 옅은 안개 속 이정표가 봄 분위기를 더합니다."
+      "updatedAt": "2026-12-09T12:44:00.546Z",
+      "introduction": "낙엽 깔린 산길과 옅은 안개 속 이정표가 봄 분위기를 더합니다.",
+      "visitsByDate": {
+        "2022-03-12": {
+          "route": "백운사 주차장 -> 상백운암 -> 만경대 -> 백운산 정상 -> 원점복귀",
+          "distanceKm": 5,
+          "duration": "전체 2시간 30분",
+          "summitElevationM": 1228,
+          "elevationGainM": "",
+          "start": "백운사 주차장",
+          "parking": "백운사 주차장",
+          "difficulty": "보통",
+          "weather": "초봄",
+          "notes": "산행하기 좋은 시간에~~",
+          "blogUrl": ""
+        }
+      }
     },
     "58": {
       "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-shinbul-20261003",
