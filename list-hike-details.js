@@ -165,6 +165,71 @@ async function open(card,returnDate){
   window.HikeRecords.show(entry.kind,details,dialog,returnDate);
  }catch(e){if(version===openVersion&&dialog.open)status.textContent=e.message+' 창을 닫고 다시 열어 주세요.';}
 }
+const managedList=document.querySelector('#alps-records, #list');
+const manageSection=managedList&&make('form');
+let focusManagement;
+if(manageSection){
+ manageSection.id='manage-hiking-records';
+ manageSection.className='jk-list-hike-manager';
+ manageSection.hidden=true;
+ manageSection.setAttribute('data-nosnippet','');
+ const title=make('h2','산행 정보 추가·수정·삭제');
+ const label=make('label','산행 장소'),select=make('select'),submit=make('button','날짜별 산행 정보 열기');
+ select.id='jk-managed-hiking-place';
+ label.htmlFor=select.id;
+ submit.type='submit';
+ manageSection.append(title,label,select,submit);
+ managedList.before(manageSection);
+
+ const cards=new Map();
+ function updatePlaces(){
+  const selected=select.value;
+  const places=[];
+  for(const card of managedList.querySelectorAll('.card, .record')){
+   const entry=entries.get(card);
+   if(!entry||!card.getClientRects().length)continue;
+   const {kind,data,group}=entry;
+   const key=group?'place:'+group.name:kind+':'+data.id;
+   const name=group?.name||data.place||data.title||'산행 기록';
+   const date=group?'':recordDate(kind,data);
+   places.push({card,key,label:[name,date].filter(Boolean).join(' · ')});
+  }
+  places.sort((a,b)=>a.label.localeCompare(b.label,'ko'));
+  cards.clear();
+  const placeholder=make('option',places.length?'장소를 선택하세요':'선택할 산행이 없습니다');
+  placeholder.value='';
+  select.replaceChildren(placeholder,...places.map(({card,key,label})=>{
+   cards.set(key,card);
+   const option=make('option',label);
+   option.value=key;
+   return option;
+  }));
+  select.disabled=!places.length;
+  select.value=cards.has(selected)?selected:'';
+  submit.disabled=!select.value;
+ }
+ select.onchange=()=>{submit.disabled=!select.value;};
+ manageSection.onsubmit=event=>{
+  event.preventDefault();
+  const card=cards.get(select.value);
+  if(card?.isConnected&&window.JKOwnerSession?.getToken())open(card);
+ };
+ const observe=new MutationObserver(updatePlaces);
+ function enableManagement(){
+  if(!manageSection.hidden||!window.JKOwnerSession?.getToken())return;
+  manageSection.hidden=false;
+  observe.observe(managedList,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','style']});
+  updatePlaces();
+  if(location.hash==='#manage-hiking-records')focusManagement();
+ }
+ focusManagement=()=>{
+  if(!window.JKOwnerSession?.getToken())return;
+  manageSection.scrollIntoView({block:'nearest'});
+  if(!select.disabled)select.focus({preventScroll:true});
+ };
+ window.addEventListener('jk-owner-connected',enableManagement);
+ enableManagement();
+}
 window.JKListHikes={
  bind:(card,kind,data,group)=>entries.set(card,{kind,data,group}),
  dataFor:card=>entries.get(card)?.data,
@@ -174,6 +239,6 @@ window.JKListHikes={
   const entry=entries.get(card);
   return Boolean(href||entry?.group?.records.some(record=>record.filename||record.mountain||gpsPath(local(record.url))||publishedVisit(record).route)||entry?.data.filename||publishedVisit(entry?.data||{}).route);
  },
- open
+ open,focusManagement
 };
 })();

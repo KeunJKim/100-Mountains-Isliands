@@ -42,7 +42,17 @@ const create=el('a','토큰 만들기','jk-token-create');create.href='https://g
 const hints=el('details');hints.append(el('summary','처음 토큰을 만들 때 확인'),el('p','소유자 KeunJKim · 저장소 100-Mountains-Isliands · Contents 읽기/쓰기 권한. 토큰을 채팅에 보내지 마세요.'));
 const authActions=el('div',null,'jk-profile-actions');authActions.append(create,connect);login.append(note,label,input,authActions,hints,help);
 const tasks=el('div',null,'jk-management-choices');tasks.hidden=true;
-for(const [name,path]of [['사진 추가·삭제','gallery.html?manager=1'],['명산 산행 정보 수정','mountains.html'],['섬&산 산행 정보 수정','islands.html'],['영남알프스 관리','yeongnam-alps.html'],['명산외산행 관리','other-hikes.html'],['해외트래킹 글쓰기','blog.html?compose=overseas'],['새 산행 글 작성','blog.html?compose=1'],['산행 기록 통합 관리','blog.html?manage-records=1'],['블로그 글 작성·수정·삭제','blog.html'],['GPS 기록 보충','gpx-import.html']]){const a=el('a',name);a.href=base+path;tasks.append(a);}
+for(const [name,path]of [['사진 추가·삭제','gallery.html?manager=1'],['명산 산행 정보 수정','mountains.html'],['섬&산 산행 정보 수정','islands.html'],['영남알프스 산행 정보 추가·수정·삭제','yeongnam-alps.html#manage-hiking-records'],['명산외산행 정보 추가·수정·삭제','other-hikes.html#manage-hiking-records'],['해외트래킹 글쓰기','blog.html?compose=overseas'],['새 산행 글 작성','blog.html?compose=1'],['산행 기록 통합 관리','blog.html?manage-records=1'],['블로그 글 작성·수정·삭제','blog.html'],['GPS 기록 보충','gpx-import.html']]){
+ const a=el('a',name);
+ a.href=base+path;
+ if(a.hash==='#manage-hiking-records')a.onclick=e=>{
+  if(a.pathname!==location.pathname||!window.JKListHikes?.focusManagement)return;
+  e.preventDefault();
+  dialog.close();
+  window.JKListHikes.focusManagement();
+ };
+ tasks.append(a);
+}
 const profile=el('button','프로필 사진 교체');profile.type='button';profile.onclick=()=>{dialog.close();document.querySelector('.jk-profile-trigger')?.click();};tasks.prepend(profile);
 const background=el('button','이 홈 배경 사진 교체');background.type='button';background.onclick=()=>{dialog.close();document.querySelector('.jk-home-background-trigger')?.click();};tasks.prepend(background);
 const groups=[['홈·프로필 사진','대표 사진과 배경 사진을 교체합니다.',[background,profile]],['산행 정보','수정할 산이나 산행을 선택하세요.',[]],['사진 갤러리','사진과 앨범을 추가·삭제합니다.',[]],['블로그·GPS 기록','글을 작성·수정하거나 GPS 기록을 보충합니다.',[]]];

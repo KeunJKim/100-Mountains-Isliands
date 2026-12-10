@@ -33,3 +33,29 @@
   cursor: pointer;
 }
 .jk-list-hike-dialog .ux-actions { flex-wrap: wrap; }
+.jk-list-hike-manager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid #c3ad89;
+  border-radius: 9px;
+  background: #fffdf8;
+  scroll-margin-top: 120px;
+}
+.jk-list-hike-manager[hidden] { display: none; }
+.jk-list-hike-manager h2 { flex-basis: 100%; margin: 0; }
+.jk-list-hike-manager select { max-width: 100%; min-width: 0; }
+.jk-list-hike-manager :is(select, button) {
+  min-height: 36px;
+  border: 1px solid #a48a61;
+  border-radius: 7px;
+  padding: 6px 10px;
+  background: #fffdf8;
+  color: #29462a;
+  font: inherit;
+}
+.jk-list-hike-manager button { background: #f4e8cd; font-weight: 700; }
+.jk-list-hike-manager button:disabled { opacity: .65; }
