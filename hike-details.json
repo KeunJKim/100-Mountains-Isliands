@@ -1311,6 +1311,22 @@
       "difficulty": "보통",
       "hikeDate": "2022-08-28"
     },
+    "68": {
+      "updatedAt": "2026-12-10T10:10:15.660Z",
+      "visitsByDate": {
+        "2023-02-19": {
+          "route": "신륵사 주차장 -> 신륵사 -> 신륵사삼거리 -> 월악산(영봉)정상 -> 원점복귀",
+          "start": "신륵사 주차장",
+          "parking": "신륵사 주차장",
+          "difficulty": "보통"
+        }
+      },
+      "route": "신륵사 주차장 -> 신륵사 -> 신륵사삼거리 -> 월악산(영봉)정상 -> 원점복귀",
+      "start": "신륵사 주차장",
+      "parking": "신륵사 주차장",
+      "difficulty": "보통",
+      "hikeDate": "2023-02-19"
+    },
     "74": {
       "supplementExempt": true,
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
