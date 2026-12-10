@@ -1375,6 +1375,17 @@
       "difficulty": "쉬움",
       "hikeDate": "2022-04-09"
     },
+    "73": {
+      "updatedAt": "2026-12-10T11:14:24.179Z",
+      "visitsByDate": {
+        "2021-02-07": {
+          "route": "배내고개주차장 -> 임도 -> (구)샘물상회 -> 천황산정상 -> 천황재 -> 재약산정산 -> 천황재 -> 원점복귀",
+          "start": "배내고개 주차장",
+          "parking": "배내고개 휴게소 주차장",
+          "difficulty": "보통"
+        }
+      }
+    },
     "74": {
       "supplementExempt": true,
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
