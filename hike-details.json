@@ -1279,6 +1279,22 @@
       "difficulty": "쉬움",
       "hikeDate": "2023-03-23"
     },
+    "66": {
+      "updatedAt": "2026-12-10T10:02:47.235Z",
+      "visitsByDate": {
+        "2023-03-25": {
+          "route": "현등사 -> 절고개 -> 비로봉 -> 운악산정상 -> 원점복귀",
+          "start": "현등사 주차장",
+          "parking": "현등사 주차장",
+          "difficulty": "쉬움"
+        }
+      },
+      "route": "현등사 -> 절고개 -> 비로봉 -> 운악산정상 -> 원점복귀",
+      "start": "현등사 주차장",
+      "parking": "현등사 주차장",
+      "difficulty": "쉬움",
+      "hikeDate": "2023-03-25"
+    },
     "74": {
       "supplementExempt": true,
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
