@@ -33,6 +33,13 @@
   cursor: pointer;
 }
 .jk-list-hike-dialog .ux-actions { flex-wrap: wrap; }
+.jk-other-map-visit .jk-other-inline-map {
+  height: clamp(245px, 44vh, 395px);
+  overflow: hidden;
+  border: 1px solid #cebea2;
+  border-radius: 9px;
+  background: #e7eee3;
+}
 .jk-list-hike-manager {
   display: flex;
   flex-wrap: wrap;

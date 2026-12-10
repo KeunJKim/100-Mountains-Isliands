@@ -1157,14 +1157,14 @@
     "url": "mountains.html?mountain=70&date=2023-03-11"
   },
   {
-    "category": "BAC 100대명산",
-    "place": "응봉산",
-    "albumId": "m-71",
+    "category": "명산외산행",
+    "place": "응봉산(서울 성동구)",
+    "albumId": "o-photo-d2c82e691e20",
     "date": "2023-03-27",
     "hasGps": true,
     "hasCourse": false,
-    "photoCount": 0,
-    "url": "mountains.html?mountain=71&date=2023-03-27"
+    "photoCount": 11,
+    "url": "gpx-20230327-5296867.html"
   },
   {
     "category": "BAC 100대명산",

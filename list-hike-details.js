@@ -102,12 +102,15 @@ async function sourceVisit(kind,data){
  }
  if(gpsPath(href)&&(kind==='alps'||kind==='other'))href.searchParams.set('returnTo',kind);
  const gps=gpsPath(href)?href:recoveredGps;
- const gpsUrls=gps?[gps.href]:[];
- if(post)return {...publishedVisit(data),storageNo,gpsUrls,postId:data.id};
  const payload=await gpsPayload(gps);
+ const gpsDate=payload?.record?.date;
+ const gpsUrls=gps&&(kind!=='other'||!gpsDate||gpsDate===date)?[gps.href]:[];
+ const routes=kind==='other'&&gpsUrls.length?window.JKOtherRouteMap?.paths(payload):null;
+ const gpsRecords=routes?.length?[{...payload.record,routes,url:gps.href,elapsed:payload.record?.elapsed||payload.record?.duration||data.duration}]:[];
+ if(post)return {...publishedVisit(data),storageNo,gpsUrls,gpsRecords,postId:data.id};
  const stats={...data,...payload?.record};
  const photoAlbumId=data.kind==='photo'||Array.isArray(data.photos)?albumId:'';
- return {...visit(stats,date),storageNo,gpsUrls,albumId,photoAlbumId,sourceUrls};
+ return {...visit(stats,date),storageNo,gpsUrls,gpsRecords,albumId,photoAlbumId,sourceUrls};
 }
 async function assemble(card,entry){
  const {kind,data,group}=entry,records=await relatedEntries(card,entry);
@@ -122,6 +125,8 @@ async function assemble(card,entry){
   const existing=dated.get(item.date);
   if(!existing){dated.set(item.date,item);continue;}
   existing.gpsUrls=[...new Set([...existing.gpsUrls,...item.gpsUrls])];
+  const mapped=new Map([...(existing.gpsRecords||[]),...(item.gpsRecords||[])].map(record=>[record.url,record]));
+  existing.gpsRecords=[...mapped.values()];
   existing.sourceUrls=[...new Set([...(existing.sourceUrls||[]),...(item.sourceUrls||[])])];
   existing.albumId||=item.albumId;
   existing.photoAlbumId||=item.photoAlbumId;
@@ -140,6 +145,44 @@ const dialog=make('dialog'),header=make('header'),heading=make('h2'),close=make(
 dialog.className='jk-list-hike-dialog';heading.id='jk-list-hike-title';dialog.setAttribute('aria-labelledby',heading.id);
 close.type='button';close.className='jk-list-hike-close';close.onclick=()=>dialog.close();
 status.setAttribute('role','status');header.append(heading,close);dialog.append(header,status);document.body.append(dialog);
+let removeMaps=()=>{};
+dialog.addEventListener('close',()=>removeMaps());
+function attachOtherMaps(visits){
+ const cleanup=[];
+ const previews=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   previews.unobserve(entry.target);
+   prepare.get(entry.target)();
+  }
+ });
+ const prepare=new WeakMap();
+ for(const visit of visits){
+  if(!datePattern.test(visit.date)||!visit.gpsRecords?.length)continue;
+  const section=make('section');
+  section.className='visit jk-other-map-visit';
+  section.jkGpsRecords=visit.gpsRecords;
+  section.append(make('h3',visit.date+' 산행'),make('h4','GPS 이동 경로'));
+  for(const gps of visit.gpsRecords){
+   const host=make('div','GPS 지도를 불러오는 중입니다.');
+   host.className='hike-map jk-other-inline-map';
+   host.setAttribute('aria-label',visit.date+' GPS 이동 경로');
+   const start=gps.routes[0][0];
+   host.dataset.gpsStartLat=start[0];
+   host.dataset.gpsStartLon=start[1];
+   const link=make('a','GPS 원본 기록 열기 ↗');
+   link.href=gps.url;
+   section.append(host,link);
+   const map=window.JKOtherRouteMap.view(host);
+   prepare.set(host,()=>map.show(gps.routes).catch(()=>{host.textContent='지도를 불러오지 못했습니다. GPS 원본 기록에서 확인하세요.';}));
+   cleanup.push(()=>map.destroy());
+   previews.observe(host);
+  }
+  dialog.append(section);
+  cleanup.push(()=>section.remove());
+ }
+ return ()=>{previews.disconnect();for(const end of cleanup)end();};
+}
 let openVersion=0;
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 async function open(card,returnDate){
@@ -155,6 +198,7 @@ async function open(card,returnDate){
   return;
  }
  const version=++openVersion;
+ removeMaps();
  dialog.querySelector('.ux-record-panel')?.remove();
  heading.textContent=entry.group?.name||entry.data.title||entry.data.place||'산행 상세';
  status.hidden=false;status.textContent='산행 정보를 불러오는 중입니다.';
@@ -164,6 +208,7 @@ async function open(card,returnDate){
   const details=await assemble(card,entry);
   if(version!==openVersion||!dialog.open)return;
   status.hidden=true;
+  if(entry.kind==='other')removeMaps=attachOtherMaps(details.visits);
   window.HikeRecords.show(entry.kind,details,dialog,returnDate);
  }catch(e){if(version===openVersion&&dialog.open)status.textContent=e.message+' 창을 닫고 다시 열어 주세요.';}
 }

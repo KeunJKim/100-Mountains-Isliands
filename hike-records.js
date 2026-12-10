@@ -239,7 +239,7 @@ function summaryCard(box,kind,rec,values){
  photos.style.textDecoration='none';
  const actions=el('div',null,'ux-actions');actions.append(edit);
  const gpsUrls=attached?.gpsUrls||(rec.gpsUrl&&attached?[rec.gpsUrl]:[]);
- if(gpsUrls.length){
+ if(gpsUrls.length&&!attached?.gpsRecords?.length){
   gpsUrls.forEach((url,index)=>{const gps=el('a',gpsUrls.length===1?'GPS 지도·기록 보기 →':'GPS 지도·기록 '+(index+1)+' 보기 →','ux-edit-btn');gps.href=url;actions.append(gps);});
  }else if(date&&box.parentElement.matches('dialog')){
   const gps=el('button','지도 미등록','ux-date-map-button');gps.type='button';gps.disabled=true;
@@ -511,7 +511,7 @@ function renderForm(box,kind,rec,{selectedDate='',placeOnly=false}={}){
  heading.focus({preventScroll:true});
  parent.scrollTo({top:0,behavior:'instant'});
  if(!parent.matches('dialog'))heading.scrollIntoView({block:'nearest',behavior:'instant'});
- if(selectedDate&&!rec.listDetail)openGpsAlongsideEditor(form,box);
+ if(selectedDate&&(!rec.listDetail||kind==='other'&&visitOn(kind,rec,selectedDate)?.gpsRecords?.length))openGpsAlongsideEditor(form,box);
 }
 const activePanels=new Map();
 function visitDate(section){const text=section.querySelector('h3')?.textContent||'';const m=text.match(/^(\d{4})[.-](\d{2})[.-](\d{2})/);return m?m.slice(1).join('-'):'';}
