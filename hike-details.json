@@ -966,6 +966,17 @@
       "difficulty": "보통",
       "hikeDate": "2022-02-28"
     },
+    "53": {
+      "updatedAt": "2026-12-10T06:10:13.159Z",
+      "visitsByDate": {
+        "2023-07-02": {
+          "route": "한계령휴게소(한계령탐방지원센터 -> 한계령 -> 끝청 -> 중청봉 -> 설악산(대청봉) -> 설악폭포 -> 관터골 -> 오색(남설악탐방지원센터)",
+          "start": "한계령탐방지원센터(한계령휴계소)",
+          "parking": "한계령휴게소주차장, 오새주차장",
+          "difficulty": "어려움"
+        }
+      }
+    },
     "58": {
       "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-shinbul-20261003",
       "updatedAt": "2026-11-29T05:08:33.757Z",
