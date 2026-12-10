@@ -6,12 +6,15 @@
  const hikeDialog=':is(dialog#details,dialog#detail.detail,dialog.jk-list-hike-dialog)';
  const summaryFields=':is(.ux-record-panel .ux-date-record > .ux-info,.jk-summary-section > .jk-detail-info-grid)';
  const recordLinks=':is(.ux-record-panel .ux-date-record > .ux-actions,.ux-date-record .jk-gps-map-actions,body:has(#gpx-payload) :is(#links,.jk-gps-map-actions)) > :is(a,button), .jk-other-record-return';
+ const otherHikeEditor='.jk-other-hikes .jk-list-hike-dialog .ux-form';
  const readableElements=[
   '.ux-record-panel .ux-date-record > :is(h4,.ux-help,.ux-empty)',
   summaryFields+' :is(dt,dd,dd a)',
   '.ux-record-panel .ux-course-dates > :is(span,button)',
   hikeDialog+' :is(.dhead #dialogTitle,#detail-title,#close,header h2,.jk-list-hike-close)',
   hikeDialog+' > .jk-editor-window-bar > :is(span,button)',
+  otherHikeEditor+', '+otherHikeEditor+' *',
+  '.jk-other-hikes .jk-list-hike-dialog :is(.jk-other-map-visit > :is(h3,h4,a),.jk-gps-map-actions > :is(a,button),.jk-gps-large-head > :is(h2,button),.jk-gps-large-footer > button)',
   '.jk-summary-section > h3',
   recordLinks,
   '#summit-filters > button',
@@ -203,7 +206,7 @@
  function compactLayout(){
   const measurements=[];
   for(const node of document.querySelectorAll(layouts)){
-   if(blogEditor(node)||node.closest('.jk-owner-dialog')||node.matches('input[type=search],input[id*=search],.filters select,.controls select,.toolbar select,.jk-season-tools select'))continue;
+   if(blogEditor(node)||node.closest('.jk-owner-dialog,'+otherHikeEditor)||node.matches('input[type=search],input[id*=search],.filters select,.controls select,.toolbar select,.jk-season-tools select'))continue;
    if(layoutDone.has(node)||!node.getClientRects().length||node.closest('.leaflet-container,.jk-gps-large-dialog,.lightbox'))continue;
    const c=getComputedStyle(node),values={};
    // Auto margins center the page; shrink only the vertical whitespace around it.

@@ -144,7 +144,12 @@ async function assemble(card,entry){
 const dialog=make('dialog'),header=make('header'),heading=make('h2'),close=make('button','닫기 ×'),status=make('p');
 dialog.className='jk-list-hike-dialog';heading.id='jk-list-hike-title';dialog.setAttribute('aria-labelledby',heading.id);
 close.type='button';close.className='jk-list-hike-close';close.onclick=()=>dialog.close();
-status.setAttribute('role','status');header.append(heading,close);dialog.append(header,status);document.body.append(dialog);
+status.setAttribute('role','status');header.append(heading);
+if(document.body.classList.contains('jk-other-hikes')){
+ close.setAttribute('data-jk-editor-close','');
+ dialog.append(close);
+}else header.append(close);
+dialog.append(header,status);document.body.append(dialog);
 let removeMaps=()=>{};
 dialog.addEventListener('close',()=>removeMaps());
 function attachOtherMaps(visits){
