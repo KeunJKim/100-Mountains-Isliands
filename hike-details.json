@@ -1080,7 +1080,7 @@
     },
     "58": {
       "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-shinbul-20261003",
-      "updatedAt": "2026-12-10T08:20:02.486Z",
+      "updatedAt": "2026-12-10T08:23:18.418Z",
       "hikeDate": "2026-10-03",
       "route": "영남알프스웰컴센터주차장 -> 간월재 -> 간월산정상 -> 간월재 -> 신불산정상 -> 간월재 -> 영남알프스웰컴센터주차장",
       "summitElevationM": 1209,
@@ -1134,6 +1134,12 @@
           "parking": "영남알프스웰컴센터 주차장",
           "difficulty": "보통",
           "notes": "1일 3산"
+        },
+        "2025-01-05": {
+          "route": "건암사 주차장 -> 신불재 -> 신불산정상 -> 원점복귀",
+          "start": "건암사 주차장",
+          "parking": "건암사 주차장",
+          "difficulty": "보통"
         }
       }
     },
