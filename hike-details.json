@@ -896,6 +896,22 @@
       "difficulty": "보통",
       "hikeDate": "2022-06-06"
     },
+    "49": {
+      "updatedAt": "2026-12-10T05:25:56.759Z",
+      "visitsByDate": {
+        "2022-02-27": {
+          "route": "불갑산 연실봉주차장 -> 불갑산정상 -> 주차장 복귀",
+          "start": "불갑산 연실봉주차장",
+          "parking": "불갑산 연실봉주차장",
+          "difficulty": "쉬움"
+        }
+      },
+      "route": "불갑산 연실봉주차장 -> 불갑산정상 -> 주차장 복귀",
+      "start": "불갑산 연실봉주차장",
+      "parking": "불갑산 연실봉주차장",
+      "difficulty": "쉬움",
+      "hikeDate": "2022-02-27"
+    },
     "58": {
       "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-shinbul-20261003",
       "updatedAt": "2026-11-29T05:08:33.757Z",
