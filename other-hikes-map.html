@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>명산외산행 지도 | JK 의 산하정복</title>
+ <meta name="description" content="명산외산행에서 기록한 실제 GPS 이동 경로를 장소와 날짜로 찾아봅니다.">
+ <link rel="canonical" href="https://keunjkim.github.io/100-Mountains-Isliands/other-hikes-map.html">
+ <link rel="stylesheet" href="site-upgrades.css?v=20261114-list-number2">
+ <link rel="stylesheet" href="warm-theme.css?v=bac-names-20261112">
+ <link rel="stylesheet" href="site-profile.css?v=20261127-submenu-text-center1">
+ <link rel="stylesheet" href="page-frame.css?v=20261204-width">
+ <link rel="stylesheet" href="list-hike-details.css?v=20261210-dated-admin">
+ <link rel="stylesheet" href="list-text-contrast.css?v=20261130">
+ <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+ <style>
+  body{margin:0;font:15px/1.6 "Malgun Gothic",sans-serif}
+  .other-map-intro{padding:14px 0;background:#eee6d7}
+  .other-map-intro h1{margin:0;font-size:clamp(22px,3vw,34px)}
+  .other-map-intro p{margin:2px 0 0}
+  .other-map-layout{display:grid;grid-template-columns:minmax(225px,310px) minmax(0,1fr);gap:12px;margin-top:14px}
+  .other-map-panel{min-width:0;padding:12px;border:1px solid #d1c0a4;border-radius:10px;background:#fffdf8}
+  .other-map-panel h2{font-size:17px;margin:0 0 8px}
+  .other-map-panel input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #ac9775;border-radius:7px;background:#fffdf8;color:#29462a;font:inherit}
+  .other-map-entries{max-height:clamp(320px,59vh,640px);overflow:auto;overscroll-behavior:contain}
+  .other-map-entries button{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;width:100%;padding:8px;border:0;border-top:1px solid #e6ddcb;background:transparent;color:#23413a;text-align:left;font:inherit;cursor:pointer}
+  .other-map-entries button[aria-pressed="true"]{background:#e1eddf;box-shadow:inset 3px 0 #496c4a}
+  .other-map-entries small{font-size:13px;color:#4e5044}
+  #other-route-map{height:clamp(320px,56vh,600px);border:1px solid #cebea2;border-radius:8px;background:#e7eee3}
+  .other-map-tools{display:flex;gap:8px;flex-wrap:wrap}
+  .other-map-tools[hidden]{display:none}
+  .other-map-tools :is(a,button){display:inline-flex;align-items:center;min-height:34px;padding:5px 10px;border:1px solid #a48a61;border-radius:18px;background:#f4e8cd;color:#29462a;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+  .other-map-tools a[hidden]{display:none}
+  .other-map-panel [role="status"]{margin:6px 0;color:#4e5044}
+  @media(max-width:800px){.other-map-layout{grid-template-columns:minmax(0,1fr)}.other-map-entries{max-height:220px}#other-route-map{height:clamp(265px,44vh,410px)}}
+ </style>
+ <script defer src="site-profile.js?v=20261210-other-nav"></script>
+ <script defer src="hike-records.js?v=20261203-record-top"></script>
+ <script defer src="list-hike-details.js?v=20261210-other-nav"></script>
+ <script defer src="other-hike-sources.js?v=20261210-other-nav"></script>
+ <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+ <script defer src="other-hikes-map.js?v=20261210-other-nav"></script>
+ <script defer src="site-nav.js?v=20261204-common"></script>
+ <script defer src="visit-counter.js?v=20261204-common"></script>
+</head>
+<body class="jk-list-contrast">
+ <div id="ux-navigation">
+  <nav aria-label="통합 홈페이지 이동 메뉴">
+   <div class="ux-bar">
+    <a class="ux-brand" href="./">산길 바다길 · 명산외산행 지도</a>
+    <div class="ux-menu"><a href="./">산행 홈</a><a href="other-hikes.html">명산외산행 목록</a></div>
+   </div>
+   <div class="ux-breadcrumb"><strong aria-current="page">명산외산행 지도</strong></div>
+  </nav>
+ </div>
+ <header class="other-map-intro">
+  <div class="wrap"><h1>명산외산행 지도</h1><p>장소와 날짜를 선택해 실제 GPS 이동 경로를 확인하세요.</p></div>
+ </header>
+ <main class="wrap">
+  <div class="other-map-layout">
+   <section class="other-map-panel" aria-labelledby="other-map-list-title">
+    <h2 id="other-map-list-title">날짜별 GPS 기록</h2>
+    <input id="other-map-search" type="search" autocomplete="off" aria-label="산행 장소·날짜 검색" placeholder="예: 양평 용문사, 2026-11-01">
+    <p id="other-map-count" role="status">GPS 기록을 불러오는 중입니다.</p>
+    <div id="other-map-entries" class="other-map-entries"></div>
+   </section>
+   <section class="other-map-panel" aria-labelledby="other-map-selected">
+    <h2 id="other-map-selected">GPS 이동 경로</h2>
+    <div id="other-route-map" aria-label="선택한 날짜의 GPS 이동 경로"></div>
+    <p id="other-map-status" role="status">목록에서 산행 날짜를 선택하세요.</p>
+    <div id="other-map-tools" class="other-map-tools" hidden>
+     <button id="other-map-details" type="button">산행 상세 보기 →</button>
+     <a id="other-map-source" target="_blank" rel="noopener noreferrer">GPS 기록 크게 열기 ↗</a>
+    </div>
+   </section>
+  </div>
+  <div class="jk-bottom-close"><a href="other-hikes.html">닫기 · 목록으로</a></div>
+ </main>
+</body>
+</html>

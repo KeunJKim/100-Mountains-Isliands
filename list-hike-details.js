@@ -57,18 +57,19 @@ async function relatedEntries(card,{kind,data,group}){
   .filter(node=>!node.hidden&&!node.closest('.other-record-item[hidden]')).map(node=>entries.get(node));
  return [data,...peers.filter(entry=>entry?.kind===kind&&entry.data.id!==data.id&&placeKey(entry.data.place)===place&&datePattern.test(recordDate(kind,entry.data))).map(entry=>entry.data)];
 }
-async function gpsRecord(url,data){
- if(!gpsPath(url))return data;
+async function gpsPayload(value){
+ const url=local(value);
+ if(!gpsPath(url))return null;
  const file=url.pathname.split('/').pop();
  if(file==='tranggle-records.html'){
   const date=url.searchParams.get('date'),album=url.searchParams.get('album');
   const item=await tranggleRecord(album,date);
-  if(!item)return data;
-  return {...data,...item,distanceKm:item.gps?.distanceKm??item.distanceKm,duration:item.gps?.elapsed||item.totalDuration||item.duration,gain:item.cumulativeElevationM};
+  if(!item)return null;
+  return {routes:item.gps?.routes||[],record:{...item,distanceKm:item.gps?.distanceKm??item.distanceKm,duration:item.gps?.elapsed||item.totalDuration||item.duration,gain:item.cumulativeElevationM}};
  }
  const doc=await page(file).catch(()=>null),payload=doc?.getElementById('gpx-payload')?.textContent;
- if(!payload)return data;
- try{return {...data,...JSON.parse(payload).record};}catch{return data;}
+ if(!payload)return null;
+ try{return JSON.parse(payload);}catch{return null;}
 }
 async function sourceVisit(kind,data){
  const post=isPost(kind,data),date=recordDate(kind,data),storageNo=(post?'post-':'')+data.id;
@@ -76,13 +77,13 @@ async function sourceVisit(kind,data){
  const recordKey=String(data.id).replace(/^ramblr-/,'');
  const albumId=data.albumId||href?.searchParams.get('album')||(data.mountain?'m-'+data.mountain:/^\d+$/.test(recordKey)?'o-'+recordKey:'');
  let recoveredGps=null;
- if(kind==='alps'&&data.kind==='photo'&&!gpsPath(href)){
+ if((kind==='alps'&&data.kind==='photo'||kind==='other'&&Array.isArray(data.photos))&&!gpsPath(href)){
   const recovered=await tranggleRecord(albumId,date);
   if(recovered?.gps?.routes?.some(route=>route.length>1)){
    recoveredGps=new URL('tranggle-records.html',location.href);
    recoveredGps.searchParams.set('album',albumId);
    recoveredGps.searchParams.set('date',date);
-   recoveredGps.searchParams.set('returnTo','alps');
+   recoveredGps.searchParams.set('returnTo',kind);
   }
  }
  const sourceUrls=typeof data.source==='string'&&data.source.startsWith('https://')?[data.source]:[];
@@ -103,7 +104,8 @@ async function sourceVisit(kind,data){
  const gps=gpsPath(href)?href:recoveredGps;
  const gpsUrls=gps?[gps.href]:[];
  if(post)return {...publishedVisit(data),storageNo,gpsUrls,postId:data.id};
- const stats=await gpsRecord(gps,data);
+ const payload=await gpsPayload(gps);
+ const stats={...data,...payload?.record};
  const photoAlbumId=data.kind==='photo'||Array.isArray(data.photos)?albumId:'';
  return {...visit(stats,date),storageNo,gpsUrls,albumId,photoAlbumId,sourceUrls};
 }
@@ -168,6 +170,12 @@ async function open(card,returnDate){
 const managedList=document.querySelector('#alps-records, #list');
 const manageSection=managedList&&make('form');
 let focusManagement;
+if(location.pathname.endsWith('/other-hikes.html'))managedList?.addEventListener('click',event=>{
+ const card=event.target.closest('a.card');
+ if(!entries.has(card)||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.target.closest('.jk-list-course-action'))return;
+ event.preventDefault();
+ open(card);
+});
 if(manageSection){
  manageSection.id='manage-hiking-records';
  manageSection.className='jk-list-hike-manager';
@@ -239,6 +247,6 @@ window.JKListHikes={
   const entry=entries.get(card);
   return Boolean(href||entry?.group?.records.some(record=>record.filename||record.mountain||gpsPath(local(record.url))||publishedVisit(record).route)||entry?.data.filename||publishedVisit(entry?.data||{}).route);
  },
- open,focusManagement
+ open,focusManagement,gpsPayload
 };
 })();

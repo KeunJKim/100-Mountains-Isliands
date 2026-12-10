@@ -42,7 +42,7 @@ const create=el('a','토큰 만들기','jk-token-create');create.href='https://g
 const hints=el('details');hints.append(el('summary','처음 토큰을 만들 때 확인'),el('p','소유자 KeunJKim · 저장소 100-Mountains-Isliands · Contents 읽기/쓰기 권한. 토큰을 채팅에 보내지 마세요.'));
 const authActions=el('div',null,'jk-profile-actions');authActions.append(create,connect);login.append(note,label,input,authActions,hints,help);
 const tasks=el('div',null,'jk-management-choices');tasks.hidden=true;
-for(const [name,path]of [['사진 추가·삭제','gallery.html?manager=1'],['명산 산행 정보 수정','mountains.html'],['섬&산 산행 정보 수정','islands.html'],['영남알프스 산행 정보 추가·수정·삭제','yeongnam-alps.html#manage-hiking-records'],['명산외산행 정보 추가·수정·삭제','other-hikes.html#manage-hiking-records'],['해외트래킹 글쓰기','blog.html?compose=overseas'],['새 산행 글 작성','blog.html?compose=1'],['산행 기록 통합 관리','blog.html?manage-records=1'],['블로그 글 작성·수정·삭제','blog.html'],['GPS 기록 보충','gpx-import.html']]){
+for(const [name,path]of [['사진 추가·삭제','gallery.html?manager=1'],['명산 산행 정보 수정','mountains.html'],['섬&산 산행 정보 수정','islands.html'],['영남알프스 수정','yeongnam-alps.html#manage-hiking-records'],['명산외산행 수정','other-hikes.html#manage-hiking-records'],['해외트래킹 글쓰기','blog.html?compose=overseas'],['새 산행 글 작성','blog.html?compose=1'],['산행 기록 통합 관리','blog.html?manage-records=1'],['블로그 글 작성·수정·삭제','blog.html'],['GPS 기록 보충','gpx-import.html']]){
  const a=el('a',name);
  a.href=base+path;
  if(a.hash==='#manage-hiking-records')a.onclick=e=>{
@@ -93,7 +93,15 @@ const menu=document.querySelector('#ux-navigation .ux-menu')||document.querySele
 const bar=menu.closest('.ux-bar')||brand.closest('header .wrap,header .bar')||menu.parentElement;bar.classList.add('jk-header-grid');brand.classList.add('jk-header-title');menu.classList.add('jk-compact-menu');menu.setAttribute('aria-label','전체 산행 분류 메뉴');
 let crumb=document.querySelector('#ux-navigation .ux-breadcrumb');if(!crumb){crumb=document.createElement('div');crumb.className='jk-header-breadcrumb';crumb.textContent=location.pathname==='/'?'대표 홈 · JK 의 산하정복':'대표 홈 › 산행 기록';}crumb.classList.add('jk-header-breadcrumb');bar.append(crumb);
 const base='https://keunjkim.github.io/100-Mountains-Isliands/';
-const sections=[['BAC 100대명산',[['명산 목록','mountains.html'],['명산 지도','mountains-map.html'],['명산 사진','gallery.html?group=mountain']]],['BAC 섬&산100',[['섬&산 목록','islands.html'],['섬&산 지도','islands-map.html'],['섬&산 사진','gallery.html?group=island']]],['영남알프스',[['영남알프스 산행','yeongnam-alps.html'],['영남알프스 지도','yeongnam-alps-map.html'],['영남알프스 사진','gallery.html?group=alps']]],['해외트래킹',[['해외트래킹 기록','overseas-trekking.html'],['해외트래킹 사진','gallery.html?group=overseas'],['트래킹지 소개','overseas-trekking.html#trekking-destinations'],['해외트래킹 글쓰기','blog.html?compose=overseas']]],['사진 갤러리',[['전체 사진','gallery.html'],['명산 사진','gallery.html?group=mountain'],['섬&산 사진','gallery.html?group=island'],['영남알프스 사진','gallery.html?group=alps'],['명산외산행 사진','gallery.html?group=other'],['해외트래킹 사진','gallery.html?group=overseas']]],['산행 기록',[['산행 블로그','blog.html'],['영남알프스','blog.html?filter=alps'],['명산외산행','other-hikes.html'],['해외트래킹','overseas-trekking.html'],['기록 보충 목록','records-to-complete.html'],['GPS 산행기 작성','gpx-import.html']]]];
+const sections=[
+ ['BAC 100대명산',[['명산 목록','mountains.html'],['명산 지도','mountains-map.html'],['명산 사진','gallery.html?group=mountain']]],
+ ['BAC 섬&산100',[['섬&산 목록','islands.html'],['섬&산 지도','islands-map.html'],['섬&산 사진','gallery.html?group=island']]],
+ ['영남알프스',[['영남알프스 산행','yeongnam-alps.html'],['영남알프스 지도','yeongnam-alps-map.html'],['영남알프스 사진','gallery.html?group=alps']]],
+ ['명산외산행',[['명산외산행 목록','other-hikes.html'],['명산외산행 지도','other-hikes-map.html'],['명산외산행 사진','gallery.html?group=other']]],
+ ['해외트래킹',[['해외트래킹 기록','overseas-trekking.html'],['해외트래킹 사진','gallery.html?group=overseas'],['트래킹지 소개','overseas-trekking.html#trekking-destinations'],['해외트래킹 글쓰기','blog.html?compose=overseas']]],
+ ['사진 갤러리',[['전체 사진','gallery.html'],['명산 사진','gallery.html?group=mountain'],['섬&산 사진','gallery.html?group=island'],['영남알프스 사진','gallery.html?group=alps'],['명산외산행 사진','gallery.html?group=other'],['해외트래킹 사진','gallery.html?group=overseas']]],
+ ['산행 기록',[['산행 블로그','blog.html'],['영남알프스','blog.html?filter=alps'],['해외트래킹','overseas-trekking.html'],['기록 보충 목록','records-to-complete.html'],['GPS 산행기 작성','gpx-import.html']]]
+];
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 const link=(label,path,showConnect=false)=>{
  const a=el('a',label);
