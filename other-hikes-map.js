@@ -87,8 +87,9 @@
   count.textContent=matching.length?'GPS 기록 '+matching.length+'건':'검색 결과가 없습니다.';
  }
  details.onclick=()=>{if(selected)window.JKListHikes.open(details,selected.date);};
+ search.value='';
  search.addEventListener('input',showDates);
- window.addEventListener('pageshow',()=>{if(search.value){search.value='';showDates();}});
+ window.addEventListener('pageshow',event=>{if(event.persisted&&search.value){search.value='';showDates();}});
  window.addEventListener('jk-hike-details-updated',showDates);
  window.JKOtherHikes.mapTrips().then(data=>{
   records=data.sort((a,b)=>b.date.localeCompare(a.date));
