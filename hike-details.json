@@ -1000,6 +1000,17 @@
       "difficulty": "보통",
       "hikeDate": "2026-05-17"
     },
+    "54": {
+      "updatedAt": "2026-12-10T06:52:57.757Z",
+      "visitsByDate": {
+        "2022-04-03": {
+          "route": "소백산국립공원 삼가주차장 -> 비로사 -> 달밭골 -> 소백산(비로봉)정상 -> 원점복귀",
+          "start": "소백산국립공원 삼가주차장",
+          "parking": "소백산국립공원 삼가주차장",
+          "difficulty": "보통"
+        }
+      }
+    },
     "58": {
       "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-shinbul-20261003",
       "updatedAt": "2026-11-29T05:08:33.757Z",
