@@ -934,6 +934,22 @@
       "difficulty": "보통",
       "hikeDate": "2025-04-27"
     },
+    "51": {
+      "updatedAt": "2026-12-10T05:52:44.311Z",
+      "visitsByDate": {
+        "2023-03-04": {
+          "route": "삼악산 등선폭포주차장 -> 등선입구 -> 등선폭포 -> 흥국사 -> 삼악산 정상 -> 원점복귀",
+          "start": "등선입구",
+          "parking": "삼악산 등선폭포주차장",
+          "difficulty": "보통"
+        }
+      },
+      "route": "삼악산 등선폭포주차장 -> 등선입구 -> 등선폭포 -> 흥국사 -> 삼악산 정상 -> 원점복귀",
+      "start": "등선입구",
+      "parking": "삼악산 등선폭포주차장",
+      "difficulty": "보통",
+      "hikeDate": "2023-03-04"
+    },
     "58": {
       "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-shinbul-20261003",
       "updatedAt": "2026-11-29T05:08:33.757Z",
