@@ -16,6 +16,8 @@ function renderGpsVisit(section,record) {
  const map = asEl('div',null,'hike-map');
  const routes = record.routes;
  const coordinates = routes.flat();
+ map.dataset.gpsStartLat=coordinates[0][0];
+ map.dataset.gpsStartLon=coordinates[0][1];
  const north = Math.max(...coordinates.map(p => p[0]));
  const south = Math.min(...coordinates.map(p => p[0]));
  const west = Math.min(...coordinates.map(p => p[1]));

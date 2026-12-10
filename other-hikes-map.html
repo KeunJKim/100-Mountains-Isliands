@@ -34,13 +34,13 @@
   .other-map-panel [role="status"]{margin:6px 0;color:#4e5044}
   @media(max-width:800px){.other-map-layout{grid-template-columns:minmax(0,1fr)}.other-map-entries{max-height:220px}#other-route-map{height:clamp(265px,44vh,410px)}}
  </style>
- <script defer src="site-profile.js?v=20261210-other-dialog"></script>
+ <script defer src="site-profile.js?v=20261210-map-location"></script>
  <script defer src="hike-records.js?v=20261210-inline-gps"></script>
  <script defer src="other-route-map.js?v=20261210-inline-gps"></script>
- <script defer src="list-hike-details.js?v=20261210-other-dialog"></script>
+ <script defer src="list-hike-details.js?v=20261210-map-location"></script>
  <script defer src="other-hike-sources.js?v=20261210-other-nav"></script>
- <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
- <script defer src="other-hikes-map.js?v=20261210-inline-gps"></script>
+ <script defer src="gps-map-actions.js?v=20261210-map-location"></script>
+ <script defer src="other-hikes-map.js?v=20261210-map-location"></script>
  <script defer src="site-nav.js?v=20261204-common"></script>
  <script defer src="visit-counter.js?v=20261204-common"></script>
 </head>
@@ -61,7 +61,7 @@
   <div class="other-map-layout">
    <section class="other-map-panel" aria-labelledby="other-map-list-title">
     <h2 id="other-map-list-title">날짜별 GPS 기록</h2>
-    <input id="other-map-search" type="search" autocomplete="off" aria-label="산행 장소·날짜 검색" placeholder="예: 양평 용문사, 2026-11-01">
+    <input id="other-map-search" type="search" autocomplete="off" readonly data-search-autofill-guard aria-label="산행 장소·날짜 검색" placeholder="예: 양평 용문사, 2026-11-01">
     <p id="other-map-count" role="status">GPS 기록을 불러오는 중입니다.</p>
     <div id="other-map-entries" class="other-map-entries"></div>
    </section>
@@ -72,6 +72,8 @@
     <div id="other-map-tools" class="other-map-tools" hidden>
      <button id="other-map-details" type="button">산행 상세 보기 →</button>
      <a id="other-map-source" target="_blank" rel="noopener noreferrer">GPS 기록 크게 열기 ↗</a>
+     <a id="other-map-naver" target="_blank" rel="noopener noreferrer" hidden>네이버 출발지 지도 ↗</a>
+     <a id="other-map-google" target="_blank" rel="noopener noreferrer" hidden>구글 출발지 지도 ↗</a>
     </div>
    </section>
   </div>

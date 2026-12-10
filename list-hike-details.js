@@ -152,7 +152,7 @@ if(document.body.classList.contains('jk-other-hikes')){
 dialog.append(header,status);document.body.append(dialog);
 let removeMaps=()=>{};
 dialog.addEventListener('close',()=>removeMaps());
-function attachOtherMaps(visits){
+function attachOtherMaps(visits,place){
  const cleanup=[];
  const previews=new IntersectionObserver(entries=>{
   for(const entry of entries){
@@ -175,6 +175,7 @@ function attachOtherMaps(visits){
    const start=gps.routes[0][0];
    host.dataset.gpsStartLat=start[0];
    host.dataset.gpsStartLon=start[1];
+   host.dataset.gpsPlace=place;
    const link=make('a','GPS 원본 기록 열기 ↗');
    link.href=gps.url;
    section.append(host,link);
@@ -213,7 +214,7 @@ async function open(card,returnDate){
   const details=await assemble(card,entry);
   if(version!==openVersion||!dialog.open)return;
   status.hidden=true;
-  if(entry.kind==='other')removeMaps=attachOtherMaps(details.visits);
+  if(entry.kind==='other')removeMaps=attachOtherMaps(details.visits,details.name);
   window.HikeRecords.show(entry.kind,details,dialog,returnDate);
  }catch(e){if(version===openVersion&&dialog.open)status.textContent=e.message+' 창을 닫고 다시 열어 주세요.';}
 }

@@ -139,7 +139,7 @@ document.addEventListener('click',e=>{
 (() => {'use strict';const menu=document.querySelector('.jk-compact-menu');if(!menu)return;const entry=document.createElement('a');entry.className='jk-site-admin-entry';entry.textContent='관리자 메뉴';entry.href='?manage=1';entry.setAttribute('data-nosnippet','');const all=menu.querySelector('.jk-all-menu');if(all)all.before(entry);else menu.append(entry);entry.onclick=e=>{if(!window.JKOwnerSession)return;e.preventDefault();window.JKOwnerSession.open();};})();
 
 /* 모든 산행 목록·GPX 산행기의 지도 연결 기능 */
-(()=>{const s=document.createElement("script");s.src="https://keunjkim.github.io/100-Mountains-Isliands/gps-map-actions.js?v=20261203-record-top";document.head.append(s);})();
+(()=>{const s=document.createElement("script");s.src="https://keunjkim.github.io/100-Mountains-Isliands/gps-map-actions.js?v=20261210-map-location";document.head.append(s);})();
 
 /* 모든 화면의 표시·버튼 크기 통일 */
 (()=>{const s=document.createElement("script");s.src="https://keunjkim.github.io/100-Mountains-Isliands/compact-ui.js?v=20261210-other-dialog";document.head.append(s);})();

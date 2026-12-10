@@ -5,8 +5,9 @@
  const list=get('other-map-entries'),search=get('other-map-search'),count=get('other-map-count');
  const heading=get('other-map-selected'),status=get('other-map-status'),tools=get('other-map-tools');
  const details=get('other-map-details'),source=get('other-map-source');
+ const naver=get('other-map-naver'),google=get('other-map-google');
  const map=window.JKOtherRouteMap.view(get('other-route-map'));
- let records=[],selected=null,selectionVersion=0;
+ let records=[],selected=null,selectionVersion=0,searchVersion=0;
  const normalize=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/[-.\s]/g,'');
  const label=record=>record.place||record.title||'산행 기록';
  function overview(){map.show([]).catch(()=>{});}
@@ -18,6 +19,7 @@
   overview();
   heading.textContent=record?label(record)+' · '+record.date:'GPS 이동 경로';
   tools.hidden=!record;
+  naver.hidden=google.hidden=true;
   if(!record){status.textContent='목록에서 산행 날짜를 선택하세요.';return;}
 
   window.JKListHikes.bind(details,'other',record);
@@ -28,6 +30,9 @@
    if(version!==selectionVersion)return;
    const routes=window.JKOtherRouteMap.paths(payload);
    if(!routes.length){status.textContent='표시할 GPS 이동 경로가 없습니다.';return;}
+   const [lat,lon]=routes[0][0];
+   window.JKGpsMapActions.setLocationLinks(naver,google,{lat,lon},label(record)+' 출발지');
+   naver.hidden=google.hidden=false;
    await map.show(routes);
    if(version!==selectionVersion)return;
    const distance=payload.record?.distanceKm??record.distanceKm;
@@ -37,7 +42,9 @@
   }
  }
  async function showDates(){
+  const version=++searchVersion;
   const dates=await Promise.all(records.map(record=>window.HikeRecords.dates('other',{no:record.id,visits:[{date:record.date}]})));
+  if(version!==searchVersion)return;
   const visible=records.filter((record,index)=>dates[index].includes(record.date));
   if(selected&&!visible.includes(selected))select(null);
   const terms=search.value.trim().split(/\s+/).map(normalize).filter(Boolean);
