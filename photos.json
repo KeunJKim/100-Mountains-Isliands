@@ -295,7 +295,9 @@
       "note": "2016.10.21–11.02 · 네팔 안나푸르나 베이스캠프(ABC) 트래킹"
     }
   ],
-  "hiddenAlbumIds": [],
+  "hiddenAlbumIds": [
+    "o-3194311"
+  ],
   "trashPhotos": [
     {
       "id": "tranggle-20261107-busan-udong",
@@ -401,8 +403,42 @@
     }
   ],
   "photos": [
-    {"id":"dalma-0e9226a7514c7f58","src":"photos/dalma-0e9226a7514c7f58.webp","path":"photos/dalma-0e9226a7514c7f58.webp","title":"달마봉 정상석과 이정표 앞","desc":"달마봉 정상석과 이정표 앞","date":"2021-03-23","category":"mountain","group":"mountain","albumId":"m-22","width":1200,"height":1600,"dateSource":"EXIF","capturedAtLocal":"2021-03-23T11:54:50","sourceHash":"0e9226a7514c7f58b9554c8d9b2052c815b4787101af811fd47df7efb236965f","createdAt":"2026-12-07T00:16:05.874Z","builtIn":false},
-    {"id":"dalma-5ddf9ba0b8599465","src":"photos/dalma-5ddf9ba0b8599465.webp","path":"photos/dalma-5ddf9ba0b8599465.webp","title":"달마봉 정상 돌무더기 앞에서 함께","desc":"달마봉 정상 돌무더기 앞에서 함께","date":"2021-03-23","category":"mountain","group":"mountain","albumId":"m-22","width":1200,"height":1600,"dateSource":"EXIF","capturedAtLocal":"2021-03-23T12:06:01","sourceHash":"5ddf9ba0b8599465ea77bc8e0124115a8d194609d0a7bcd97a9922efd9636864","createdAt":"2026-12-07T00:16:06.046Z","builtIn":false},
+    {
+      "id": "dalma-0e9226a7514c7f58",
+      "src": "photos/dalma-0e9226a7514c7f58.webp",
+      "path": "photos/dalma-0e9226a7514c7f58.webp",
+      "title": "달마봉 정상석과 이정표 앞",
+      "desc": "달마봉 정상석과 이정표 앞",
+      "date": "2021-03-23",
+      "category": "mountain",
+      "group": "mountain",
+      "albumId": "m-22",
+      "width": 1200,
+      "height": 1600,
+      "dateSource": "EXIF",
+      "capturedAtLocal": "2021-03-23T11:54:50",
+      "sourceHash": "0e9226a7514c7f58b9554c8d9b2052c815b4787101af811fd47df7efb236965f",
+      "createdAt": "2026-12-07T00:16:05.874Z",
+      "builtIn": false
+    },
+    {
+      "id": "dalma-5ddf9ba0b8599465",
+      "src": "photos/dalma-5ddf9ba0b8599465.webp",
+      "path": "photos/dalma-5ddf9ba0b8599465.webp",
+      "title": "달마봉 정상 돌무더기 앞에서 함께",
+      "desc": "달마봉 정상 돌무더기 앞에서 함께",
+      "date": "2021-03-23",
+      "category": "mountain",
+      "group": "mountain",
+      "albumId": "m-22",
+      "width": 1200,
+      "height": 1600,
+      "dateSource": "EXIF",
+      "capturedAtLocal": "2021-03-23T12:06:01",
+      "sourceHash": "5ddf9ba0b8599465ea77bc8e0124115a8d194609d0a7bcd97a9922efd9636864",
+      "createdAt": "2026-12-07T00:16:06.046Z",
+      "builtIn": false
+    },
     {
       "id": "74a7dc38-963b-44f8-b612-7137817efbb6",
       "group": "mountain",
