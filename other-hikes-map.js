@@ -53,13 +53,21 @@
    return terms.every(term=>text.includes(term));
   });
   const buttons=matching.map(record=>{
-   const button=document.createElement('button'),name=document.createElement('strong'),date=document.createElement('small');
+   const button=document.createElement('button'),copy=document.createElement('span');
+   const name=document.createElement('strong'),date=document.createElement('small'),view=document.createElement('em');
    button.type='button';
+   button.className='entry';
+   copy.className='map-row-copy';
+   name.className='map-row-name';
+   date.className='map-row-meta';
    button.dataset.record=record.id;
    button.setAttribute('aria-pressed',String(selected===record));
    name.textContent=label(record);
    date.textContent=record.date;
-   button.append(name,date);
+   view.textContent='지도 보기 →';
+   view.setAttribute('aria-hidden','true');
+   copy.append(name,date);
+   button.append(copy,view);
    button.onclick=()=>select(record);
    return button;
   });

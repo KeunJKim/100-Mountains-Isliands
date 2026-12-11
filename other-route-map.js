@@ -40,31 +40,36 @@
   .filter(Array.isArray).map(line=>line.filter(valid)).filter(line=>line.length);
  function view(host){
   let map,layer,observer,bounds,version=0,closed=false;
-  function fit(){if(bounds)map.fitBounds(bounds,{padding:[22,22],maxZoom:16});}
+  function fit(){if(bounds)map.fitBounds(bounds,{padding:[22,22],maxZoom:16,animate:false});}
   return {
    async show(routes){
     const current=++version,L=await leaflet();
     if(closed||version!==current)return;
     if(!map){
      host.replaceChildren();
-     map=L.map(host,{scrollWheelZoom:true});
+     map=L.map(host,{scrollWheelZoom:true,zoomAnimation:false});
      layer=L.layerGroup().addTo(map);
      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
       attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
      }).addTo(map);
-     observer=new ResizeObserver(()=>{map.invalidateSize();fit();});
+     observer=new ResizeObserver(()=>{map.invalidateSize({pan:false});fit();});
      observer.observe(host);
     }
     layer.clearLayers();
     const points=routes.flat();
-    if(!points.length){bounds=null;map.setView([36.3,127.8],7);return;}
+    if(!points.length){bounds=null;map.setView([36.3,127.8],7,{animate:false});return;}
     for(const line of routes)if(line.length>1)L.polyline(line,{color:'#086ab5',weight:4}).addTo(layer);
     L.circleMarker(points[0],{radius:6,color:'#147348',fillOpacity:.9}).bindTooltip(points.length===1?'기록 지점':'출발').addTo(layer);
     if(points.length>1)L.circleMarker(points.at(-1),{radius:6,color:'#ad591c',fillOpacity:.9}).bindTooltip('도착').addTo(layer);
     bounds=L.latLngBounds(points);
     fit();
    },
-   destroy(){closed=true;observer?.disconnect();map?.remove();}
+   destroy(){
+    if(closed)return;
+    closed=true;
+    observer?.disconnect();
+    map?.remove();
+   }
   };
  }
  window.JKOtherRouteMap={paths,view};
