@@ -5313,7 +5313,7 @@
     "date": "2026-02-16",
     "category": "mountain",
     "mountainNo": 17,
-    "count": 23,
+    "count": 24,
     "photos": [
       "update-c7d8fb56f0b8e3ba63c39d13",
       "update-6980dd162b8244ddb9cca873",
@@ -5337,7 +5337,8 @@
       "update-21d3558e3fbb838e6d1622de",
       "update-5b486317ed1d97753aa7d6e9",
       "update-ed5634569ebe22dec8bdcbb2",
-      "update-cea3101d80af3d93a5bdc894"
+      "update-cea3101d80af3d93a5bdc894",
+      "phone-2026-6876c463118b9883aba353ed"
     ],
     "url": "gallery.html?group=mountain&album=m-17",
     "hasGps": false
@@ -5882,7 +5883,7 @@
     "date": "2026-05-17",
     "category": "mountain",
     "mountainNo": 53,
-    "count": 25,
+    "count": 26,
     "photos": [
       "update-0fe7e8dee93e28090f23d036",
       "update-8a43d73fb1ba9be787da986e",
@@ -5908,7 +5909,8 @@
       "update-cc446b40fa55ee9f9d934f04",
       "update-2c2a4308eb8a1ffcadf231b0",
       "update-6a5c9e707f43a03d52e9bc17",
-      "update-c012e67c4588d50435fd74a8"
+      "update-c012e67c4588d50435fd74a8",
+      "phone-2026-4d1c32c93167e5f5f1803e97"
     ],
     "url": "gallery.html?group=mountain&album=m-53",
     "hasGps": false
@@ -5948,7 +5950,7 @@
     "date": "2026-05-31",
     "category": "alps",
     "mountainNo": 5,
-    "count": 14,
+    "count": 15,
     "photos": [
       "update-a76a9e856042b50d7d4cfb13",
       "update-2facf06d00f92d8034207e03",
@@ -5963,7 +5965,8 @@
       "update-ed0bbd08800cbac168809840",
       "update-8acba536e287b93ed5ce78c2",
       "update-d9e80026f9095013caa0809d",
-      "update-84bf6e8a221175d5057cedc6"
+      "update-84bf6e8a221175d5057cedc6",
+      "phone-2026-68a1a7a72b246dd1df5c1ce1"
     ],
     "url": "gallery.html?group=alps&album=m-5",
     "hasGps": false
@@ -6037,7 +6040,7 @@
     "date": "2026-10-11",
     "category": "mountain",
     "mountainNo": 98,
-    "count": 20,
+    "count": 21,
     "photos": [
       "update-4604ebb700b6645423ff83f1",
       "update-5bfca86206ccb61e4e768cf2",
@@ -6058,7 +6061,8 @@
       "update-863870ec788cb47feb8f5eec",
       "update-0d758627b00c35924fedd029",
       "update-29ce5a3154e66f875814e67e",
-      "update-b3e4371a8f2f1bf94d3b243a"
+      "update-b3e4371a8f2f1bf94d3b243a",
+      "phone-2026-f77c61f1c3c392aede0639a2"
     ],
     "url": "gallery.html?group=mountain&album=m-98",
     "hasGps": false
@@ -8687,11 +8691,12 @@
     "date": "2026-05-05",
     "category": "island",
     "mountainNo": null,
-    "count": 3,
+    "count": 4,
     "photos": [
       "island-update-bef6831a56226b9bf78a41da",
       "island-update-cf8656065f7055eaaf80dfa5",
-      "island-update-4dfd0d38f04dbc835fdb5520"
+      "island-update-4dfd0d38f04dbc835fdb5520",
+      "phone-2026-2f1198fb6596adb0fef99bb7"
     ],
     "url": "gallery.html?group=island&album=i-54",
     "hasGps": false
@@ -8704,7 +8709,7 @@
     "date": "2026-05-24",
     "category": "island",
     "mountainNo": null,
-    "count": 14,
+    "count": 15,
     "photos": [
       "island-update-8191c5c9982666de39079b12",
       "island-update-a4f60cf87dbe69afb5c3987e",
@@ -8719,7 +8724,8 @@
       "island-update-dfcd84543cee8dbfa2aab37c",
       "island-update-b0570924ca5420344eaf1395",
       "island-update-c485c3fb9a3f50f59a55549d",
-      "island-update-43bea23db1e638ee457663eb"
+      "island-update-43bea23db1e638ee457663eb",
+      "phone-2026-fb7137a0370441f394ecd66f"
     ],
     "url": "gallery.html?group=island&album=i-28",
     "hasGps": false
@@ -8805,14 +8811,15 @@
     "date": "2026-08-04",
     "category": "island",
     "mountainNo": null,
-    "count": 6,
+    "count": 7,
     "photos": [
       "island-update-92b34fa956f62ddeea5447fb",
       "island-update-e5148b5b889553c8a2a16c0b",
       "island-update-d6840785a821de4df3a8a652",
       "island-update-4be3f964d586b45fd77d68d7",
       "island-update-f23313a1f34f5b54ff7fe4e1",
-      "island-update-258d26eeade9050577fc4d60"
+      "island-update-258d26eeade9050577fc4d60",
+      "phone-2026-b00dc1e4ae7a076ae59755ed"
     ],
     "url": "gallery.html?group=island&album=i-4",
     "hasGps": false
@@ -8870,13 +8877,14 @@
     "date": "2026-08-12",
     "category": "island",
     "mountainNo": null,
-    "count": 5,
+    "count": 6,
     "photos": [
       "island-update-695cda6ec1cf4a382d86e665",
       "island-update-dc79f287db485ba6320b0e30",
       "island-update-c3808481baae08cc5b7f43f9",
       "island-update-07e818a2f22e52fa234a1b81",
-      "island-update-d2ac93cf7b147c2cd6340e1a"
+      "island-update-d2ac93cf7b147c2cd6340e1a",
+      "phone-2026-9e82c0bac04fb89e84fb5a34"
     ],
     "url": "gallery.html?group=island&album=i-8",
     "hasGps": false
@@ -8889,7 +8897,7 @@
     "date": "2026-08-13",
     "category": "island",
     "mountainNo": null,
-    "count": 30,
+    "count": 31,
     "photos": [
       "island-update-149e301f1c85590f9668442d",
       "island-update-070dd90c8fcd742ff160f596",
@@ -8920,7 +8928,8 @@
       "island-update-f7730f8216f419eae2ccbc44",
       "island-update-e5ac470222687d989b99dd36",
       "island-update-2e00d23c5e8b62eceac581e4",
-      "island-update-5745a9c89b1c1bfc21795082"
+      "island-update-5745a9c89b1c1bfc21795082",
+      "phone-2026-3f0a6a0900ffcac404759f07"
     ],
     "url": "gallery.html?group=island&album=i-3",
     "hasGps": false
@@ -8933,7 +8942,7 @@
     "date": "2026-09-22",
     "category": "island",
     "mountainNo": null,
-    "count": 17,
+    "count": 18,
     "photos": [
       "island-update-08e246c4b6a054975e0c96c7",
       "island-update-b066871d0efc8c153c0905fc",
@@ -8951,7 +8960,8 @@
       "island-update-a0159026661cc76dbbaf732b",
       "island-update-86f066e26ae83d84bd491f3c",
       "island-update-35a7ba62dfdee79b37618700",
-      "island-update-3e5c0acba78d6cee92ba6495"
+      "island-update-3e5c0acba78d6cee92ba6495",
+      "phone-2026-ba351d018728b5b7ddefc03c"
     ],
     "url": "gallery.html?group=island&album=i-40",
     "hasGps": false
@@ -8979,7 +8989,7 @@
     "date": "2026-09-23",
     "category": "island",
     "mountainNo": null,
-    "count": 16,
+    "count": 17,
     "photos": [
       "island-update-14849804244252af3033b90c",
       "island-update-5e0888a39b5ebed3f34ff6a8",
@@ -8996,7 +9006,8 @@
       "island-update-79b7e63b62af29f29a23ddd8",
       "island-update-3214f849703d71e63c8b0f04",
       "island-update-5f02fe8809f916b90017f258",
-      "island-update-b2b8cd3202aa82238f888930"
+      "island-update-b2b8cd3202aa82238f888930",
+      "phone-2026-3d6f313e311de98999dcc4af"
     ],
     "url": "gallery.html?group=island&album=i-41",
     "hasGps": false
