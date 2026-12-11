@@ -221,7 +221,7 @@
  function compactLayout(){
   const measurements=[];
   for(const node of document.querySelectorAll(layouts)){
-   if(blogEditor(node)||node.closest('.jk-owner-dialog,'+otherHikeEditor+','+alpsDelete)||node.matches('input[type=search],input[id*=search],.filters select,.controls select,.toolbar select,.jk-season-tools select'))continue;
+   if(blogEditor(node)||node.closest('.jk-owner-dialog,'+listHikeEditor+','+alpsDelete)||node.matches('input[type=search],input[id*=search],.filters select,.controls select,.toolbar select,.jk-season-tools select'))continue;
    if(layoutDone.has(node)||!node.getClientRects().length||node.closest('.leaflet-container,.jk-gps-large-dialog,.lightbox'))continue;
    const c=getComputedStyle(node),values={};
    // Auto margins center the page; shrink only the vertical whitespace around it.
