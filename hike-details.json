@@ -511,14 +511,16 @@
           "route": "태백시 하사미동 16-4(외나무골길 97 예수원 근처공터) -> 삼거리 -> 덕항산정상 -> 사거리 -> 예수원방향 -> 원점복귀",
           "start": "예수원 근처공터",
           "parking": "예수원 근처공터",
-          "difficulty": "보통"
+          "difficulty": "보통",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-deokhangsan-20220401"
         }
       },
       "route": "태백시 하사미동 16-4(외나무골길 97 예수원 근처공터) -> 삼거리 -> 덕항산정상 -> 사거리 -> 예수원방향 -> 원점복귀",
       "start": "예수원 근처공터",
       "parking": "예수원 근처공터",
       "difficulty": "보통",
-      "hikeDate": "2022-04-01"
+      "hikeDate": "2022-04-01",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-deokhangsan-20220401"
     },
     "28": {
       "updatedAt": "2026-12-03T02:20:31.074Z",
