@@ -81,6 +81,10 @@
   font-size: 19px;
   line-height: 1.45;
 }
+.jk-other-hikes .jk-list-hike-dialog .ux-form .ux-delete-tools > h4 {
+  font-size: 18px;
+  line-height: 1.45;
+}
 .jk-other-hikes .jk-list-hike-dialog .ux-form :is(label, .ux-help, .ux-status, .ux-delete-tools p) {
   font-size: 14px;
   line-height: 1.55;
