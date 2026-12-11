@@ -19,20 +19,22 @@
   .other-map-intro h1{margin:0;font-size:clamp(24px,2.5vw,30px);line-height:1.35;zoom:1}
   .other-map-intro p{margin:2px 0 0;font-size:16px;line-height:1.55}
   .other-map-layout{display:grid;grid-template-columns:minmax(225px,310px) minmax(0,1fr);gap:12px;margin-top:14px}
-  .other-map-panel{min-width:0;padding:12px;border:1px solid #d1c0a4;border-radius:10px;background:#fffdf8}
+  .other-map-panel{box-sizing:border-box;min-width:0;padding:12px;border:1px solid #d1c0a4;border-radius:10px;background:#fffdf8}
   .other-map-panel h2{font-size:20px;line-height:1.4;margin:0 0 8px}
   .other-map-panel input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #ac9775;border-radius:7px;background:#fffdf8;color:#29462a;font:inherit}
+  .other-map-panel > :is(h2,input,p,.other-map-tools){flex:none}
   .other-map-entries{max-height:clamp(320px,59vh,640px);overflow:auto;overscroll-behavior:contain}
   .other-map-entries button{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;width:100%;min-height:42px;padding:8px 10px;border:0;border-top:1px solid #e6ddcb;background:transparent;color:#23413a;text-align:left;font:700 16px/1.45 "Malgun Gothic",sans-serif;cursor:pointer}
   .other-map-entries button[aria-pressed="true"]{background:#e1eddf;box-shadow:inset 3px 0 #496c4a}
   .other-map-entries small{font-size:14px;font-weight:500;color:#4e5044}
-  #other-route-map{height:clamp(320px,56vh,600px);border:1px solid #cebea2;border-radius:8px;background:#e7eee3}
+  #other-route-map{height:clamp(320px,56vh,600px);border:1px solid #cebea2;border-radius:8px;background:#e7eee3;overflow:hidden}
   .other-map-tools{display:flex;gap:8px;flex-wrap:wrap}
   .other-map-tools[hidden]{display:none}
   .other-map-tools :is(a,button){display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box;padding:6px 12px;border:1px solid #a48a61;border-radius:18px;background:#f4e8cd;color:#29462a;font:700 15px/1.45 "Malgun Gothic",sans-serif;text-decoration:none;cursor:pointer}
   .other-map-tools a[hidden]{display:none}
   .other-map-panel [role="status"]{margin:6px 0;color:#4e5044;font-size:15px;line-height:1.5}
   .other-map-panel #other-map-search{font-size:16px}
+  .other-map-page .jk-map-bottom-row{justify-content:flex-end!important}
   @media(max-width:800px){.other-map-layout{grid-template-columns:minmax(0,1fr)}.other-map-entries{max-height:220px}#other-route-map{height:clamp(265px,44vh,410px)}}
  </style>
  <script defer src="site-profile.js?v=20261211-map-display"></script>
@@ -43,6 +45,7 @@
  <script defer src="gps-map-actions.js?v=20261210-map-location"></script>
  <script defer src="other-hikes-map.js?v=20261210-map-location"></script>
  <script defer src="site-nav.js?v=20261204-common"></script>
+ <script defer src="map-layout.js?v=20261211-other-map-fit"></script>
  <script defer src="visit-counter.js?v=20261204-common"></script>
 </head>
 <body class="jk-list-contrast jk-other-hikes">
@@ -58,17 +61,17 @@
  <header class="other-map-intro">
   <div class="wrap"><h1>명산외산행 지도</h1><p>장소와 날짜를 선택해 실제 GPS 이동 경로를 확인하세요.</p></div>
  </header>
- <main class="wrap">
-  <div class="other-map-layout">
-   <section class="other-map-panel" aria-labelledby="other-map-list-title">
+ <main class="main wrap other-map-page">
+  <div class="layout other-map-layout">
+   <section class="panel other-map-panel" aria-labelledby="other-map-list-title">
     <h2 id="other-map-list-title">날짜별 GPS 기록</h2>
     <input id="other-map-search" type="search" autocomplete="off" readonly data-search-autofill-guard aria-label="산행 장소·날짜 검색" placeholder="예: 양평 용문사, 2026-11-01">
     <p id="other-map-count" role="status">GPS 기록을 불러오는 중입니다.</p>
-    <div id="other-map-entries" class="other-map-entries"></div>
+    <div id="other-map-entries" class="entries other-map-entries"></div>
    </section>
-   <section class="other-map-panel" aria-labelledby="other-map-selected">
+   <section class="panel other-map-panel" aria-labelledby="other-map-selected">
     <h2 id="other-map-selected">GPS 이동 경로</h2>
-    <div id="other-route-map" aria-label="선택한 날짜의 GPS 이동 경로"></div>
+    <div id="other-route-map" class="mapbox" aria-label="선택한 날짜의 GPS 이동 경로"></div>
     <p id="other-map-status" role="status">목록에서 산행 날짜를 선택하세요.</p>
     <div id="other-map-tools" class="other-map-tools" hidden>
      <button id="other-map-details" type="button">산행 상세 보기 →</button>

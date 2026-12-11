@@ -1,4 +1,4 @@
-/* 명산·섬·영남알프스 지도: 고정 빈 공간을 없애고 가용 화면에 맞춥니다. */
+/* 목록 지도: 고정 빈 공간을 없애고 가용 화면에 맞춥니다. */
 (() => {
  'use strict';
  const main=document.querySelector('main.main'),layout=main?.querySelector('.layout');
@@ -43,8 +43,8 @@
   if(!layout.isConnected)return;wrapHelp();
   const contentWidth='var(--jk-page-width, min(1200px, calc(100% - 32px)))';
   put(main,{width:contentWidth,'max-width':'none',padding:'4px 0',margin:'0 auto','min-height':'0'});
-  each('.intro',{padding:'4px 0',margin:'0',height:'auto','min-height':'0'});
-  each('.intro>.wrap',{width:contentWidth,'max-width':'none',margin:'0 auto',padding:'0'});
+  each('.intro,.other-map-intro',{padding:'4px 0',margin:'0',height:'auto','min-height':'0'});
+  each(':is(.intro,.other-map-intro)>.wrap',{width:contentWidth,'max-width':'none',margin:'0 auto',padding:'0'});
   each('.intro h1',{margin:'2px 0'});each('.intro .lead',{margin:'0'});each('.intro .eyebrow',{display:'block',margin:'0'});
   each('.jk-header-grid',{width:contentWidth,'max-width':'none',margin:'0 auto',padding:'4px 0','min-height':'0','row-gap':'1px','column-gap':'6px'});
   each('.jk-header-grid .jk-profile-avatar',{width:'40px',height:'40px'});
@@ -70,7 +70,7 @@
   each('.seo-topics a',{padding:'1px 4px',margin:'0','min-height':'0',height:'auto'});
   each('footer',{padding:'3px 12px',margin:'0','min-height':'0',height:'auto'});
   put(layout,{gap:innerWidth>=1000?'5.6px':'8px',padding:'0',margin:'0','min-height':'0'});
-  const panels=[...layout.children].filter(n=>n.classList.contains('panel')),entries=document.getElementById('entries'),map=document.querySelector('.mapbox');
+  const panels=[...layout.children].filter(n=>n.classList.contains('panel')),entries=layout.querySelector('.entries'),map=layout.querySelector('.mapbox');
   const editing=!!document.querySelector('#map-hike-editor:not([hidden])'),helpOpen=!!main.querySelector('.jk-map-help[open]');
   const fit=innerWidth>=1000&&innerHeight>=620&&!editing&&!helpOpen;
   if(fit){
