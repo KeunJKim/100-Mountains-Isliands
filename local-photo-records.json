@@ -4768,14 +4768,14 @@
     "hasGps": false
   },
   {
-    "id": "photo-m-91-20250427",
-    "albumId": "m-91",
-    "place": "팔공산",
+    "id": "photo-o-8513770-20250427",
+    "albumId": "o-8513770",
+    "place": "팔공산 갓바위",
     "originalPlace": "팔공산 갓바위",
     "date": "2025-04-27",
-    "category": "mountain",
-    "mountainNo": 91,
-    "count": 15,
+    "category": "other",
+    "mountainNo": null,
+    "count": 26,
     "photos": [
       "update-7844d02ec7716cacbf6a6b78",
       "update-0245a76048a80f0701f84d46",
@@ -4791,10 +4791,22 @@
       "update-885c947982c43638fb5903a3",
       "update-57aa40d43ed7754d845c59f2",
       "update-aec42bbd9b63408389d1f633",
-      "update-2a2737c1da5ce44f4aba2a51"
+      "update-2a2737c1da5ce44f4aba2a51",
+      "phone-2026-c727047450fce3cbf1187fc8",
+      "phone-2026-377331226d305ead52e19603",
+      "phone-2026-3cbaba9787540ca6ed2e9f69",
+      "phone-2026-c85977bbb670e5830cbfbc19",
+      "phone-2026-91e74843e5ad65b651d32e39",
+      "phone-2026-d63bdecac1efdacd6be302dd",
+      "phone-2026-02d747c25c83ac634833214c",
+      "phone-2026-42b62de53687ca42f8a6a882",
+      "phone-2026-5fb1a20eecba4cae4e16678b",
+      "phone-2026-5c41cd333b57421f4bf8418f",
+      "phone-2026-0225755b7bf500c6314c0f9d"
     ],
-    "url": "gallery.html?group=mountain&album=m-91",
-    "hasGps": false
+    "url": "gallery.html?group=other&album=o-8513770&date=2025-04-27",
+    "hasGps": true,
+    "gpsRecordId": "ramblr-8513770"
   },
   {
     "id": "photo-o-8546897-20250504",

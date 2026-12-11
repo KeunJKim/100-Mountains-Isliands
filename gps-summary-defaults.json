@@ -811,19 +811,12 @@
       }
     },
     "91": {
-      "2025-04-27": {
-        "distanceKm": 4.88,
-        "duration": "2시간 47분 44초",
-        "route": "GPS 이동 경로 참조 · 세부 지명 미확인",
-        "start": "GPS 출발점 (35.9702, 128.7261)",
-        "source": "https://www.ramblr.com/web/mymap/trip/761717/8513770"
-      },
       "2021-09-25": {
-        "distanceKm": 0,
-        "duration": "0시간 0분 0초",
-        "route": "GPS 이동 경로 참조 · 세부 지명 미확인",
-        "start": "GPS 출발점 (35.9906, 128.6950)",
-        "source": "https://www.ramblr.com/web/mymap/trip/761717/3390767"
+        "distanceKm": 7.13,
+        "duration": "3시간 37분 9초",
+        "route": "팔공산 비로봉 왕복",
+        "start": "GPS 출발점 (35.9904, 128.6942)",
+        "source": "https://www.ramblr.com/web/mymap/trip/761717/3390761"
       }
     },
     "92": {

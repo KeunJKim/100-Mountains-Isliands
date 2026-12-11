@@ -1438,14 +1438,14 @@
     "sourceNote": "휴대폰 보관 트랭글 GPX 복원·날짜/경로 대조. 코스 지명 미확인."
   },
   {
-    "category": "BAC 100대명산",
-    "place": "팔공산",
-    "albumId": "m-91",
+    "category": "명산외산행",
+    "place": "팔공산 갓바위",
+    "albumId": "o-8513770",
     "date": "2025-04-27",
     "hasGps": true,
     "hasCourse": false,
     "photoCount": 26,
-    "url": "mountains.html?mountain=91&date=2025-04-27"
+    "url": "gpx-20250427-8513770.html"
   },
   {
     "category": "BAC 100대명산",
@@ -1453,7 +1453,7 @@
     "albumId": "m-91",
     "date": "2021-09-25",
     "hasGps": true,
-    "hasCourse": false,
+    "hasCourse": true,
     "photoCount": 6,
     "url": "mountains.html?mountain=91&date=2021-09-25"
   },

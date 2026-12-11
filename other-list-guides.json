@@ -3063,6 +3063,26 @@
       "url": "blog.html#post-mwae3709-e8d2c8",
       "elevation": null,
       "visitDays": 1
+    },
+    "gpx:gpx-20250427-8513770.html": {
+      "name": "팔공산 갓바위",
+      "date": "2025-04-27",
+      "kind": "GPS",
+      "summary": "2025년 4월 27일 팔공산 갓바위 방문 기록입니다. 당일 GPS 4.88km와 사진을 함께 볼 수 있습니다.",
+      "photoThemes": [
+        "갓바위",
+        "산행 기록"
+      ],
+      "highlights": [],
+      "elevation": 882,
+      "visitDays": 1,
+      "distanceKm": 4.88,
+      "duration": "2시간 47분 44초",
+      "photoCount": 26,
+      "cover": {
+        "src": "photos/update-20261120-7844d02ec7716cacbf6a6b78.webp",
+        "alt": "팔공산 갓바위 · 2025-04-27 · 1"
+      }
     }
   }
 }
