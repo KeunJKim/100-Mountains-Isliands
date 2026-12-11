@@ -41,18 +41,39 @@ find('blog-site-save').onclick=async()=>{try{requireAuth();const raw=find('blog-
 find('pin-save').onclick=async()=>{try{requireAuth();const album=find('pin-album').value,lat=Number(find('pin-lat').value),lon=Number(find('pin-lon').value);if(!find('pin-lat').value||!find('pin-lon').value||lat<33||lat>39.9||lon<124||lon>132)throw Error('BAC 인증지에서 확인한 국내 위도·경도를 정확하게 입력해 주세요.');await save(v=>({...v,mapPins:{...(v.mapPins||{}),[album]:{lat,lon,source:'관리자가 입력한 BAC 인증지 좌표'}}}),'Set verified hiking map point');stat('GPS 좌표 저장 완료! 지도에서 해당 장소를 선택하면 핀이 표시됩니다.');}catch(e){stat('지도 좌표 저장 실패: '+e.message);}};
 }
 async function enhanceMap(){const iframe=document.querySelector('.mapbox iframe'),container=document.querySelector('.mapbox'),caption=document.getElementById('mapcaption');if(!iframe||!container||!caption||typeof data==='undefined'||typeof rows==='undefined')return;
+const kind=document.body.dataset.hikeMapKind;
+const bacDirectory=kind==='mountains'||kind==='islands';
+const officialUrl=bacDirectory?'https://bac.blackyak.com/BAC/ChallengeProgram/'+(kind==='islands'?'158':'114'):'https://bac.blackyak.com/BAC/Home/';
 const css=make('style');css.textContent='.bac-map-link{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 15px;background:#122d40;border:1px solid #344e65;border-radius:10px;margin:12px 0;font-size:13px}.bac-map-link a{color:#eed89f;text-decoration:underline;text-underline-offset:3px}.map-location-warning{font-size:12px;color:#b9cbd9;padding:9px 14px;background:#102437}.bac-tag{font-weight:700;color:#e9d195}';document.head.append(css);
-const bar=make('div',{className:'bac-map-link'});bar.append(make('span',{className:'bac-tag'},'BAC 명산·섬&산 인증지 확인'),make('a',{href:'https://bac.blackyak.com/BAC/Home/',target:'_blank',rel:'noopener noreferrer'},'BAC 공식 인증지 지도·목록 열기 ↗'));container.parentElement.insertBefore(bar,container);
-const notice=make('div',{className:'map-location-warning'},'목록에서 산·섬을 선택하면 해당 지역 지도가 열립니다. 지도 위에서 마우스 휠로 확대·축소할 수 있습니다.');container.after(notice);
-const conf=await publicConfig();const pins=conf.mapPins||{};if(conf.blogUrl)decorateBlog(conf.blogUrl);
+const bar=make('div',{className:'bac-map-link'});bar.append(make('span',{className:'bac-tag'},'BAC 명산·섬&산 인증지 확인'),make('a',{href:officialUrl,target:'_blank',rel:'noopener noreferrer'},'BAC 공식 인증지 지도·목록 열기 ↗'));container.parentElement.insertBefore(bar,container);
+const notice=make('div',{className:'map-location-warning'},'목록에서 산·섬을 선택하세요. 지도 위에서 마우스 휠로 확대·축소할 수 있습니다.');container.after(notice);
+let pins={};
 function selectOnMap(i){const d=data[i];if(!d)return;const page=location.pathname.split('/').pop();
 const mountain=d.recordUrl?new URL(d.recordUrl,location.href).searchParams.get('mountain'):d.no;
 const key=page==='islands-map.html'?'i-'+d.no:mountain?'m-'+mountain:'';
 const stored=pins[key];
+if(bacDirectory){
+ const [baseLat,baseLon]=d.point;
+ const saved=stored&&stored.lat!=null&&stored.lon!=null&&Number(stored.lat)>=33&&Number(stored.lat)<=39.9&&Number(stored.lon)>=124&&Number(stored.lon)<=132;
+ const lat=saved?Number(stored.lat):baseLat,lon=saved?Number(stored.lon):baseLon;
+ const [naver,google]=['naver','google'].map(id=>document.getElementById(id));
+ const name=d.certificationPoint==='정상'?d.name+' 정상':d.name+' · '+d.certificationPoint;
+ window.JKGpsMapActions.setLocationLinks(naver,google,{lat,lon},name);
+ for(const link of [naver,google])link.removeAttribute('aria-disabled');
+ const area=[lon-.019,lat-.013,lon+.019,lat+.013].map(value=>value.toFixed(6));
+ const params=new URLSearchParams({bbox:area.join(','),layer:'mapnik',marker:lat+','+lon});
+ const url='https://www.openstreetmap.org/export/embed.html?'+params;
+ if(iframe.src!==url)iframe.src=url;
+ iframe.title=name+' 지도 (OpenStreetMap)';
+ caption.textContent=name+' · '+(d.locationLabel||d.region);
+ notice.textContent=saved?'관리자가 확인한 인증지 좌표입니다.':d.historicalPoint?'기록 당시 인증지인 천성산 제2봉 비로봉 위치입니다.':'BAC 공개 지도에 표시된 인증지 위치입니다.';
+ return;
+}
 if(stored&&Number.isFinite(Number(stored.lat))&&Number.isFinite(Number(stored.lon))){const lat=Number(stored.lat),lon=Number(stored.lon);const spread=.045;const bbox=[lon-spread,lat-spread,lon+spread,lat+spread].map(v=>v.toFixed(6)).join('%2C');iframe.src='https://www.openstreetmap.org/export/embed.html?bbox='+bbox+'&layer=mapnik&marker='+lat+'%2C'+lon;caption.textContent='GPS 위치 표시: '+d.name+' · '+(d.locationLabel||d.region)+' · 입력된 인증지 좌표 ('+lat+', '+lon+')';notice.textContent='핀은 관리자가 BAC 자료를 참고하여 직접 입력한 좌표입니다. 공식 인증과 최종 대조해 주세요.';
 }else{caption.textContent=d.name+' · '+(d.locationLabel||d.region)+' 지역 지도';notice.textContent='지도 위에서 마우스 휠로 확대·축소할 수 있습니다. 정확한 위치는 아래 네이버·구글 지도 또는 BAC 공식 인증지 지도에서 확인하세요.';}
 }
 rows.forEach((row,i)=>row.addEventListener('click',()=>selectOnMap(i)));
+const conf=await publicConfig();pins=conf.mapPins||{};if(conf.blogUrl)decorateBlog(conf.blogUrl);
 const initialSelection=rows.findIndex(row=>row.getAttribute('aria-pressed')==='true');if(initialSelection>=0)selectOnMap(initialSelection);
 }
 enhanceHome();enhanceGallery();enhanceMap();

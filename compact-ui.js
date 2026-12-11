@@ -7,6 +7,8 @@
  const summaryFields=':is(.ux-record-panel .ux-date-record > .ux-info,.jk-summary-section > .jk-detail-info-grid)';
  const recordLinks=':is(.ux-record-panel .ux-date-record > .ux-actions,.ux-date-record .jk-gps-map-actions,body:has(#gpx-payload) :is(#links,.jk-gps-map-actions)) > :is(a,button), .jk-other-record-return';
  const otherHikeEditor='.jk-other-hikes .jk-list-hike-dialog .ux-form';
+ const otherMapText=':is(.other-map-intro h1,.other-map-intro p,.other-map-panel h2,.other-map-entries button,.other-map-entries button *,.other-map-tools > :is(a,button),.other-map-panel [role="status"],#other-map-search)';
+ const alpsDelete=':is(.jk-alps-records,.jk-alps-linked-record) .ux-delete-tools';
  const readableElements=[
   '.ux-record-panel .ux-date-record > :is(h4,.ux-help,.ux-empty)',
   summaryFields+' :is(dt,dd,dd a)',
@@ -14,6 +16,7 @@
   hikeDialog+' :is(.dhead #dialogTitle,#detail-title,#close,header h2,.jk-list-hike-close)',
   hikeDialog+' > .jk-editor-window-bar > :is(span,button)',
   otherHikeEditor+', '+otherHikeEditor+' *',
+  otherMapText,alpsDelete+', '+alpsDelete+' *',
   '.jk-other-hikes .jk-list-hike-dialog :is(.jk-other-map-visit > :is(h3,h4,a),.jk-gps-map-actions > :is(a,button),.jk-gps-large-head > :is(h2,button),.jk-gps-large-footer > button)',
   '.jk-summary-section > h3',
   recordLinks,
@@ -54,6 +57,10 @@
  style.textContent+='html body.jk-map-compact .filters{gap:7px!important}html body.jk-map-compact .filters input{min-width:0!important;flex:1 1 0!important}html body.jk-map-compact .filters select{min-width:0!important;width:125px;max-width:45%;flex:0 1 125px!important}';
  style.textContent+=`
  html body ${hikeDialog}[open]{inset-block-start:8px!important;inset-block-end:auto!important;margin-block:0!important}
+ html ${alpsDelete}{font-size:15px;line-height:1.55;padding:14px 16px}
+ html ${alpsDelete} :is(h4,summary){font-size:17px;line-height:1.45;font-weight:700}
+ html ${alpsDelete} :is(p,label,span){font-size:15px}
+ html ${alpsDelete} :is(button,select){box-sizing:border-box;font-size:15px;line-height:1.45;min-height:40px}
  html body ${hikeDialog} :is(#dialogTitle,#detail-title,header h2){font-size:22px!important;line-height:1.4!important}
  html body ${hikeDialog} :is(#close,.jk-list-hike-close){min-height:38px!important;padding:6px 12px!important;font-size:15px!important;line-height:1.45!important}
  html body ${hikeDialog} > .jk-editor-window-bar > :is(span,button){font-size:14px!important;line-height:1.45!important;color:#294337!important}
@@ -206,7 +213,7 @@
  function compactLayout(){
   const measurements=[];
   for(const node of document.querySelectorAll(layouts)){
-   if(blogEditor(node)||node.closest('.jk-owner-dialog,'+otherHikeEditor)||node.matches('input[type=search],input[id*=search],.filters select,.controls select,.toolbar select,.jk-season-tools select'))continue;
+   if(blogEditor(node)||node.closest('.jk-owner-dialog,'+otherHikeEditor+','+alpsDelete)||node.matches('input[type=search],input[id*=search],.filters select,.controls select,.toolbar select,.jk-season-tools select'))continue;
    if(layoutDone.has(node)||!node.getClientRects().length||node.closest('.leaflet-container,.jk-gps-large-dialog,.lightbox'))continue;
    const c=getComputedStyle(node),values={};
    // Auto margins center the page; shrink only the vertical whitespace around it.
