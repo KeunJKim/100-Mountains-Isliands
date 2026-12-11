@@ -529,14 +529,16 @@
           "route": "월악산국립공원 상선암주차장 -> 검봉 -> 재운봉 -> 형봉 -> 신선봉 -> 도락산정상 -> 신선봉 -> 형봉 -> 제봉 -> 상선삼봉 -> 상선암 -> 주차장",
           "start": "월악산국립공원 상선암주차장",
           "parking": "월악산국립공원 상선암주차장",
-          "difficulty": "보통"
+          "difficulty": "보통",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-doraksan-20221203"
         }
       },
       "route": "월악산국립공원 상선암주차장 -> 검봉 -> 재운봉 -> 형봉 -> 신선봉 -> 도락산정상 -> 신선봉 -> 형봉 -> 제봉 -> 상선삼봉 -> 상선암 -> 주차장",
       "start": "월악산국립공원 상선암주차장",
       "parking": "월악산국립공원 상선암주차장",
       "difficulty": "보통",
-      "hikeDate": "2022-12-03"
+      "hikeDate": "2022-12-03",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-doraksan-20221203"
     },
     "29": {
       "updatedAt": "2026-12-03T02:40:40.563Z",
@@ -545,14 +547,16 @@
           "route": "도봉산 공영주차장 -> 북한산국립공원 도봉분소 -> 해맞이 명소 -> 도봉대피소 -> 만월암 -> 포대입구(전망대) -> Y계곡 -> 신선대(도봉산정상) -> 마당바위 -> 천축사 -> 도봉산대피소 -> 공영주차장",
           "start": "도봉산 공영주차장",
           "parking": "도봉산 공영주차장",
-          "difficulty": "보통"
+          "difficulty": "보통",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-dobongsan-20221016"
         }
       },
       "route": "도봉산 공영주차장 -> 북한산국립공원 도봉분소 -> 해맞이 명소 -> 도봉대피소 -> 만월암 -> 포대입구(전망대) -> Y계곡 -> 신선대(도봉산정상) -> 마당바위 -> 천축사 -> 도봉산대피소 -> 공영주차장",
       "start": "도봉산 공영주차장",
       "parking": "도봉산 공영주차장",
       "difficulty": "보통",
-      "hikeDate": "2022-10-16"
+      "hikeDate": "2022-10-16",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-dobongsan-20221016"
     },
     "30": {
       "updatedAt": "2026-12-03T03:01:29.198Z",
@@ -561,14 +565,16 @@
           "route": "도림사 주차장 -> 동학산 신선바위 -> 동학산 정상 -> 배넘어재 전망대 -> 주차장복귀",
           "start": "도림사 주차장",
           "parking": "도림사 주차장",
-          "difficulty": "쉬움"
+          "difficulty": "쉬움",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-dongaksan-gokseong-20220529"
         }
       },
       "route": "도림사 주차장 -> 동학산 신선바위 -> 동학산 정상 -> 배넘어재 전망대 -> 주차장복귀",
       "start": "도림사 주차장",
       "parking": "도림사 주차장",
       "difficulty": "쉬움",
-      "hikeDate": "2022-05-29"
+      "hikeDate": "2022-05-29",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-dongaksan-gokseong-20220529"
     },
     "31": {
       "supplementExempt": true,
@@ -582,14 +588,16 @@
           "route": "대흥사 일주문주차장 -> 대흥사 -> 만일재 -> 두륜산(가련봉) -> 도승봉 -> 대흥사 -> 일주문주차장",
           "start": "대흥사 일주문 주차장",
           "parking": "대흥사 일주문 주차장",
-          "difficulty": "보통"
+          "difficulty": "보통",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-duryunsan-20220109"
         }
       },
       "route": "대흥사 일주문주차장 -> 대흥사 -> 만일재 -> 두륜산(가련봉) -> 도승봉 -> 대흥사 -> 일주문주차장",
       "start": "대흥사 일주문 주차장",
       "parking": "대흥사 일주문 주차장",
       "difficulty": "보통",
-      "hikeDate": "2022-01-09"
+      "hikeDate": "2022-01-09",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-duryunsan-20220109"
     },
     "32": {
       "updatedAt": "2026-12-04T12:07:06.419Z",
@@ -598,13 +606,15 @@
           "route": "천은사주차장 －＞  쉰음산 －＞ 주능분 －＞ 두타산정상 －＞ 원점복귀",
           "start": "천은사주차장",
           "parking": "천은사주차장",
-          "difficulty": "어려움"
+          "difficulty": "어려움",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-dutasan-20230815"
         },
         "2022-04-01": {
           "route": "댓재주차장 －＞ 투타산정상 －＞ 원점복귀",
           "start": "댓재주차장",
           "parking": "댓재주차장",
-          "difficulty": "보통"
+          "difficulty": "보통",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-dutasan-20220401"
         },
         "2023-07-01": {
           "route": "무릉계곡제１주차장 －＞ 관광안내소（신선교） －＞  베틀바위 －＞ 산성터 －＞ 마천루 －＞ 쌍폭포 －＞ 학소대 －＞ 삼화사 －＞ 주차장 복귀",
@@ -617,7 +627,8 @@
       "start": "천은사주차장",
       "parking": "천은사주차장",
       "difficulty": "어려움",
-      "hikeDate": "2023-08-15"
+      "hikeDate": "2023-08-15",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-dutasan-20230815"
     },
     "33": {
       "updatedAt": "2026-12-04T12:14:13.871Z",
