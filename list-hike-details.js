@@ -145,7 +145,7 @@ const dialog=make('dialog'),header=make('header'),heading=make('h2'),close=make(
 dialog.className='jk-list-hike-dialog';heading.id='jk-list-hike-title';dialog.setAttribute('aria-labelledby',heading.id);
 close.type='button';close.className='jk-list-hike-close';close.onclick=()=>dialog.close();
 status.setAttribute('role','status');header.append(heading);
-if(document.body.classList.contains('jk-other-hikes')){
+if(document.body.matches('.jk-other-hikes, .jk-alps-records')){
  close.setAttribute('data-jk-editor-close','');
  dialog.append(close);
 }else header.append(close);

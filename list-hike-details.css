@@ -40,7 +40,7 @@
   border-radius: 9px;
   background: #e7eee3;
 }
-.jk-other-hikes .jk-list-hike-dialog > .jk-list-hike-close {
+.jk-list-hike-dialog > .jk-list-hike-close[data-jk-editor-close] {
   position: sticky;
   float: right;
   top: 0;
@@ -49,10 +49,10 @@
   margin-inline-start: 10px;
   white-space: nowrap;
 }
-.jk-other-hikes .jk-list-hike-dialog > .jk-editor-window-bar {
+.jk-list-hike-dialog > [data-jk-editor-close] + .jk-editor-window-bar {
   margin-inline-end: var(--jk-editor-close-width, 0px) !important;
 }
-.jk-other-hikes .jk-list-hike-dialog > header { clear: both; }
+.jk-list-hike-dialog > [data-jk-editor-close] ~ header { clear: both; }
 .jk-other-hikes .jk-other-map-visit > h3 {
   font-size: 18px;
   line-height: 1.45;
@@ -77,29 +77,29 @@
   min-height: 38px;
   box-sizing: border-box;
 }
-.jk-other-hikes .jk-list-hike-dialog .ux-form h3 {
+:is(.jk-other-hikes, .jk-alps-records) .jk-list-hike-dialog .ux-form h3 {
   font-size: 19px;
   line-height: 1.45;
 }
-.jk-other-hikes .jk-list-hike-dialog .ux-form .ux-delete-tools > h4 {
+:is(.jk-other-hikes, .jk-alps-records) .jk-list-hike-dialog .ux-form .ux-delete-tools > h4 {
   font-size: 18px;
   line-height: 1.45;
 }
-.jk-other-hikes .jk-list-hike-dialog .ux-form :is(label, .ux-help, .ux-status, .ux-delete-tools p) {
+:is(.jk-other-hikes, .jk-alps-records) .jk-list-hike-dialog .ux-form :is(label, .ux-help, .ux-status, .ux-delete-tools p) {
   font-size: 14px;
   line-height: 1.55;
 }
-.jk-other-hikes .jk-list-hike-dialog .ux-form :is(input, select, textarea) {
+:is(.jk-other-hikes, .jk-alps-records) .jk-list-hike-dialog .ux-form :is(input, select, textarea) {
   font-size: 16px;
   min-height: 42px;
 }
-.jk-other-hikes .jk-list-hike-dialog .ux-form textarea { min-height: 94px; }
-.jk-other-hikes .jk-list-hike-dialog .ux-form button {
+:is(.jk-other-hikes, .jk-alps-records) .jk-list-hike-dialog .ux-form textarea { min-height: 94px; }
+:is(.jk-other-hikes, .jk-alps-records) .jk-list-hike-dialog .ux-form button {
   font-size: 14px;
   min-height: 38px;
 }
 @media (max-width: 520px) {
-  .jk-other-hikes .jk-list-hike-dialog > .jk-editor-window-bar > button { padding-inline: 6px !important; }
+  .jk-list-hike-dialog > [data-jk-editor-close] + .jk-editor-window-bar > button { padding-inline: 6px !important; }
 }
 .jk-list-hike-manager {
   display: flex;

@@ -6,7 +6,8 @@
  const hikeDialog=':is(dialog#details,dialog#detail.detail,dialog.jk-list-hike-dialog)';
  const summaryFields=':is(.ux-record-panel .ux-date-record > .ux-info,.jk-summary-section > .jk-detail-info-grid)';
  const recordLinks=':is(.ux-record-panel .ux-date-record > .ux-actions,.ux-date-record .jk-gps-map-actions,body:has(#gpx-payload) :is(#links,.jk-gps-map-actions)) > :is(a,button), .jk-other-record-return';
- const otherHikeEditor='.jk-other-hikes .jk-list-hike-dialog .ux-form';
+ const ownerRecordActions='.ux-record-panel > .ux-actions.jk-owner-actions';
+ const listHikeEditor=':is(.jk-other-hikes,.jk-alps-records) .jk-list-hike-dialog .ux-form';
  const otherMapText=':is(.other-map-intro h1,.other-map-intro p,.other-map-panel h2,.other-map-entries button,.other-map-entries button *,.other-map-tools > :is(a,button),.other-map-panel [role="status"],#other-map-search)';
  const alpsDelete=':is(.jk-alps-records,.jk-alps-linked-record) .ux-delete-tools';
  const readableElements=[
@@ -15,11 +16,12 @@
   '.ux-record-panel .ux-course-dates > :is(span,button)',
   hikeDialog+' :is(.dhead #dialogTitle,#detail-title,#close,header h2,.jk-list-hike-close)',
   hikeDialog+' > .jk-editor-window-bar > :is(span,button)',
-  otherHikeEditor+', '+otherHikeEditor+' *',
+  listHikeEditor+', '+listHikeEditor+' *',
   otherMapText,alpsDelete+', '+alpsDelete+' *',
   '.jk-other-hikes .jk-list-hike-dialog :is(.jk-other-map-visit > :is(h3,h4,a),.jk-gps-map-actions > :is(a,button),.jk-gps-large-head > :is(h2,button),.jk-gps-large-footer > button)',
   '.jk-summary-section > h3',
   recordLinks,
+  ownerRecordActions+' > button.ux-edit-btn',
   '#summit-filters > button',
   '#alps-records .jk-alps-title',
   '#article-view #back,#article-view > :is(#article-type,#article-list-links),#article-list-links a'
@@ -82,6 +84,12 @@
  html body :is(${recordLinks}):hover:not([aria-disabled="true"],:disabled){background:#173c50!important}
  html body :is(${recordLinks}):is([aria-disabled="true"],:disabled){border-color:#b9ab92!important;background:#f3eee3!important;color:#4b453a!important;cursor:default}
  html body :is(${recordLinks})[hidden]{display:none!important}
+ html body ${ownerRecordActions}{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px}
+ html body .jk-editor-window ${ownerRecordActions}{padding-inline-end:48px}
+ html body ${ownerRecordActions} > button.ux-edit-btn{
+  box-sizing:border-box;max-width:100%;min-height:40px;height:auto;padding:8px 12px;
+  font-size:16px;line-height:1.45;font-weight:700;white-space:normal;overflow-wrap:anywhere
+ }
  @media(max-width:580px){html body .ux-record-panel .ux-date-record > h4{scroll-margin-top:76px}}
  `;
  const controls='button,input[type="button"],input[type="submit"],a.button,a.btn,a.action,a.ux-edit-btn,a.jk-gallery-action,.jk-compact-menu> a,.jk-compact-menu>details>summary,.jk-nav-drop>a,.jk-all-panel a,.jk-management-grid>a,.jk-gps-map-actions>a,.jk-management-choices>a,.jk-home-card-stage .card,a[role="button"],a.jk-token-create,.quick-nav>a,.ux-context-links>a,.toolbar>a,.links>a';
