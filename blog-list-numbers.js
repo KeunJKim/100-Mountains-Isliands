@@ -5,6 +5,7 @@
  const linkedCourseTitles={'m-5':'가지산·문복산','m-58':'신불산·간월산'};
  const key=s=>String(s||'').normalize('NFKC').replace(/[\s·.,｜|★]/g,'').toLowerCase();
  const stem=s=>key(String(s||'').replace(/\([^)]*\)/g,''));
+ const withoutDateSuffix=title=>String(title||'').replace(/\s*(?:[·|｜]\s*|\s+)\(?\d{4}[.\/-]\s*\d{1,2}[.\/-]\s*\d{1,2}\.?\)?\s*$/u,'').trim();
  const api={
   ready:null,
   entries:()=>entries,
@@ -28,6 +29,7 @@
    return prefix+' '+String(title||'').replace(/^\s*\[\d{1,3}(?:[·,\s]+\d{1,3})*\]\s*/,'');
   },
   formatPost(post,refs){
+   if(post.category==='mountain'||post.category==='island')post={...post,title:withoutDateSuffix(post.title)};
    if(!refs.length)return post;
    const description=api.title(post.title,refs).replace(/^\[[^\]]+\]\s*/,'').replace(/^★\s*/,'');
    const name=linkedCourseTitles[refs[0].id]===post.place?post.place:refs.map(ref=>ref.name).join('·');
