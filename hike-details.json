@@ -1812,8 +1812,6 @@
       "hikeDate": "2023-03-11"
     },
     "93": {
-      "supplementExempt": true,
-      "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
       "referenceRoute": "능가사 → 흔들바위 → 유영봉 → 성주봉 → 생황봉 → 사자봉 → 두류봉 → 칠성봉 → 적취봉 → 탑재 → 능가사",
       "referenceRouteSource": "https://tour.goheung.go.kr/front/M0000018/region/view.do?tourId=TO000006",
       "referenceRouteSourceLabel": "고흥군 관광 코스 1"
