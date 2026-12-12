@@ -1,6 +1,11 @@
 {
   "version": 1,
   "entries": [
+    {"postId":"banyabong-jirisan-20220619","date":"2022-06-19","type":"main","url":"https://blog.naver.com/kunjkim/224513880367","checked":false},
+    {"postId":"bangjangsan-20220228","date":"2022-02-28","type":"main","url":"https://blog.naver.com/kunjkim/224513881420","checked":false},
+    {"postId":"bangtaesan-20230528","date":"2023-05-28","type":"main","url":"https://blog.naver.com/kunjkim/224513882996","checked":false},
+    {"postId":"baekdeoksan-20220917","date":"2022-09-17","type":"main","url":"https://blog.naver.com/kunjkim/224513883414","checked":false},
+    {"postId":"baegamsan-baegyangsa-20211106","date":"2021-11-06","type":"main","url":"https://blog.naver.com/kunjkim/224513883740","checked":false},
     {"postId":"manisan-ganghwa-20220604","date":"2022-06-04","type":"main","url":"https://blog.naver.com/kunjkim/224513672653","checked":true},
     {"postId":"maisan-jinan-20220409","date":"2022-04-09","type":"main","url":"https://blog.naver.com/kunjkim/224513673911","checked":true},
     {"postId":"cheonmasan-20230326","date":"2023-03-26","type":"main","url":"https://blog.naver.com/kunjkim/224513674778","checked":true},
