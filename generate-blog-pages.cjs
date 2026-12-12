@@ -83,6 +83,11 @@ function plainBody(post) {
   return sections.join('\n');
 }
 
+function headingText(post, title) {
+  if (!['mountain', 'island'].includes(post.category)) return escape(title);
+  return escape(title).replace(/\([^()]+\)/g, '<span class="jk-title-region">$&</span>');
+}
+
 function fallbackCards() {
   return posts.map(post => {
     const date = dateLabel(post);
@@ -91,7 +96,7 @@ function fallbackCards() {
     const image = src ? '<img src="' + escape(src) + '" alt="' + escape(post.title) + '" loading="lazy">' : '';
     const meta = [names[post.category], date].filter(Boolean).join(' · ');
     return '<article class="card">' + image + '<div class="body"><div class="meta">' + escape(meta) +
-      '</div><h3>' + link(fileName(post.id), title) + '</h3><p>' + escape(summary(post)) + '</p></div></article>';
+      '</div><h3><a href="' + fileName(post.id) + '">' + headingText(post, title) + '</a></h3><p>' + escape(summary(post)) + '</p></div></article>';
   }).join('\n');
 }
 
@@ -134,7 +139,7 @@ function articlePage(post) {
   page = replace(page, /<section id="article-view" class="reader hidden">/, '<section id="article-view" class="reader">');
   page = replace(page, /<button class="button" id="back">(.*?)<\/button>/,
     link('blog.html', '← 글 목록', 'button').replace('<a ', '<a id="back" '));
-  page = replace(page, /<h2 id="article-title"><\/h2>/, '<h2 id="article-title">' + escape(post.title) + '</h2>');
+  page = replace(page, /<h2 id="article-title"><\/h2>/, '<h2 id="article-title">' + headingText(post, post.title) + '</h2>');
   const detail = [post.place, post.certDate && 'BAC 인증일 ' + post.certDate, articleDate(post) && '산행일 ' + articleDate(post)].filter(Boolean).join(' · ');
   page = replace(page, /<p id="article-detail" class="muted"><\/p>/, '<p id="article-detail" class="muted">' + escape(detail) + '</p>');
   const photo = images.length ?

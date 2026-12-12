@@ -2,7 +2,15 @@
 (()=>{
  'use strict';
  let entries=[];
- const linkedCourseTitles={'m-5':'가지산·문복산','m-58':'신불산·간월산'};
+ const linkedCourseTitles={'m-5':['가지산·문복산','가지산·운문산'],'m-58':['신불산·간월산']};
+ function regionalName(name,region){
+  if(!region)return name;
+  const parts=name.match(/^(.+)\(([^()]+)\)$/);
+  if(!parts)return name+'('+region+')';
+  const qualifier=parts[2];
+  if(qualifier===region)return name;
+  return parts[1]+'('+region+' '+qualifier+')';
+ }
  const key=s=>String(s||'').normalize('NFKC').replace(/[\s·.,｜|★]/g,'').toLowerCase();
  const stem=s=>key(String(s||'').replace(/\([^)]*\)/g,''));
  const withoutDateSuffix=title=>String(title||'').replace(/\s*(?:[·|｜]\s*|\s+)\(?\d{4}[.\/-]\s*\d{1,2}[.\/-]\s*\d{1,2}\.?\)?\s*$/u,'').trim();
@@ -32,15 +40,23 @@
    if(post.category==='mountain'||post.category==='island')post={...post,title:withoutDateSuffix(post.title)};
    if(!refs.length)return post;
    const description=api.title(post.title,refs).replace(/^\[[^\]]+\]\s*/,'').replace(/^★\s*/,'');
-   const name=linkedCourseTitles[refs[0].id]===post.place?post.place:refs.map(ref=>ref.name).join('·');
    const isIsland=post.category==='island';
-   const namesWithPoints=refs.map(ref=>[ref.name,ref.certificationPoint].filter(Boolean).join(' · ')).join(' / ');
-   const displayName=isIsland?namesWithPoints:name;
-   if(isIsland&&!refs.some(ref=>ref.certificationPoint))return {...post,title:api.title(post.title||name,refs)};
-   const title=api.title(displayName,refs);
-   const body=description&&description!==name&&description!==displayName&&description!==post.body.split('\n')[0]
-    ?description+'\n\n'+post.body:post.body;
-   return {...post,title,body};
+   if(!isIsland&&post.category!=='mountain')return post;
+   if(isIsland&&refs.some(ref=>!ref.certificationPoint))return {...post,title:api.title(post.title||refs[0].name,refs)};
+   const routes=linkedCourseTitles[refs[0].id]||[];
+   const route=routes.find(name=>name===post.place||description===name||description.startsWith(name+'('));
+   const suffix=!isIsland&&description.includes(' · ')?description.slice(description.indexOf(' · ')):'';
+   function label(withRegion){
+    return refs.map(ref=>{
+     const name=route||ref.name;
+     const place=withRegion?regionalName(name,ref.region):name;
+     return isIsland?place+' · '+ref.certificationPoint:place;
+    }).join(isIsland?' / ':'·')+suffix;
+   }
+   const displayName=label(true);
+   const knownTitles=[displayName,label(false),refs.map(ref=>ref.name).join('·'),post.body.split('\n')[0]];
+   const body=description&&!knownTitles.includes(description)?description+'\n\n'+post.body:post.body;
+   return {...post,title:api.title(displayName,refs),body};
   },
   compare(a,b){
    const [firstA]=api.resolve(a),[firstB]=api.resolve(b);
@@ -68,7 +84,7 @@
   entries=Object.entries(data.items||{}).flatMap(([id,item])=>{
    const m=id.match(/^([mi])-(\d+)$/);if(!m)return [];
    const no=Number(m[2]),isIsland=m[1]==='i';
-   return [{id,no,name:item.name,kind:isIsland?'island':'mountain',certificationPoint:isIsland?points.get(no):undefined,url:(isIsland?'islands.html?island=':'mountains.html?mountain=')+no}];
+   return [{id,no,name:item.name,region:item.region,kind:isIsland?'island':'mountain',certificationPoint:isIsland?points.get(no):undefined,url:(isIsland?'islands.html?island=':'mountains.html?mountain=')+no}];
   });return entries;
  });
  window.JKBlogListNumbers=api;
