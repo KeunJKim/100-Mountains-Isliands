@@ -1817,6 +1817,17 @@
       "referenceRoute": "능가사 → 흔들바위 → 유영봉 → 성주봉 → 생황봉 → 사자봉 → 두류봉 → 칠성봉 → 적취봉 → 탑재 → 능가사",
       "referenceRouteSource": "https://tour.goheung.go.kr/front/M0000018/region/view.do?tourId=TO000006",
       "referenceRouteSourceLabel": "고흥군 관광 코스 1"
+    },
+    "94": {
+      "updatedAt": "2026-12-12T09:06:10.153Z",
+      "visitsByDate": {
+        "2023-06-05": {
+          "route": "성판악 주차장(성판악 탐방안내소) -> 속밭대피소 -> 진달래대피소 -> 한라산정상 -> 진달래대피소 -> 사라오름 -> 원점복귀",
+          "start": "성판악 탐방안내소",
+          "parking": "성판악 주차장",
+          "difficulty": "어려움"
+        }
+      }
     }
   },
   "islands": {
