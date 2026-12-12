@@ -2084,6 +2084,22 @@
       "difficulty": "보통",
       "hikeDate": "2026-08-04"
     },
+    "7": {
+      "updatedAt": "2026-12-12T11:51:33.403Z",
+      "visitsByDate": {
+        "2025-12-28": {
+          "route": "섬사랑펜션 -> 덕적도 비조봉정상",
+          "start": "덕적도 섬사랑펜션",
+          "parking": "배",
+          "difficulty": "쉬움"
+        }
+      },
+      "route": "섬사랑펜션 -> 덕적도 비조봉정상",
+      "start": "덕적도 섬사랑펜션",
+      "parking": "배",
+      "difficulty": "쉬움",
+      "hikeDate": "2025-12-28"
+    },
     "8": {
       "supplementExempt": true,
       "supplementExemptReason": "도로 옆 서해 최북단 백령도비에서 바로 인증하는 장소입니다. GPS 이동 기록이 없어 기록보충 목록에서 제외합니다."
