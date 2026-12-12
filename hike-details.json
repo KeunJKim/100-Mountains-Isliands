@@ -782,14 +782,16 @@
           "route": "지리산국립공원 성삼재주차장(구례) -> 노고단대피소 -> 노고단고개 -> 노고단정상 -> 노고단고개 -> 돼지령 -> 임걸령재 -> 노루목 -> 반야봉삼거리 -> 반야봉 정상 -> 성삼재주차장 복귀",
           "start": "지리산국립공원 성삼재주차장(구례)",
           "parking": "지리산국립공원 성삼재주차장(구례)",
-          "difficulty": "보통"
+          "difficulty": "보통",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-banyabong-jirisan-20220619"
         }
       },
       "route": "지리산국립공원 성삼재주차장(구례) -> 노고단대피소 -> 노고단고개 -> 노고단정상 -> 노고단고개 -> 돼지령 -> 임걸령재 -> 노루목 -> 반야봉삼거리 -> 반야봉 정상 -> 성삼재주차장 복귀",
       "start": "지리산국립공원 성삼재주차장(구례)",
       "parking": "지리산국립공원 성삼재주차장(구례)",
       "difficulty": "보통",
-      "hikeDate": "2022-06-19"
+      "hikeDate": "2022-06-19",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-banyabong-jirisan-20220619"
     },
     "42": {
       "updatedAt": "2026-12-06T11:29:12.748Z",
@@ -798,14 +800,16 @@
           "route": "고창군 신림면 신평리 산2-6(입전길190) -> 임도 -> 연자봉 -> 봉수대봉 -> 방장산 -> 원점복귀",
           "start": "(입전길190)",
           "parking": "고창군 신림면 신평리 산2-6(입전길190)(협소함)",
-          "difficulty": "보통"
+          "difficulty": "보통",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-bangjangsan-20220228"
         }
       },
       "route": "고창군 신림면 신평리 산2-6(입전길190) -> 임도 -> 연자봉 -> 봉수대봉 -> 방장산 -> 원점복귀",
       "start": "(입전길190)",
       "parking": "고창군 신림면 신평리 산2-6(입전길190)(협소함)",
       "difficulty": "보통",
-      "hikeDate": "2022-02-28"
+      "hikeDate": "2022-02-28",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-bangjangsan-20220228"
     },
     "43": {
       "updatedAt": "2026-12-06T11:52:43.666Z",
@@ -815,7 +819,8 @@
           "start": "개인약수 주차장",
           "parking": "개인약수 주차장",
           "difficulty": "보통",
-          "notes": "방태산 자연휴양림길이 보수로인한 통제로 이길을 택했다"
+          "notes": "방태산 자연휴양림길이 보수로인한 통제로 이길을 택했다",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-bangtaesan-20230528"
         }
       },
       "route": "개인약수주차장(강원 인제군 상남면 미산리 3-5) -> 개인약수에서 왼쪽 -> 능선 -> 방태산 정상 -> 중간에서개인약수가는길 -> 개인약수 -> 주차장",
@@ -823,7 +828,8 @@
       "parking": "개인약수 주차장",
       "difficulty": "보통",
       "notes": "방태산 자연휴양림길이 보수로인한 통제로 이길을 택했다",
-      "hikeDate": "2023-05-28"
+      "hikeDate": "2023-05-28",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-bangtaesan-20230528"
     },
     "44": {
       "updatedAt": "2026-12-09T12:21:54.366Z",
@@ -833,7 +839,8 @@
           "start": "평창군 방림면 비네소골길 115-4 부근(원 들머리 : 운교리 마을회관)",
           "parking": "평창군 방림면 비네소골길 115-4 부근 (원 들머리 : 운교리 마을회관)",
           "difficulty": "보통",
-          "notes": "산행시 들머리 찾기가 쉽지않았음.\n방문 당시에는 비네소골길 115-6번지에 주차하고 했는데 지금은 안되는가봄.\n들머리를 운교리마을회관 으로 하면 편도 1.2Km 정도 운동을 더하면 좋을듯함."
+          "notes": "산행시 들머리 찾기가 쉽지않았음.\n방문 당시에는 비네소골길 115-6번지에 주차하고 했는데 지금은 안되는가봄.\n들머리를 운교리마을회관 으로 하면 편도 1.2Km 정도 운동을 더하면 좋을듯함.",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-baekdeoksan-20220917"
         }
       },
       "route": "평창군 방림면 비네소골길 115-4 -> 등산로 -> 임도 -> 등신로 -> 백덕산정상 -> 헬기장 -> 사재산 -> 원점복귀",
@@ -841,7 +848,8 @@
       "parking": "평창군 방림면 비네소골길 115-4 부근 (원 들머리 : 운교리 마을회관)",
       "difficulty": "보통",
       "notes": "산행시 들머리 찾기가 쉽지않았음.\n방문 당시에는 비네소골길 115-6번지에 주차하고 했는데 지금은 안되는가봄.\n들머리를 운교리마을회관 으로 하면 편도 1.2Km 정도 운동을 더하면 좋을듯함.",
-      "hikeDate": "2022-09-17"
+      "hikeDate": "2022-09-17",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-baekdeoksan-20220917"
     },
     "45": {
       "updatedAt": "2026-12-09T12:37:41.755Z",
@@ -849,13 +857,15 @@
         "2021-11-06": {
           "route": "내장산국립공원 가인주차장 -> 백양사 -> 약사암 -> 백학봉 -> 능선삼거리 -> 도집봉 -> 백암산(상왕봉)정상 -> 사자봉 -> 백양사 -> 가인주차장복귀",
           "start": "내장산국립공원 가인주차장(내장산국립공원 백양탐방지원센터)",
-          "parking": "내장산국립공원 가인주차장"
+          "parking": "내장산국립공원 가인주차장",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-baegamsan-baegyangsa-20211106"
         }
       },
       "route": "내장산국립공원 가인주차장 -> 백양사 -> 약사암 -> 백학봉 -> 능선삼거리 -> 도집봉 -> 백암산(상왕봉)정상 -> 사자봉 -> 백양사 -> 가인주차장복귀",
       "start": "내장산국립공원 가인주차장(내장산국립공원 백양탐방지원센터)",
       "parking": "내장산국립공원 가인주차장",
-      "hikeDate": "2021-11-06"
+      "hikeDate": "2021-11-06",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-baegamsan-baegyangsa-20211106"
     },
     "46": {
       "hikeDate": "2022-03-12",
