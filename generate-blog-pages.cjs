@@ -19,7 +19,8 @@ const fileName = id => 'post-' + id + '.html';
 const generated = '<!-- Generated from blog-posts.json -->';
 const articleDate = post => post.hikeDate || post.certDate || '';
 const dateLabel = post => articleDate(post).replaceAll('-', '.');
-const articleTitle = post => [post.title, dateLabel(post), '산행기'].filter(Boolean).join(' · ');
+const titleDate = post => ['mountain', 'island'].includes(post.category) ? '' : dateLabel(post);
+const articleTitle = post => [post.title, titleDate(post), '산행기'].filter(Boolean).join(' · ');
 const dateValue = date => /^\d{4}-\d{2}-\d{2}/.test(date || '') && Number.isFinite(Date.parse(date)) ? date : '';
 const latestUpdate = post => dateValue(post.updatedAt) || dateValue(post.createdAt);
 
@@ -85,7 +86,7 @@ function plainBody(post) {
 function fallbackCards() {
   return posts.map(post => {
     const date = dateLabel(post);
-    const title = [post.title, date].filter(Boolean).join(' · ');
+    const title = [post.title, titleDate(post)].filter(Boolean).join(' · ');
     const src = httpsUrl(post.photos?.[0]);
     const image = src ? '<img src="' + escape(src) + '" alt="' + escape(post.title) + '" loading="lazy">' : '';
     const meta = [names[post.category], date].filter(Boolean).join(' · ');
