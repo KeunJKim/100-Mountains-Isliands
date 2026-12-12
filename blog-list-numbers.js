@@ -31,8 +31,12 @@
    if(!refs.length)return post;
    const description=api.title(post.title,refs).replace(/^\[[^\]]+\]\s*/,'').replace(/^★\s*/,'');
    const name=linkedCourseTitles[refs[0].id]===post.place?post.place:refs.map(ref=>ref.name).join('·');
-   const title=api.title(name,refs);
-   const body=description&&description!==name&&description!==post.body.split('\n')[0]
+   const isIsland=post.category==='island';
+   const namesWithPoints=refs.map(ref=>[ref.name,ref.certificationPoint].filter(Boolean).join(' · ')).join(' / ');
+   const displayName=isIsland?namesWithPoints:name;
+   if(isIsland&&!refs.some(ref=>ref.certificationPoint))return {...post,title:api.title(post.title||name,refs)};
+   const title=api.title(displayName,refs);
+   const body=description&&description!==name&&description!==displayName&&description!==post.body.split('\n')[0]
     ?description+'\n\n'+post.body:post.body;
    return {...post,title,body};
   },
@@ -52,10 +56,17 @@
    target.hidden=!target.childNodes.length;
   }
  };
- api.ready=fetch('destination-guides.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('목록 번호 자료를 불러오지 못했습니다.');return r.json();}).then(data=>{
+ const load=async file=>{
+  const response=await fetch(file,{cache:'no-cache'});
+  if(!response.ok)throw Error('목록 자료를 불러오지 못했습니다. '+file);
+  return response.json();
+ };
+ const islandPoints=load('island-elevation-sources.json').then(data=>new Map(data.records.map(row=>[row.no,row.certificationPoint]))).catch(()=>new Map());
+ api.ready=Promise.all([load('destination-guides.json'),islandPoints]).then(([data,points])=>{
   entries=Object.entries(data.items||{}).flatMap(([id,item])=>{
    const m=id.match(/^([mi])-(\d+)$/);if(!m)return [];
-   return [{id,no:Number(m[2]),name:item.name,kind:m[1]==='i'?'island':'mountain',url:(m[1]==='i'?'islands.html?island=':'mountains.html?mountain=')+Number(m[2])}];
+   const no=Number(m[2]),isIsland=m[1]==='i';
+   return [{id,no,name:item.name,kind:isIsland?'island':'mountain',certificationPoint:isIsland?points.get(no):undefined,url:(isIsland?'islands.html?island=':'mountains.html?mountain=')+no}];
   });return entries;
  });
  window.JKBlogListNumbers=api;

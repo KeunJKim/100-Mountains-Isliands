@@ -126,7 +126,7 @@ function draw(){
  for(const x of found){
   const card=label('button','', 'ux-island-card');card.type='button';card.dataset.no=x.no;card.setAttribute('aria-label',x.island+' 상세 산행 기록 보기');
   card.append(label('span',String(x.no).padStart(3,'0'),'ux-id'));
-  const head=label('span','','jk-place-heading');head.append(label('strong',x.island));const meta=label('span','','jk-place-meta');meta.append(label('span','인증일 '+x.visit.replaceAll('-','.')),document.createTextNode(' · '+islandElevation(x)+' · '+x.bac+' · '));const visits=label('span','산행기록 1회');visits.dataset.hikeCount='';meta.append(visits);head.append(meta);card.append(head,label('small',x.region+' · '+x.peak,'jk-list-region'));
+  const head=label('span','','jk-place-heading');head.append(label('strong',x.island+' · '+x.peak));const meta=label('span','','jk-place-meta');meta.append(label('span','인증일 '+x.visit.replaceAll('-','.')),document.createTextNode(' · '+islandElevation(x)+' · '+x.bac+' · '));const visits=label('span','산행기록 1회');visits.dataset.hikeCount='';meta.append(visits);head.append(meta);card.append(head,label('small',x.region,'jk-list-region'));
   const extra=[x.distance?'거리 '+x.distance+'km':'',x.duration?'소요 '+x.duration:''].filter(Boolean);if(extra.length)card.append(label('p',extra.join(' · '),'jk-list-extra'));if(x.route)card.append(label('p',x.route,'jk-list-extra'));cards.append(card);
  }
  window.JKIslandTransport?.annotate(cards);
@@ -134,7 +134,7 @@ function draw(){
 }
 function addInfo(dl,key,val){if(val===null||val===undefined||val==='')return;const cell=label('div','','island-detail-cell');cell.append(label('dt',key),label('dd',String(val)));dl.append(cell)}
 function openIsland(x){
- $('detail-title').textContent=x.island+' · 산행 상세';const dl=$('detail-list');dl.replaceChildren();
+ $('detail-title').textContent=x.island+' · '+x.peak;const dl=$('detail-list');dl.replaceChildren();
  [['번호',x.no],['지역',x.region],['BAC 인증지',x.peak],['인증지 높이',islandElevation(x)],['BAC 인증일',x.visit],['방문 상태',x.status],['BAC 인증',x.bac],['기존 산행 코스',x.route],['기존 거리',x.distance?x.distance+'km':''],['기존 소요시간',x.duration],['기존 메모',x.memo]].forEach(([k,v])=>addInfo(dl,k,v));
  if(!$('detail').open)$('detail').showModal();if(window.HikeRecords)window.HikeRecords.show('islands',x,$('detail'));
  window.JKIslandTransport?.show(x,$('detail'));

@@ -51,7 +51,9 @@ html body .entries .entry>span{min-width:0;flex:1}
 html body .entries .entry strong{display:flex;align-items:baseline;gap:8px;font-size:16px;line-height:22px;white-space:nowrap}
 html body .entries .entry .cert-on{display:inline;font-size:12.5px;line-height:19px;font-weight:700;color:#865125!important;margin:0;white-space:nowrap}
 html body .entries .entry small{display:flex;align-items:baseline;gap:10px;font-size:12.5px;line-height:19px;margin-top:5px;white-space:nowrap}
-html body .map-row-name{flex:none}
+html body .entries .entry{height:auto;min-height:74px}
+html body .entries .entry strong{display:block;white-space:normal;overflow-wrap:anywhere}
+html body .entries .entry small{flex-wrap:wrap;row-gap:1px}
 html body .map-row-location{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;font-weight:600;color:#62533e}
 html body .entries .entry em{font-size:11px}
 html body .entries .entry{column-gap:7px}
@@ -78,8 +80,15 @@ const rows=[...document.querySelectorAll('.entry')],search=document.getElementBy
 const values=[...new Set(data.map(x=>x.region))].sort((a,b)=>a.localeCompare(b,'ko'));for(const v of values){const opt=document.createElement('option');opt.value=v;opt.textContent=v;region.append(opt)}
 function apply(){let count=0;const q=search.value.trim().toLocaleLowerCase('ko'),r=region.value;rows.forEach((row,i)=>{const d=data[i],okay=(!q||(window.JKDestinationSearch?window.JKDestinationSearch.matches(d,q,'island'):[d.name,d.region,d.locationLabel,d.detail,d.date].join(' ').toLocaleLowerCase('ko').includes(q)))&&(!r||d.region===r);row.hidden=!okay;if(okay)count++});empty.style.display=count?'none':'block'}
 search.addEventListener('input',apply);region.addEventListener('change',apply);
-function selectItem(i){const d=data[i];const recordLink=document.getElementById('map-record-link');recordLink.href='islands.html?island='+encodeURIComponent(d.no);recordLink.textContent=d.name+' 산행 기록 보기 →';rows.forEach((row,j)=>row.setAttribute('aria-pressed',String(j===i)));document.getElementById('selected').textContent=d.name;document.getElementById('info').textContent=(d.locationLabel||d.region)+' · '+d.detail+' · 인증일: '+(d.date||'미입력');}
-rows.forEach((row,i)=>row.addEventListener('click',()=>selectItem(i)));
+function selectItem(i){const d=data[i];const recordLink=document.getElementById('map-record-link');recordLink.href='islands.html?island='+encodeURIComponent(d.no);recordLink.textContent=d.name+' 산행 기록 보기 →';rows.forEach((row,j)=>row.setAttribute('aria-pressed',String(j===i)));document.getElementById('selected').textContent=d.name+' · '+certificationName(d);document.getElementById('info').textContent=(d.locationLabel||d.region)+' · '+d.elevationLabel+' · 인증일: '+(d.date||'미입력');}
+const certificationName=d=>d.detail.split(' · ').slice(1).join(' · ');
+rows.forEach((row,i)=>{
+ const title=row.querySelector('.map-row-name');
+ const location=row.querySelector('.map-row-location');
+ title.textContent+=' · '+certificationName(data[i]);
+ row.querySelector('.map-row-meta').prepend(location);
+ row.addEventListener('click',()=>selectItem(i));
+});
 </script><script src="gps-map-actions.js?v=20261210-map-location"></script>
 <script src="site-extras.js?v=20261211-bac-points"></script>
 <script src="site-nav.js?v=20261204-common"></script>
