@@ -903,11 +903,11 @@
     },
     "100": {
       "2021-11-28": {
-        "distanceKm": 0,
-        "duration": "0시간 0분 0초",
+        "distanceKm": 6.38,
+        "duration": "3시간 48분 10초",
         "route": "GPS 이동 경로 참조 · 세부 지명 미확인",
         "start": "GPS 출발점 (36.1234, 127.9898)",
-        "source": "https://www.ramblr.com/web/mymap/trip/761717/3612450"
+        "source": "https://www.ramblr.com/web/mymap/trip/761717/3612447"
       }
     }
   },
