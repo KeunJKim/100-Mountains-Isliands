@@ -146,7 +146,7 @@
    // Inline children also need their parent's line-box metrics reduced.
    if(node.matches('img,svg,canvas,iframe,br,hr,source,video,audio,path,polyline,polygon,circle,rect'))continue;
    if(node.matches(readableElements))continue;
-   if(node.matches('#article-title,#article-detail')||node.closest('.jk-hiking-journal,.jk-journal-hero')||blogEditor(node))continue;
+   if(node.matches('#article-title,#article-detail,.jk-title-region')||node.closest('.jk-hiking-journal,.jk-journal-hero')||blogEditor(node))continue;
    const c=getComputedStyle(node),size=px(c.fontSize),line=px(c.lineHeight);
    if(!size)continue;
    measurements.push([node,size,line]);
