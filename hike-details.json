@@ -1885,6 +1885,22 @@
       "parking": "함백산 등산로 주차장",
       "difficulty": "보통",
       "hikeDate": "2023-08-08"
+    },
+    "96": {
+      "updatedAt": "2026-12-12T10:32:41.265Z",
+      "visitsByDate": {
+        "2023-03-23": {
+          "route": "화악산 차도끝 -> 화악산(중봉)정산 ->",
+          "start": "화악산 차도끝",
+          "parking": "화악산 차도끝에 주차",
+          "difficulty": "보통"
+        }
+      },
+      "route": "화악산 차도끝 -> 화악산(중봉)정산 ->",
+      "start": "화악산 차도끝",
+      "parking": "화악산 차도끝에 주차",
+      "difficulty": "보통",
+      "hikeDate": "2023-03-23"
     }
   },
   "islands": {
