@@ -17,8 +17,8 @@
   const site = new URL('.', location.href);
   const photoFilename = /^[a-z0-9_.-]+\.(?:jpe?g|png|webp|avif)$/i;
 
-  async function read(name) {
-    const response = await fetch(new URL(name, site));
+  async function read(name, options) {
+    const response = await fetch(new URL(name, site), options);
     if (!response.ok) throw new Error(name);
     return response.json();
   }
@@ -36,8 +36,10 @@
     try {
       const url = new URL(src, site);
       const path = url.pathname;
-      if (url.origin !== site.origin || !photoFilename.test(path.split('/').pop())) return null;
-      if (![new URL('photos/', site).pathname, new URL('blog-images/', site).pathname].some(directory => path.startsWith(directory))) return null;
+      if (!photoFilename.test(path.split('/').pop())) return null;
+      const sitePhoto = url.origin === site.origin && ['photos/', 'blog-images/'].some(directory => path.startsWith(new URL(directory, site).pathname));
+      const galleryPhoto = url.origin === 'https://raw.githubusercontent.com' && path.startsWith('/KeunJKim/100-Mountains-Isliands/main/.github/gallery-media/');
+      if (!sitePhoto && !galleryPhoto) return null;
       return url;
     } catch {
       return null;
@@ -139,7 +141,7 @@
   async function show() {
     if (!/^[a-z0-9-]+$/i.test(postId || '') || !photoFilename.test(filename || '')) throw new Error('invalid selection');
 
-    const publication = read('blog-publications.json').then(data => {
+    const publication = read('blog-publications.json', { cache: 'no-cache' }).then(data => {
       const records = data.entries.filter(item => item.postId === postId && /^\d+$/.test(naverLogNo(item.url)));
       return records.find(item => naverLogNo(item.url) === entry) || records.find(item => item.type === 'main') || records[0];
     }).catch(() => undefined);
