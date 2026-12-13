@@ -1,6 +1,9 @@
 {
   "version": 1,
   "entries": [
+    {"postId":"gureopdo-20260803","date":"2026-08-03","type":"main","url":"https://blog.naver.com/kunjkim/224514423871","checked":true},
+    {"postId":"mungapdo-20251229","date":"2025-12-29","type":"main","url":"https://blog.naver.com/kunjkim/224514424389","checked":true},
+    {"postId":"baegado-20260804","date":"2026-08-04","type":"main","url":"https://blog.naver.com/kunjkim/224514424724","checked":true},
     {"postId":"baegunsan-gwangyang-20220312","date":"2022-03-12","type":"main","url":"https://blog.naver.com/kunjkim/224514380051","checked":true},
     {"postId":"baegunsan-donggang-20220402","date":"2022-04-02","type":"main","url":"https://blog.naver.com/kunjkim/224514381804","checked":true},
     {"postId":"baegunsan-donggang-20230814","date":"2023-08-14","type":"main","url":"https://blog.naver.com/kunjkim/224514382424","checked":true},
