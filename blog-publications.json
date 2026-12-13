@@ -1,6 +1,9 @@
 {
   "version": 1,
   "entries": [
+    {"postId":"baegunsan-gwangyang-20220312","date":"2022-03-12","type":"main","url":"https://blog.naver.com/kunjkim/224514380051","checked":true},
+    {"postId":"baegunsan-donggang-20220402","date":"2022-04-02","type":"main","url":"https://blog.naver.com/kunjkim/224514381804","checked":true},
+    {"postId":"baegunsan-donggang-20230814","date":"2023-08-14","type":"main","url":"https://blog.naver.com/kunjkim/224514382424","checked":true},
     {"postId":"banyabong-jirisan-20220619","date":"2022-06-19","type":"main","url":"https://blog.naver.com/kunjkim/224513880367","checked":true},
     {"postId":"bangjangsan-20220228","date":"2022-02-28","type":"main","url":"https://blog.naver.com/kunjkim/224513881420","checked":true},
     {"postId":"bangtaesan-20230528","date":"2023-05-28","type":"main","url":"https://blog.naver.com/kunjkim/224513882996","checked":true},
