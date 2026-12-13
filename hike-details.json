@@ -879,7 +879,7 @@
       "difficulty": "보통",
       "weather": "초봄",
       "notes": "산행하기 좋은 시간에~~",
-      "blogUrl": "",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-baegunsan-gwangyang-20220312",
       "updatedAt": "2026-12-09T12:44:00.546Z",
       "introduction": "낙엽 깔린 산길과 옅은 안개 속 이정표가 봄 분위기를 더합니다.",
       "visitsByDate": {
@@ -894,7 +894,7 @@
           "difficulty": "보통",
           "weather": "초봄",
           "notes": "산행하기 좋은 시간에~~",
-          "blogUrl": ""
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-baegunsan-gwangyang-20220312"
         }
       }
     },
@@ -905,20 +905,23 @@
           "route": "백룡동굴주차장 -> 왼쪽으로등산 -> 백운산 정상 -> 왼쪽 동강쪽 하산 -> 원점복귀",
           "start": "백룡동굴 주차장",
           "parking": "백룡동굴 주차장",
-          "difficulty": "보통"
+          "difficulty": "보통",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-baegunsan-donggang-20220402"
         },
         "2023-08-14": {
           "route": "백룡동굴주차장 -> 왼쪽으로 등산 -> 백운산 정상 -> 원점복귀",
           "start": "백룡동굴 주차장",
           "parking": "백룡동굴 주차장",
-          "difficulty": "보통"
+          "difficulty": "보통",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-baegunsan-donggang-20230814"
         }
       },
       "route": "백룡동굴주차장 -> 왼쪽으로 등산 -> 백운산 정상 -> 원점복귀",
       "start": "백룡동굴 주차장",
       "parking": "백룡동굴 주차장",
       "difficulty": "보통",
-      "hikeDate": "2023-08-14"
+      "hikeDate": "2023-08-14",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-baegunsan-donggang-20230814"
     },
     "48": {
       "updatedAt": "2026-12-10T05:20:39.742Z",
