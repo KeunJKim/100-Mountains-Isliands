@@ -2070,7 +2070,8 @@
         "2026-08-03": {
           "route": "숙소 트럭이용 목기미해변 -> 사구 -> 코끼리바위 -> 덕물산 -> 코끼리바위 -> 사구 -> 목기미해변복귀 숙소 트럭이용",
           "start": "목기미해변",
-          "difficulty": "보통"
+          "difficulty": "보통",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-gureopdo-20260803"
         },
         "2026-08-04": {
           "route": "굴업도해변 -> 개머리언덕 -> 낭개머리 -> 굴업도해변",
@@ -2081,7 +2082,8 @@
       "route": "숙소 트럭이용 목기미해변 -> 사구 -> 코끼리바위 -> 덕물산 -> 코끼리바위 -> 사구 -> 목기미해변복귀 숙소 트럭이용",
       "start": "목기미해변",
       "difficulty": "보통",
-      "hikeDate": "2026-08-03"
+      "hikeDate": "2026-08-03",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-gureopdo-20260803"
     },
     "5": {
       "updatedAt": "2026-12-12T11:35:03.520Z",
@@ -2090,14 +2092,16 @@
           "route": "해오름펜션 -> 바다향기민박 -> 화류산 -> 문갑도 깃대봉정상 -> 오른쪽으로 하산 -> 해오름민박 복귀",
           "start": "해오름펜션",
           "parking": "배",
-          "difficulty": "보통"
+          "difficulty": "보통",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-mungapdo-20251229"
         }
       },
       "route": "해오름펜션 -> 바다향기민박 -> 화류산 -> 문갑도 깃대봉정상 -> 오른쪽으로 하산 -> 해오름민박 복귀",
       "start": "해오름펜션",
       "parking": "배",
       "difficulty": "보통",
-      "hikeDate": "2025-12-29"
+      "hikeDate": "2025-12-29",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-mungapdo-20251229"
     },
     "6": {
       "updatedAt": "2026-12-12T11:45:50.581Z",
@@ -2106,14 +2110,16 @@
           "route": "해변민박 -> 차도-> 백아리 310번지(민박집 차로이동) -> 남봉정상 -> 차도(걸어서) -> 원점복귀",
           "start": "백아리 310번지",
           "parking": "배",
-          "difficulty": "보통"
+          "difficulty": "보통",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-baegado-20260804"
         }
       },
       "route": "해변민박 -> 차도-> 백아리 310번지(민박집 차로이동) -> 남봉정상 -> 차도(걸어서) -> 원점복귀",
       "start": "백아리 310번지",
       "parking": "배",
       "difficulty": "보통",
-      "hikeDate": "2026-08-04"
+      "hikeDate": "2026-08-04",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-baegado-20260804"
     },
     "7": {
       "updatedAt": "2026-12-12T11:51:33.403Z",
