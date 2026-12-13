@@ -105,7 +105,8 @@
           "route": "석남터널 밀양방향 -> 중봉 -> 가지산 정상 -> 원점복귀",
           "start": "석남터널 밀양방향",
           "parking": "석남터널 밀양방향",
-          "difficulty": "보통"
+          "difficulty": "보통",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-gajisan-20260225"
         },
         "2025-07-26": {
           "route": "석남터널 밀양방향 -> 중봉 -> 가지산정상 -> 원점복귀",
@@ -2128,14 +2129,16 @@
           "route": "섬사랑펜션 -> 덕적도 비조봉정상",
           "start": "덕적도 섬사랑펜션",
           "parking": "배",
-          "difficulty": "쉬움"
+          "difficulty": "쉬움",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-deokjeokdo-20251228"
         }
       },
       "route": "섬사랑펜션 -> 덕적도 비조봉정상",
       "start": "덕적도 섬사랑펜션",
       "parking": "배",
       "difficulty": "쉬움",
-      "hikeDate": "2025-12-28"
+      "hikeDate": "2025-12-28",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-deokjeokdo-20251228"
     },
     "8": {
       "supplementExempt": true,
