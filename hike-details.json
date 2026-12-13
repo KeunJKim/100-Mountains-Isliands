@@ -2237,21 +2237,36 @@
     },
     "15": {
       "hikeDate": "2025-08-16",
-      "route": "",
+      "route": "자월항 -> 스마일펜션 -> 국사봉정상 -> 안목섬 -> 자월동로 -> 자월항복귀",
       "distanceKm": "",
       "duration": "",
       "summitElevationM": "",
       "elevationGainM": "",
-      "start": "",
-      "parking": "",
-      "difficulty": "",
+      "start": "자월항",
+      "parking": "배",
+      "difficulty": "보통",
       "weather": "",
-      "notes": "",
+      "notes": "당일 산행",
       "blogUrl": "",
-      "updatedAt": "2026-11-15T06:27:59.457Z",
+      "updatedAt": "2026-12-13T04:12:10.096Z",
       "hiddenVisitDates": [
         "2024-08-16"
-      ]
+      ],
+      "visitsByDate": {
+        "2025-08-16": {
+          "route": "자월항 -> 스마일펜션 -> 국사봉정상 -> 안목섬 -> 자월동로 -> 자월항복귀",
+          "distanceKm": "",
+          "duration": "",
+          "summitElevationM": "",
+          "elevationGainM": "",
+          "start": "자월항",
+          "parking": "배",
+          "difficulty": "보통",
+          "weather": "",
+          "notes": "당일 산행",
+          "blogUrl": ""
+        }
+      }
     },
     "54": {
       "supplementExempt": true,
