@@ -1,6 +1,9 @@
 {
   "version": 1,
   "entries": [
+    {"postId":"deokjeokdo-20251228","date":"2025-12-28","type":"main","url":"https://blog.naver.com/kunjkim/224514692771","checked":true},
+    {"postId":"gajisan-20260225","date":"2026-02-25","type":"main","url":"https://blog.naver.com/kunjkim/224514693853","checked":true},
+    {"postId":"gajisan-20260225","date":"2026-02-25","type":"alps","url":"https://blog.naver.com/kunjkim/224514694949","checked":true},
     {"postId":"gureopdo-20260803","date":"2026-08-03","type":"main","url":"https://blog.naver.com/kunjkim/224514423871","checked":true},
     {"postId":"mungapdo-20251229","date":"2025-12-29","type":"main","url":"https://blog.naver.com/kunjkim/224514424389","checked":true},
     {"postId":"baegado-20260804","date":"2026-08-04","type":"main","url":"https://blog.naver.com/kunjkim/224514424724","checked":true},
