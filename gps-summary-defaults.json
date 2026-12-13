@@ -993,11 +993,11 @@
     },
     "10": {
       "2023-10-09": {
-        "distanceKm": 0,
-        "duration": "0시간 0분 0초",
+        "distanceKm": 2.68,
+        "duration": "1시간 23분 59초",
         "route": "GPS 이동 경로 참조 · 세부 지명 미확인",
-        "start": "GPS 출발점 (37.5327, 126.3583)",
-        "source": "https://www.ramblr.com/web/mymap/trip/761717/6120407"
+        "start": "GPS 출발점 (37.5320, 126.3609)",
+        "source": "tranggle-records.html?album=i-10&date=2023-10-09"
       }
     },
     "11": {
