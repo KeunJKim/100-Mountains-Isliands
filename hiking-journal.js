@@ -39,6 +39,8 @@
  .jk-journal-guide-routes td:nth-child(2){text-wrap:balance;word-break:keep-all}
  .jk-journal-guide-routes .jk-journal-route-step{display:inline-block;max-width:100%;vertical-align:baseline}
  .jk-journal-guide-status th:first-child{width:18%}
+ #article-transport h3{margin:18px 0 8px;color:#344c40}
+ #article-transport .jk-journal-guide-status th:first-child{width:26%}
  .jk-journal-guide-line{display:block}
  @media(max-width:650px){.jk-journal-guide{display:table!important}.jk-journal-guide-status th:first-child{width:25%}.jk-journal-guide tbody{display:table-row-group!important}.jk-journal-guide tr{display:table-row!important}}
  .jk-journal-overview-divider{margin:6px 0 8px;border:0;border-top:1px solid #d3ded3}
@@ -144,7 +146,8 @@
  }
  function appendGuideTable(body,block,section,labels){
   const isCourse=section==='다른 등산 코스';
-  const headers=isCourse?['코스','주요 경로','거리·시간','공식 안내']:['구분','확인 내용'];
+  const headers=isCourse?['코스','주요 경로','거리·시간','공식 안내']:
+   section==='교통·배편'?['항목','안내']:['구분','확인 내용'];
   const rows=block.split('\n').map(line=>line.split(' | '));
   if(rows.some(row=>row.length!==headers.length||row.some(value=>!value.trim())))return false;
   const wrap=document.createElement('div');wrap.className='jk-journal-guide-wrap';
@@ -176,7 +179,21 @@
   }
   wrap.append(table);body.append(wrap);return true;
  }
- window.JKHikingJournal={render(post,{body,photos,showLight}){
+ function renderTransport(post,target){
+  const text=post.body||'';
+  if(!target)return text;
+  target.replaceChildren();
+  target.hidden=true;
+  if(post.category!=='island')return text;
+  const [heading,rows,...rest]=text.trim().split(/\r?\n\s*\r?\n/);
+  if(!/^(?:◆\s*)?교통·배편$/.test(heading)||!rows||!rest.length)return text;
+  if(!appendGuideTable(target,rows.replace(/\r\n/g,'\n'),'교통·배편',post.journal?.linkLabels||{}))return text;
+  const title=document.createElement('h3');title.textContent='◆ 교통·배편';
+  target.prepend(title);
+  target.hidden=false;
+  return rest.join('\n\n');
+ }
+ window.JKHikingJournal={renderTransport,render(post,{body,photos,showLight,bodyText=post.body}){
   body.classList.remove('jk-hiking-journal','jk-journal-with-lead');photos.classList.remove('jk-journal-hero');
   if(post.journal?.version!==1)return false;
   body.replaceChildren();photos.replaceChildren();body.classList.add('jk-hiking-journal','jk-journal-with-lead');photos.classList.add('jk-journal-hero');
@@ -215,7 +232,7 @@
    }
   }
   let section='',overviewDone=false;const flush=()=>mediaGroup((journal.media||[]).filter(m=>m.section===section));
-  for(const block of (post.body||'').split(/\n\s*\n/)){
+  for(const block of (bodyText||'').split(/\n\s*\n/)){
    if(!block.trim())continue;
    if((journal.headings||[]).includes(block.trim())){
     flush();section=block.trim();
