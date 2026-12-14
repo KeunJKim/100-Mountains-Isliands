@@ -2501,6 +2501,22 @@
       "difficulty": "보통",
       "hikeDate": "2026-05-24"
     },
+    "29": {
+      "updatedAt": "2026-12-14T10:47:04.833Z",
+      "visitsByDate": {
+        "2025-08-05": {
+          "route": "위도항 -> 버스정류장 -> 육교근처 -> 망월봉정상 -> 원점복귀",
+          "start": "위도항",
+          "parking": "배, 위도항",
+          "difficulty": "보통"
+        }
+      },
+      "route": "위도항 -> 버스정류장 -> 육교근처 -> 망월봉정상 -> 원점복귀",
+      "start": "위도항",
+      "parking": "배, 위도항",
+      "difficulty": "보통",
+      "hikeDate": "2025-08-05"
+    },
     "54": {
       "supplementExempt": true,
       "supplementExemptReason": "선착장 옆 안마도 표지석에서 인증하는 장소입니다. GPS 이동 기록이 없어 기록보충 목록에서 제외합니다."
