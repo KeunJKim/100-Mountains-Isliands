@@ -3136,7 +3136,23 @@
     },
     "70": {
       "supplementExempt": true,
-      "supplementExemptReason": "선착장 옆 대마도 표지석에서 인증하는 장소입니다. GPS 이동 기록이 없어 기록보충 목록에서 제외합니다."
+      "supplementExemptReason": "선착장 옆 대마도 표지석에서 인증하는 장소입니다. GPS 이동 기록이 없어 기록보충 목록에서 제외합니다.",
+      "updatedAt": "2026-12-15T13:41:52.333Z",
+      "visitsByDate": {
+        "2025-01-26": {
+          "route": "진도군 대마도 표지석(선착장에서 2~3분 거리)",
+          "start": "대마도 선착장",
+          "parking": "대마도 선착장",
+          "difficulty": "쉬움",
+          "notes": "일본 대마도가 아닌 전남 진도군 조도면의 대마도, 선착장에서 2~3분거리,"
+        }
+      },
+      "route": "진도군 대마도 표지석(선착장에서 2~3분 거리)",
+      "start": "대마도 선착장",
+      "parking": "대마도 선착장",
+      "difficulty": "쉬움",
+      "notes": "일본 대마도가 아닌 전남 진도군 조도면의 대마도, 선착장에서 2~3분거리,",
+      "hikeDate": "2025-01-26"
     },
     "74": {
       "supplementExempt": true,
