@@ -2737,6 +2737,22 @@
       "difficulty": "보통",
       "hikeDate": "2025-08-07"
     },
+    "43": {
+      "updatedAt": "2026-12-15T02:43:47.781Z",
+      "visitsByDate": {
+        "2025-08-06": {
+          "route": "흑산초등학교 홍도분교장 -> 테크전망대 -> 깃대봉정상 -> 원점복귀",
+          "start": "흑산초등학교 홍도분교장",
+          "parking": "배,",
+          "difficulty": "보통"
+        }
+      },
+      "route": "흑산초등학교 홍도분교장 -> 테크전망대 -> 깃대봉정상 -> 원점복귀",
+      "start": "흑산초등학교 홍도분교장",
+      "parking": "배,",
+      "difficulty": "보통",
+      "hikeDate": "2025-08-06"
+    },
     "54": {
       "supplementExempt": true,
       "supplementExemptReason": "선착장 옆 안마도 표지석에서 인증하는 장소입니다. GPS 이동 기록이 없어 기록보충 목록에서 제외합니다."
