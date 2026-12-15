@@ -2619,6 +2619,22 @@
       "difficulty": "보통",
       "hikeDate": "2025-05-05"
     },
+    "36": {
+      "updatedAt": "2026-12-15T01:17:57.818Z",
+      "visitsByDate": {
+        "2025-05-04": {
+          "route": "비금도 서산사 -> 선왕산정상 -> 원점복귀",
+          "start": "비금도 서산사",
+          "parking": "배, 비금도 가산여객선터미널",
+          "difficulty": "보통"
+        }
+      },
+      "route": "비금도 서산사 -> 선왕산정상 -> 원점복귀",
+      "start": "비금도 서산사",
+      "parking": "배, 비금도 가산여객선터미널",
+      "difficulty": "보통",
+      "hikeDate": "2025-05-04"
+    },
     "54": {
       "supplementExempt": true,
       "supplementExemptReason": "선착장 옆 안마도 표지석에서 인증하는 장소입니다. GPS 이동 기록이 없어 기록보충 목록에서 제외합니다."
