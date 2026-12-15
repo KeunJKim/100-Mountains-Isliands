@@ -3082,7 +3082,23 @@
     },
     "67": {
       "supplementExempt": true,
-      "supplementExemptReason": "도리산 전망대는 주차장 옆에서 인증하는 장소입니다. GPS 이동 기록이 없어 기록보충 목록에서 제외합니다."
+      "supplementExemptReason": "도리산 전망대는 주차장 옆에서 인증하는 장소입니다. GPS 이동 기록이 없어 기록보충 목록에서 제외합니다.",
+      "updatedAt": "2026-12-15T12:56:29.012Z",
+      "visitsByDate": {
+        "2025-01-26": {
+          "route": "도리산전망대 주차장(화장실) -> 전망대(약150m) -> 주차장",
+          "start": "도리산전망대주차장",
+          "parking": "배, 도리산전망대 주차장",
+          "difficulty": "쉬움",
+          "notes": "상조도 도리산전망대 주차장에서 걸어서 150m 정도임."
+        }
+      },
+      "route": "도리산전망대 주차장(화장실) -> 전망대(약150m) -> 주차장",
+      "start": "도리산전망대주차장",
+      "parking": "배, 도리산전망대 주차장",
+      "difficulty": "쉬움",
+      "notes": "상조도 도리산전망대 주차장에서 걸어서 150m 정도임.",
+      "hikeDate": "2025-01-26"
     },
     "70": {
       "supplementExempt": true,
