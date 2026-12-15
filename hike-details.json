@@ -2867,6 +2867,22 @@
       "difficulty": "보통",
       "hikeDate": "2024-08-11"
     },
+    "53": {
+      "updatedAt": "2026-12-15T04:12:31.392Z",
+      "visitsByDate": {
+        "2024-09-18": {
+          "route": "하화항 -> 야생화공원 -> 꽃섬다리 인증 -> 깻넘 -> 야생화공원 -> 하화항",
+          "start": "하화항",
+          "parking": "배, 하화항",
+          "difficulty": "쉬움"
+        }
+      },
+      "route": "하화항 -> 야생화공원 -> 꽃섬다리 인증 -> 깻넘 -> 야생화공원 -> 하화항",
+      "start": "하화항",
+      "parking": "배, 하화항",
+      "difficulty": "쉬움",
+      "hikeDate": "2024-09-18"
+    },
     "54": {
       "supplementExempt": true,
       "supplementExemptReason": "선착장 옆 안마도 표지석에서 인증하는 장소입니다. GPS 이동 기록이 없어 기록보충 목록에서 제외합니다."
