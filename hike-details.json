@@ -2669,6 +2669,22 @@
       "difficulty": "보통",
       "hikeDate": "2024-09-19"
     },
+    "39": {
+      "updatedAt": "2026-12-15T01:32:04.016Z",
+      "visitsByDate": {
+        "2025-01-27": {
+          "route": "자은도 도명사 -> 두봉산정상 -> 원점복귀",
+          "start": "자은도 도명사 주차장",
+          "parking": "차, 자은도 도명사 주차장",
+          "difficulty": "보통"
+        }
+      },
+      "route": "자은도 도명사 -> 두봉산정상 -> 원점복귀",
+      "start": "자은도 도명사 주차장",
+      "parking": "차, 자은도 도명사 주차장",
+      "difficulty": "보통",
+      "hikeDate": "2025-01-27"
+    },
     "54": {
       "supplementExempt": true,
       "supplementExemptReason": "선착장 옆 안마도 표지석에서 인증하는 장소입니다. GPS 이동 기록이 없어 기록보충 목록에서 제외합니다."
