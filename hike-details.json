@@ -2753,6 +2753,22 @@
       "difficulty": "보통",
       "hikeDate": "2025-08-06"
     },
+    "44": {
+      "updatedAt": "2026-12-15T02:52:43.750Z",
+      "visitsByDate": {
+        "2024-06-09": {
+          "route": "금오도 여천항 -> 삼거리 -> 대부산(매봉)정상 -> 함구미항 -> 여천항(택시복귀)",
+          "start": "금오도 여천항",
+          "parking": "배, 여천항",
+          "difficulty": "보통"
+        }
+      },
+      "route": "금오도 여천항 -> 삼거리 -> 대부산(매봉)정상 -> 함구미항 -> 여천항(택시복귀)",
+      "start": "금오도 여천항",
+      "parking": "배, 여천항",
+      "difficulty": "보통",
+      "hikeDate": "2024-06-09"
+    },
     "54": {
       "supplementExempt": true,
       "supplementExemptReason": "선착장 옆 안마도 표지석에서 인증하는 장소입니다. GPS 이동 기록이 없어 기록보충 목록에서 제외합니다."
