@@ -2721,6 +2721,22 @@
       "hikeDate": "2026-09-23",
       "notes": "가기 어려운섬 만재도. 가거도에서 만재도로갔음"
     },
+    "42": {
+      "updatedAt": "2026-12-15T02:38:04.199Z",
+      "visitsByDate": {
+        "2025-08-07": {
+          "route": "흑산도항 -> 샘골 -> 칠락산정상 -> 원점북귀",
+          "start": "흑산도항",
+          "parking": "배, 흑산도항",
+          "difficulty": "보통"
+        }
+      },
+      "route": "흑산도항 -> 샘골 -> 칠락산정상 -> 원점북귀",
+      "start": "흑산도항",
+      "parking": "배, 흑산도항",
+      "difficulty": "보통",
+      "hikeDate": "2025-08-07"
+    },
     "54": {
       "supplementExempt": true,
       "supplementExemptReason": "선착장 옆 안마도 표지석에서 인증하는 장소입니다. GPS 이동 기록이 없어 기록보충 목록에서 제외합니다."
