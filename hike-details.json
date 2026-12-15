@@ -2769,6 +2769,22 @@
       "difficulty": "보통",
       "hikeDate": "2024-06-09"
     },
+    "45": {
+      "updatedAt": "2026-12-15T02:57:02.570Z",
+      "visitsByDate": {
+        "2024-06-08": {
+          "route": "율림치 주차장 -> 봉황산전망대 -> 원점복귀",
+          "start": "율림치 주차장",
+          "parking": "차, 율림치 주차장",
+          "difficulty": "보통"
+        }
+      },
+      "route": "율림치 주차장 -> 봉황산전망대 -> 원점복귀",
+      "start": "율림치 주차장",
+      "parking": "차, 율림치 주차장",
+      "difficulty": "보통",
+      "hikeDate": "2024-06-08"
+    },
     "54": {
       "supplementExempt": true,
       "supplementExemptReason": "선착장 옆 안마도 표지석에서 인증하는 장소입니다. GPS 이동 기록이 없어 기록보충 목록에서 제외합니다."
