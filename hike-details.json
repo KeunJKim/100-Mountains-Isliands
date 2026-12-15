@@ -2620,20 +2620,22 @@
       "hikeDate": "2025-05-05"
     },
     "36": {
-      "updatedAt": "2026-12-15T01:17:57.818Z",
+      "updatedAt": "2026-12-15T01:18:19.911Z",
       "visitsByDate": {
         "2025-05-04": {
           "route": "비금도 서산사 -> 선왕산정상 -> 원점복귀",
           "start": "비금도 서산사",
           "parking": "배, 비금도 가산여객선터미널",
-          "difficulty": "보통"
+          "difficulty": "보통",
+          "notes": "차도선 차를 싣고 간다"
         }
       },
       "route": "비금도 서산사 -> 선왕산정상 -> 원점복귀",
       "start": "비금도 서산사",
       "parking": "배, 비금도 가산여객선터미널",
       "difficulty": "보통",
-      "hikeDate": "2025-05-04"
+      "hikeDate": "2025-05-04",
+      "notes": "차도선 차를 싣고 간다"
     },
     "54": {
       "supplementExempt": true,
