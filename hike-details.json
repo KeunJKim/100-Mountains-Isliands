@@ -2150,7 +2150,8 @@
           "start": "아일랜드캐슬",
           "parking": "배",
           "difficulty": "쉬움",
-          "notes": "백령도 2박3일 여행중에 백령호 한국기독교의 섬기념공원에 있어 쉽게 인증했다"
+          "notes": "백령도 2박3일 여행중에 백령호 한국기독교의 섬기념공원에 있어 쉽게 인증했다",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-baengnyeongdo-20260812"
         }
       },
       "route": "백령도 아일랜드캐슬 -> 서해최북단백령도비",
@@ -2158,7 +2159,8 @@
       "parking": "배",
       "difficulty": "쉬움",
       "notes": "백령도 2박3일 여행중에 백령호 한국기독교의 섬기념공원에 있어 쉽게 인증했다",
-      "hikeDate": "2026-08-12"
+      "hikeDate": "2026-08-12",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-baengnyeongdo-20260812"
     },
     "9": {
       "updatedAt": "2026-12-13T03:02:07.476Z",
@@ -2167,14 +2169,16 @@
           "route": "신도 전망대회집옆 공터 -> 신도1리 마을회관옆 산행로입 -> 구봉재 -> 구봉산정상 -> 원점복귀",
           "start": "옹진군 북도면 신도로 187",
           "parking": "대교, 차, 옹진군 북도면 신도로 187",
-          "difficulty": "쉬움"
+          "difficulty": "쉬움",
+          "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-sindo-20231009"
         }
       },
       "route": "신도 전망대회집옆 공터 -> 신도1리 마을회관옆 산행로입 -> 구봉재 -> 구봉산정상 -> 원점복귀",
       "start": "옹진군 북도면 신도로 187",
       "parking": "대교, 차, 옹진군 북도면 신도로 187",
       "difficulty": "쉬움",
-      "hikeDate": "2023-10-09"
+      "hikeDate": "2023-10-09",
+      "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-sindo-20231009"
     },
     "10": {
       "updatedAt": "2026-12-13T10:25:38.284Z",
