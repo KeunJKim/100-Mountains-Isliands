@@ -3170,6 +3170,22 @@
       "difficulty": "쉬움",
       "hikeDate": "2023-09-10"
     },
+    "72": {
+      "updatedAt": "2026-12-16T00:36:53.661Z",
+      "visitsByDate": {
+        "2023-09-10": {
+          "route": "복전사주차장 -> 봉래산제당 -> 봉래산정상 -> 복전사주차장",
+          "start": "복전사주차장",
+          "parking": "복전사주차장",
+          "difficulty": "보통"
+        }
+      },
+      "route": "복전사주차장 -> 봉래산제당 -> 봉래산정상 -> 복전사주차장",
+      "start": "복전사주차장",
+      "parking": "복전사주차장",
+      "difficulty": "보통",
+      "hikeDate": "2023-09-10"
+    },
     "74": {
       "supplementExempt": true,
       "supplementExemptReason": "기상 악화로 접안하지 못하는 경우 배에서 독도 전경을 촬영하여 인증합니다. GPS 이동 기록이 없어 기록보충 목록에서 제외합니다."
