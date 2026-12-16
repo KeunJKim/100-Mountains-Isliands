@@ -131,7 +131,7 @@
   insert(post,body,showLight){
    if(!post.hikeDate||body.querySelector('.jk-blog-route'))return;
    const section=node('section');section.className='jk-blog-route';section.hidden=true;body.append(section);
-   dataRequest??=fetch('blog-routes.json').then(res=>{
+   dataRequest??=fetch('blog-routes.json?v=20261216-island-journals',{cache:'no-cache'}).then(res=>{
     if(!res.ok)throw new Error('Route data unavailable');
     return res.json();
    });

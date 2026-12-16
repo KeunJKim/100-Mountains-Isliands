@@ -146,7 +146,7 @@
       return records.find(item => naverLogNo(item.url) === entry) || records.find(item => item.type === 'main') || records[0];
     }).catch(() => undefined);
     const photos = read('blog-posts.json');
-    const routes = read('blog-routes.json').catch(() => ({}));
+    const routes = read('blog-routes.json?v=20261216-island-journals', { cache: 'no-cache' }).catch(() => ({}));
     const [published, posts, routeRecords] = await Promise.all([publication, photos, routes]);
     const post = posts.find(item => item.id === postId);
     const related = naverLogNo(post?.related);
