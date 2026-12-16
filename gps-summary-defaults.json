@@ -1109,13 +1109,6 @@
       }
     },
     "23": {
-      "2024-10-05": {
-        "distanceKm": 4.05,
-        "duration": "1시간 51분 13초",
-        "route": "GPS 이동 경로 참조 · 세부 지명 미확인",
-        "start": "GPS 출발점 (34.2902, 127.3603)",
-        "source": "https://www.ramblr.com/web/mymap/trip/761717/7579428"
-      },
       "2023-10-02": {
         "distanceKm": 9.02,
         "duration": "4시간 6분 42초",
@@ -1343,6 +1336,15 @@
         "route": "GPS 이동 경로 참조 · 세부 지명 미확인",
         "start": "GPS 출발점 (34.0277, 127.3090)",
         "source": "https://www.ramblr.com/web/mymap/trip/761717/7557748"
+      }
+    },
+    "47": {
+      "2024-10-05": {
+        "distanceKm": 4.05,
+        "duration": "1시간 51분 13초",
+        "route": "GPS 이동 경로 참조 · 세부 지명 미확인",
+        "start": "GPS 출발점 (34.2902, 127.3603)",
+        "source": "https://www.ramblr.com/web/mymap/trip/761717/7579428"
       }
     },
     "48": {
