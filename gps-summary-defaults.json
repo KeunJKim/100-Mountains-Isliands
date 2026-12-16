@@ -1499,13 +1499,6 @@
       }
     },
     "66": {
-      "2024-03-17": {
-        "distanceKm": 9.85,
-        "duration": "4시간 40분 32초",
-        "route": "GPS 이동 경로 참조 · 세부 지명 미확인",
-        "start": "GPS 출발점 (34.7167, 128.4587)",
-        "source": "https://www.ramblr.com/web/mymap/trip/761717/6686480"
-      },
       "2023-06-07": {
         "distanceKm": 0.38,
         "duration": "0시간 20분 50초",
@@ -1748,11 +1741,20 @@
     },
     "95": {
       "2023-12-10": {
-        "distanceKm": 33.54,
+        "distanceKm": 3.03,
         "duration": "1시간 53분 59초",
-        "route": "GPS 이동 경로 참조 · 세부 지명 미확인",
+        "route": "같은 날 트랭글 GPX와 대조해 경로 밖으로 튄 GPS 좌표 1개를 제외했습니다.",
         "start": "GPS 출발점 (34.7170, 128.5573)",
         "source": "https://www.ramblr.com/web/mymap/trip/761717/6368222"
+      }
+    },
+    "96": {
+      "2024-03-17": {
+        "distanceKm": 9.85,
+        "duration": "4시간 40분 32초",
+        "route": "GPS 이동 경로 참조 · 세부 지명 미확인",
+        "start": "GPS 출발점 (34.7167, 128.4587)",
+        "source": "https://www.ramblr.com/web/mymap/trip/761717/6686480"
       }
     },
     "98": {
