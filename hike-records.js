@@ -173,7 +173,8 @@ function updateMapButtons(box){
  const targets=mapTargets(box.parentElement);
  for(const button of buttons){
   const target=targets.get(button.closest('.ux-date-record').dataset.hikeDate);
-  const text=target?(target.matches('img')?'지도 이미지 보기 ↓':'GPS 지도 보기 ↓'):'지도 미등록';
+  const isReference=target?.hasAttribute('data-reference-trail')||target?.querySelector('[data-reference-trail]');
+  const text=target?(isReference?'참고 등산로 지도 보기 ↓':target.matches('img')?'지도 이미지 보기 ↓':'GPS 지도 보기 ↓'):'지도 미등록';
   if(button.disabled===Boolean(target))button.disabled=!target;
   if(button.textContent!==text)button.textContent=text;
   const location=button.nextElementSibling;
