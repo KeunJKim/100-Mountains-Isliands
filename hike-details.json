@@ -3090,7 +3090,21 @@
       "supplementExemptReason": "인증은 완료했으나 실제 GPS 기록을 확보하지 못해 참고 코스로 대체하고 기록보충 목록에서 제외합니다.",
       "referenceRoute": "대구리 마을 표지석 → 심봉 → 상왕봉 → 관음사지 → 상여바위 → 건드렁바위 → 대야저수지(에덴농원)",
       "referenceRouteSource": "https://www.wando.go.kr/tour/sub.cs?m=130",
-      "referenceRouteSourceLabel": "완도군 문화관광 제1코스"
+      "referenceRouteSourceLabel": "완도군 문화관광 제1코스",
+      "updatedAt": "2026-12-16T13:37:20.104Z",
+      "visitsByDate": {
+        "2021-03-22": {
+          "route": "완도 자연휴양림입구 -> 황장사바위 -> 건드렁바위 -> 상여바위 -> 관음사지 -> 상왕봉정상 -> 원점복귀",
+          "start": "완도 자연휴양림입구",
+          "parking": "차, 완도 자연휴양림 입구",
+          "difficulty": "보통"
+        }
+      },
+      "route": "완도 자연휴양림입구 -> 황장사바위 -> 건드렁바위 -> 상여바위 -> 관음사지 -> 상왕봉정상 -> 원점복귀",
+      "start": "완도 자연휴양림입구",
+      "parking": "차, 완도 자연휴양림 입구",
+      "difficulty": "보통",
+      "hikeDate": "2021-03-22"
     },
     "64": {
       "updatedAt": "2026-12-15T09:11:15.469Z",
