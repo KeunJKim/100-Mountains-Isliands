@@ -3186,6 +3186,22 @@
       "difficulty": "보통",
       "hikeDate": "2023-09-10"
     },
+    "73": {
+      "updatedAt": "2026-12-16T00:45:14.371Z",
+      "visitsByDate": {
+        "2023-05-03": {
+          "route": "성인봉 주차장 -> 삼각산 -> 팔각정 -> 성인봉정상 -> 원점복귀",
+          "start": "성인봉 주차장",
+          "parking": "배, 성인봉 주차장",
+          "difficulty": "보통"
+        }
+      },
+      "route": "성인봉 주차장 -> 삼각산 -> 팔각정 -> 성인봉정상 -> 원점복귀",
+      "start": "성인봉 주차장",
+      "parking": "배, 성인봉 주차장",
+      "difficulty": "보통",
+      "hikeDate": "2023-05-03"
+    },
     "74": {
       "supplementExempt": true,
       "supplementExemptReason": "기상 악화로 접안하지 못하는 경우 배에서 독도 전경을 촬영하여 인증합니다. GPS 이동 기록이 없어 기록보충 목록에서 제외합니다."
