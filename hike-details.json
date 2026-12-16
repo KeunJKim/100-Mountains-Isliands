@@ -2407,14 +2407,6 @@
       "difficulty": "보통",
       "hikeDate": "2023-09-30"
     },
-    "23": {
-      "updatedAt": "2026-12-14T10:41:36.441Z",
-      "visitsByDate": {
-        "2024-10-05": {
-          "parking": "배,"
-        }
-      }
-    },
     "24": {
       "updatedAt": "2026-12-14T08:31:46.957Z",
       "visitsByDate": {
@@ -2784,6 +2776,14 @@
       "parking": "차, 율림치 주차장",
       "difficulty": "보통",
       "hikeDate": "2024-06-08"
+    },
+    "47": {
+      "updatedAt": "2026-12-14T10:41:36.441Z",
+      "visitsByDate": {
+        "2024-10-05": {
+          "parking": "배,"
+        }
+      }
     },
     "48": {
       "updatedAt": "2026-12-15T03:11:53.469Z",
