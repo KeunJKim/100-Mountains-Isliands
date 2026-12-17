@@ -15,9 +15,9 @@
 .home-visit-counter{grid-area:visit-counter;min-width:0;background:#f0ebdf}
 .home-visit-counter .jk-visit-counter{padding-block:5px}
 .home-photo{grid-area:photo;position:relative;aspect-ratio:1349/685;overflow:hidden;container-type:inline-size;background:#d7ebf7}
-.home-photo>.home-photo-image,.home-photo>.home-scenery-video{position:absolute;inset:auto 0 0;width:100%;height:auto;display:block}
-.home-scenery-video{opacity:0;pointer-events:none}
-.home-scenery-video.is-ready{opacity:1}
+.home-photo>.home-photo-image,.home-photo>.home-scenery-video,.home-photo>.home-scenery-fallback{position:absolute;inset:auto 0 0;width:100%;height:auto;display:block}
+.home-scenery-video,.home-scenery-fallback{opacity:0;pointer-events:none}
+.home-scenery-video.is-ready,.home-scenery-fallback.is-ready{opacity:1}
 .home-video-toggle{position:absolute;right:clamp(6px,1.15cqw,16px);bottom:clamp(6px,1.15cqw,16px);z-index:3;padding:6px 10px;border:1px solid #ffffffb0;border-radius:999px;background:#153449eb;color:#fff;font:inherit;font-size:12px;cursor:pointer}
 .home-picture-menu .hotspot{top:5.13%;height:88.21%}
 .home-photo .hotspot{top:67.4453%;height:16.0584%}
@@ -106,6 +106,7 @@
     <div class="home-visit-counter" data-visit-counter></div>
     <div class="home-photo">
     <img class="home-photo-image" src="home-visual-lower-trail.png" alt="산과 바다가 펼쳐진 산길 바다길 홈페이지. BAC 100대명산 및 섬&amp;산100, 산행 여행 정보, 사진 갤러리, 여행 이야기" width="1349" height="759" fetchpriority="high">
+    <img class="home-scenery-fallback" data-source="home-mist-and-waves-fallback.webp" width="960" height="540" alt="" aria-hidden="true">
     <video class="home-scenery-video" data-source="home-mist-and-waves-v2.mp4" width="1280" height="720" preload="none" muted playsinline loop aria-hidden="true"></video>
     <figure class="completion-badge completion-badge--mountains">
       <img src="home-completion-bac100.webp" width="262" height="340" alt="BAC 100대명산 배지">
@@ -191,42 +192,66 @@
 <script>
 (() => {
   const video = document.querySelector('.home-scenery-video');
+  const animation = document.querySelector('.home-scenery-fallback');
   const toggle = document.querySelector('.home-video-toggle');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let wantsMotion = false;
+  let replyTimer;
 
-  function showStillImage() {
+  function clearAnimation() {
+    animation.classList.remove('is-ready');
+    animation.removeAttribute('src');
+  }
+
+  function useAnimation() {
+    if (!wantsMotion || video.classList.contains('is-ready') || animation.hasAttribute('src')) return;
+    animation.src = animation.dataset.source;
+  }
+
+  function stopMotion() {
+    wantsMotion = false;
+    clearTimeout(replyTimer);
+    video.pause();
     video.classList.remove('is-ready');
+    clearAnimation();
     toggle.textContent = '영상 재생';
   }
 
-  function startVideo() {
+  function startMotion() {
+    wantsMotion = true;
+    toggle.textContent = '영상 멈춤';
     if (video.error || !video.hasAttribute('src')) video.src = video.dataset.source;
     video.muted = true;
-    video.play().catch(showStillImage);
+    replyTimer = setTimeout(useAnimation, 1600);
+    video.play().catch(useAnimation);
   }
 
   video.addEventListener('playing', () => {
+    if (!wantsMotion) return;
+    clearTimeout(replyTimer);
     video.classList.add('is-ready');
-    toggle.textContent = '영상 멈춤';
+    clearAnimation();
   });
-  video.addEventListener('pause', () => {
-    toggle.textContent = '영상 재생';
+  video.addEventListener('error', () => {
+    video.classList.remove('is-ready');
+    useAnimation();
   });
-  video.addEventListener('error', showStillImage);
+  animation.addEventListener('load', () => {
+    if (wantsMotion && !video.classList.contains('is-ready')) animation.classList.add('is-ready');
+  });
+  animation.addEventListener('error', () => {
+    if (!video.classList.contains('is-ready')) stopMotion();
+  });
   toggle.addEventListener('click', () => {
-    if (video.paused) startVideo();
-    else video.pause();
+    if (wantsMotion) stopMotion();
+    else startMotion();
   });
   reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) {
-      video.pause();
-      showStillImage();
-    } else {
-      startVideo();
-    }
+    if (reducedMotion.matches) stopMotion();
+    else if (!wantsMotion) startMotion();
   });
   toggle.hidden = false;
-  if (!reducedMotion.matches) startVideo();
+  if (!reducedMotion.matches) startMotion();
 })();
 </script>
 <script defer src="visit-counter.js?v=20261204-common"></script>
