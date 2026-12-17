@@ -15,9 +15,9 @@
 .home-visit-counter{grid-area:visit-counter;min-width:0;background:#f0ebdf}
 .home-visit-counter .jk-visit-counter{padding-block:5px}
 .home-photo{grid-area:photo;position:relative;aspect-ratio:1349/685;overflow:hidden;container-type:inline-size;background:#d7ebf7}
- .home-photo>.home-photo-image{position:absolute;inset:auto 0 0;width:100%;height:auto;display:block}
-.home-photo>:is(.home-motion-image,.home-scenery-video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;visibility:hidden}
-.home-photo.is-animated>.home-motion-image,.home-photo.is-film>.home-scenery-video{visibility:visible}
+ .home-photo>:is(.home-motion-image,.home-scenery-video){position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+.home-photo>.home-scenery-video{visibility:hidden}
+.home-photo.is-film>.home-scenery-video{visibility:visible}
 .home-picture-menu .hotspot{top:5.13%;height:88.21%}
 .home-photo .hotspot{top:67.4453%;height:16.0584%}
 .completion-badge{position:absolute;top:clamp(3px,1.2cqw,18px);display:grid;justify-items:center;gap:clamp(1px,.2cqw,4px);margin:0;pointer-events:none}
@@ -104,8 +104,7 @@
     </div>
     <div class="home-visit-counter" data-visit-counter></div>
     <div class="home-photo">
-    <img class="home-photo-image" src="home-visual-lower-trail.png" alt="산과 바다가 펼쳐진 산길 바다길 홈페이지. BAC 100대명산 및 섬&amp;산100, 산행 여행 정보, 사진 갤러리, 여행 이야기" width="1349" height="759" fetchpriority="high">
-    <img class="home-motion-image" alt="" width="960" height="488" data-source="home-fog-waves-and-birds.webp" aria-hidden="true">
+    <img class="home-motion-image" src="home-fog-waves-and-birds.webp" alt="산과 바다가 펼쳐진 산길 바다길 홈페이지. BAC 100대명산 및 섬&amp;산100, 산행 여행 정보, 사진 갤러리, 여행 이야기" width="960" height="488" fetchpriority="high">
     <video class="home-scenery-video" width="1280" height="650" preload="none" muted autoplay playsinline loop data-source="home-fog-waves-and-birds.mp4" aria-hidden="true"></video>
     <figure class="completion-badge completion-badge--mountains">
       <img src="home-completion-bac100.webp" width="262" height="340" alt="BAC 100대명산 배지">
@@ -192,63 +191,22 @@
   const hero = document.querySelector('.home-photo');
   const video = hero.querySelector('.home-scenery-video');
   const animation = hero.querySelector('.home-motion-image');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const explicitlyEnabled = new URLSearchParams(location.search).get('motion') === 'on';
-  const allowsMotion = () => explicitlyEnabled || !reducedMotion.matches;
-  let fallbackTimer;
 
-  function showAnimation() {
-    if (allowsMotion() && animation.complete && animation.naturalWidth) {
-      hero.classList.add('is-animated');
-    }
+  video.addEventListener('playing', () => hero.classList.add('is-film'));
+  for (const event of ['pause', 'waiting', 'stalled', 'error']) {
+    video.addEventListener(event, () => hero.classList.remove('is-film'));
   }
 
-  function useAnimation() {
-    if (!allowsMotion()) return;
-    hero.classList.remove('is-film');
-    if (!animation.getAttribute('src')) animation.src = animation.dataset.source;
-    showAnimation();
+  function loadVideo() {
+    video.src = video.dataset.source;
   }
 
-  function scheduleFallback() {
-    clearTimeout(fallbackTimer);
-    fallbackTimer = setTimeout(useAnimation, 1500);
+  if (animation.complete) {
+    loadVideo();
+  } else {
+    animation.addEventListener('load', loadVideo, { once: true });
+    animation.addEventListener('error', loadVideo, { once: true });
   }
-
-  function updateMotion() {
-    if (!allowsMotion()) {
-      clearTimeout(fallbackTimer);
-      video.pause();
-      animation.removeAttribute('src');
-      hero.classList.remove('is-film', 'is-animated');
-      return;
-    }
-    if (video.error) {
-      useAnimation();
-      return;
-    }
-    if (!video.getAttribute('src')) video.src = video.dataset.source;
-    video.muted = true;
-    scheduleFallback();
-    video.play().catch(useAnimation);
-  }
-
-  animation.addEventListener('load', showAnimation);
-  video.addEventListener('playing', () => {
-    clearTimeout(fallbackTimer);
-    if (allowsMotion()) hero.classList.add('is-film');
-  });
-  video.addEventListener('error', useAnimation);
-  video.addEventListener('stalled', scheduleFallback);
-  video.addEventListener('waiting', scheduleFallback);
-  video.addEventListener('pause', () => {
-    if (allowsMotion() && !document.hidden) scheduleFallback();
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && video.paused) updateMotion();
-  });
-  reducedMotion.addEventListener('change', updateMotion);
-  updateMotion();
 })();
 </script>
 <script defer src="visit-counter.js?v=20261204-common"></script>
