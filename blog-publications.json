@@ -1,84 +1,565 @@
 {
   "version": 1,
   "entries": [
-    {"postId":"deokjeokdo-20251228","date":"2025-12-28","type":"main","url":"https://blog.naver.com/kunjkim/224514692771","checked":true},
-    {"postId":"gajisan-20260225","date":"2026-02-25","type":"main","url":"https://blog.naver.com/kunjkim/224514693853","checked":true},
-    {"postId":"gajisan-20260225","date":"2026-02-25","type":"alps","url":"https://blog.naver.com/kunjkim/224514694949","checked":true},
-    {"postId":"gureopdo-20260803","date":"2026-08-03","type":"main","url":"https://blog.naver.com/kunjkim/224514423871","checked":true},
-    {"postId":"mungapdo-20251229","date":"2025-12-29","type":"main","url":"https://blog.naver.com/kunjkim/224514424389","checked":true},
-    {"postId":"baegado-20260804","date":"2026-08-04","type":"main","url":"https://blog.naver.com/kunjkim/224514424724","checked":true},
-    {"postId":"baegunsan-gwangyang-20220312","date":"2022-03-12","type":"main","url":"https://blog.naver.com/kunjkim/224514380051","checked":true},
-    {"postId":"baegunsan-donggang-20220402","date":"2022-04-02","type":"main","url":"https://blog.naver.com/kunjkim/224514381804","checked":true},
-    {"postId":"baegunsan-donggang-20230814","date":"2023-08-14","type":"main","url":"https://blog.naver.com/kunjkim/224514382424","checked":true},
-    {"postId":"banyabong-jirisan-20220619","date":"2022-06-19","type":"main","url":"https://blog.naver.com/kunjkim/224513880367","checked":true},
-    {"postId":"bangjangsan-20220228","date":"2022-02-28","type":"main","url":"https://blog.naver.com/kunjkim/224513881420","checked":true},
-    {"postId":"bangtaesan-20230528","date":"2023-05-28","type":"main","url":"https://blog.naver.com/kunjkim/224513882996","checked":true},
-    {"postId":"baekdeoksan-20220917","date":"2022-09-17","type":"main","url":"https://blog.naver.com/kunjkim/224513883414","checked":true},
-    {"postId":"baegamsan-baegyangsa-20211106","date":"2021-11-06","type":"main","url":"https://blog.naver.com/kunjkim/224513883740","checked":true},
-    {"postId":"manisan-ganghwa-20220604","date":"2022-06-04","type":"main","url":"https://blog.naver.com/kunjkim/224513672653","checked":true},
-    {"postId":"maisan-jinan-20220409","date":"2022-04-09","type":"main","url":"https://blog.naver.com/kunjkim/224513673911","checked":true},
-    {"postId":"cheonmasan-20230326","date":"2023-03-26","type":"main","url":"https://blog.naver.com/kunjkim/224513674778","checked":true},
-    {"postId":"myeongjisan-20230527","date":"2023-05-27","type":"main","url":"https://blog.naver.com/kunjkim/224513675431","checked":true},
-    {"postId":"moaksan-20220618","date":"2022-06-18","type":"main","url":"https://blog.naver.com/kunjkim/224513676464","checked":true},
-    {"postId":"mudeungsan-20220115","date":"2022-01-15","type":"main","url":"https://blog.naver.com/kunjkim/224513676833","checked":true},
-    {"postId":"minjujisan-20211128","date":"2021-11-28","type":"main","url":"https://blog.naver.com/kunjkim/224513677219","checked":true},
-    {"postId":"baraebong-jirisan-20220515","date":"2022-05-15","type":"main","url":"https://blog.naver.com/kunjkim/224513677559","checked":true},
-    {"postId":"dutasan-20230701","date":"2023-07-01","type":"main","url":"https://blog.naver.com/kunjkim/224512603445","checked":true},
-    {"postId":"doraksan-20221203","date":"2022-12-03","type":"main","url":"https://blog.naver.com/kunjkim/224512577317","checked":true},
-    {"postId":"dobongsan-20221016","date":"2022-10-16","type":"main","url":"https://blog.naver.com/kunjkim/224512578538","checked":true},
-    {"postId":"dongaksan-gokseong-20220529","date":"2022-05-29","type":"main","url":"https://blog.naver.com/kunjkim/224512579359","checked":true},
-    {"postId":"duryunsan-20220109","date":"2022-01-09","type":"main","url":"https://blog.naver.com/kunjkim/224512581406","checked":true},
-    {"postId":"dutasan-20220401","date":"2022-04-01","type":"main","url":"https://blog.naver.com/kunjkim/224512581461","checked":true},
-    {"postId":"dutasan-20230815","date":"2023-08-15","type":"main","url":"https://blog.naver.com/kunjkim/224512581511","checked":true},
-    {"postId":"deokhangsan-20220401","date":"2022-04-01","type":"main","url":"https://blog.naver.com/kunjkim/224512386563","checked":true},
-    {"postId":"deogyusan-20211205","date":"2021-12-05","type":"main","url":"https://blog.naver.com/kunjkim/224508583422","checked":true},
-    {"postId":"deogyusan-20240128","date":"2024-01-28","type":"main","url":"https://blog.naver.com/kunjkim/224508583783","checked":true},
-    {"postId":"deogyusan-20250309","date":"2025-03-09","type":"main","url":"https://blog.naver.com/kunjkim/224508584156","checked":true},
-    {"postId":"dalmasan-20210323","date":"2021-03-23","type":"main","url":"https://blog.naver.com/kunjkim/224506807563","checked":true},
-    {"postId":"daedunsan-20211107","date":"2021-11-07","type":"main","url":"https://blog.naver.com/kunjkim/224506807587","checked":true},
-    {"postId":"daedunsan-20231029","date":"2023-10-29","type":"main","url":"https://blog.naver.com/kunjkim/224506807629","checked":true},
-    {"postId":"daeyasan-20221106","date":"2022-11-06","type":"main","url":"https://blog.naver.com/kunjkim/224506807645","checked":true},
-    {"postId":"naeyeonsan-20211023","date":"2021-10-23","type":"main","url":"https://blog.naver.com/kunjkim/224506775113","checked":true},
-    {"postId":"naejangsan-20211105","date":"2021-11-05","type":"main","url":"https://blog.naver.com/kunjkim/224506775140","checked":true},
-    {"postId":"noinbong-20211010","date":"2021-10-10","type":"main","url":"https://blog.naver.com/kunjkim/224506775158","checked":true},
-    {"postId":"naebyeonsan-20220301","date":"2022-03-01","type":"main","url":"https://blog.naver.com/kunjkim/224506330639","checked":true},
-    {"postId":"gyeongju-namsan-20210627","date":"2021-06-27","type":"main","url":"https://blog.naver.com/kunjkim/224506293101","checked":true},
-    {"postId":"gyeongju-namsan-20260217","date":"2026-02-17","type":"main","url":"https://blog.naver.com/kunjkim/224506293389","checked":true},
-    {"postId":"geumosan-20211017","date":"2021-10-17","type":"main","url":"https://blog.naver.com/kunjkim/224506226165","checked":true},
-    {"postId":"geumjeongsan-20210605","date":"2021-06-05","type":"main","url":"https://blog.naver.com/kunjkim/224506227573","checked":true},
-    {"postId":"geumsusan-20230218","date":"2023-02-18","type":"main","url":"https://blog.naver.com/kunjkim/224505984694","checked":true},
-    {"postId":"gubyeongsan-20220911","date":"2022-09-11","type":"main","url":"https://blog.naver.com/kunjkim/224505956960","checked":true},
-    {"postId":"gubongsan-jinan-20220410","date":"2022-04-10","type":"main","url":"https://blog.naver.com/kunjkim/224505958003","checked":true},
-    {"postId":"seokmodo-20231008","date":"2023-10-08","type":"main","url":"https://blog.naver.com/kunjkim/224505486697","checked":true},
-    {"postId":"daecheongdo-20260813","date":"2026-08-13","type":"main","url":"https://blog.naver.com/kunjkim/224505487148","checked":true},
-    {"postId":"shinbul-20261003","date":"2026-10-03","type":"main","url":"https://blog.naver.com/kunjkim/224496886722","checked":false},
-    {"postId":"shinbul-20261003","date":"2026-10-03","type":"alps","url":"https://blog.naver.com/kunjkim/224505334619","checked":true},
-    {"postId":"gajisan-2026-three-hikes","date":"2026-07-12","type":"main","url":"https://blog.naver.com/kunjkim/224496796968","checked":false},
-    {"postId":"gajisan-2026-three-hikes","date":"2026-07-12","type":"alps","url":"https://blog.naver.com/kunjkim/224505334557","checked":true},
-    {"postId":"gajisan-20260531","date":"2026-05-31","type":"main","url":"https://blog.naver.com/kunjkim/224496846021","checked":false},
-    {"postId":"gajisan-20260531","date":"2026-05-31","type":"alps","url":"https://blog.naver.com/kunjkim/224309835036","checked":true},
-    {"postId":"gajisan-20260304","date":"2026-03-04","type":"main","url":"https://blog.naver.com/kunjkim/224496840372","checked":false},
-    {"postId":"gajisan-20260304","date":"2026-03-04","type":"alps","url":"https://blog.naver.com/kunjkim/224505334355","checked":true},
-    {"postId":"gajisan-munboksan-20210523","date":"2021-05-23","type":"main","url":"https://blog.naver.com/kunjkim/224496966702","checked":false},
-    {"postId":"gajisan-munboksan-20210523","date":"2021-05-23","type":"alps","url":"https://blog.naver.com/kunjkim/224505333375","checked":true},
-    {"postId":"gajisan-unmunsan-20220212","date":"2022-02-12","type":"main","url":"https://blog.naver.com/kunjkim/224502331018","checked":false},
-    {"postId":"gajisan-unmunsan-20220212","date":"2022-02-12","type":"alps","url":"https://blog.naver.com/kunjkim/224505332431","checked":true},
-    {"recordId":"o-11112113:2026-06-03","date":"2026-06-03","type":"alps","url":"https://blog.naver.com/kunjkim/224307964019","checked":true},
-    {"postId":"gwanaksan-20221119","date":"2022-11-19","type":"main","url":"https://blog.naver.com/kunjkim/224505351428","checked":true},
-    {"postId":"gyebangsan-20230816","date":"2023-08-16","type":"main","url":"https://blog.naver.com/kunjkim/224505350745","checked":true},
-    {"postId":"gyebangsan-20211011","date":"2021-10-11","type":"main","url":"https://blog.naver.com/kunjkim/224505349342","checked":true},
-    {"postId":"gyeryongsan-20220912","date":"2022-09-12","type":"main","url":"https://blog.naver.com/kunjkim/224504387271","checked":false},
-    {"postId":"gamaksan-paju-20230326","date":"2023-03-26","type":"main","url":"https://blog.naver.com/kunjkim/224504382670","checked":false},
-    {"postId":"deokryongsan-20220109","date":"2022-01-09","type":"main","url":"https://blog.naver.com/kunjkim/224501824366","checked":false},
-    {"postId":"deokryongsan-20250323","date":"2025-03-23","type":"main","url":"https://blog.naver.com/kunjkim/224501825083","checked":false},
-    {"postId":"gwangdeoksan-20211225","date":"2021-12-25","type":"main","url":"https://blog.naver.com/kunjkim/224501795250","checked":false},
-    {"postId":"gyodongdo-20231008","date":"2023-10-08","type":"main","url":"https://blog.naver.com/kunjkim/224498585281","checked":false},
-    {"postId":"gamak-wonju-20230529","date":"2023-05-29","type":"main","url":"https://blog.naver.com/kunjkim/224497005252","checked":false},
-    {"postId":"gayasan-hapcheon-20211204","date":"2021-12-04","type":"main","url":"https://blog.naver.com/kunjkim/224495167631","checked":false},
-    {"postId":"gayasan-chungnam-20211226","date":"2021-12-26","type":"main","url":"https://blog.naver.com/kunjkim/224495163941","checked":false},
-    {"postId":"gariwangsan-20220919","date":"2022-09-19","type":"main","url":"https://blog.naver.com/kunjkim/224495109332","checked":false},
-    {"postId":"mw9z0klx-bbigg9","date":"2023-02-05","type":"main","url":"https://blog.naver.com/kunjkim/224495107203","checked":false},
-    {"postId":"baengnyeongdo-20260812","date":"2026-08-12","type":"main","url":"https://blog.naver.com/kunjkim/224518866243","checked":true},
-    {"postId":"sindo-20231009","date":"2023-10-09","type":"main","url":"https://blog.naver.com/kunjkim/224518871508","checked":true}
+    {
+      "postId": "deokjeokdo-20251228",
+      "date": "2025-12-28",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224514692771",
+      "checked": true
+    },
+    {
+      "postId": "gajisan-20260225",
+      "date": "2026-02-25",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224514693853",
+      "checked": true
+    },
+    {
+      "postId": "gajisan-20260225",
+      "date": "2026-02-25",
+      "type": "alps",
+      "url": "https://blog.naver.com/kunjkim/224514694949",
+      "checked": true
+    },
+    {
+      "postId": "gureopdo-20260803",
+      "date": "2026-08-03",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224514423871",
+      "checked": true
+    },
+    {
+      "postId": "mungapdo-20251229",
+      "date": "2025-12-29",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224514424389",
+      "checked": true
+    },
+    {
+      "postId": "baegado-20260804",
+      "date": "2026-08-04",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224514424724",
+      "checked": true
+    },
+    {
+      "postId": "baegunsan-gwangyang-20220312",
+      "date": "2022-03-12",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224514380051",
+      "checked": true
+    },
+    {
+      "postId": "baegunsan-donggang-20220402",
+      "date": "2022-04-02",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224514381804",
+      "checked": true
+    },
+    {
+      "postId": "baegunsan-donggang-20230814",
+      "date": "2023-08-14",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224514382424",
+      "checked": true
+    },
+    {
+      "postId": "banyabong-jirisan-20220619",
+      "date": "2022-06-19",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224513880367",
+      "checked": true
+    },
+    {
+      "postId": "bangjangsan-20220228",
+      "date": "2022-02-28",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224513881420",
+      "checked": true
+    },
+    {
+      "postId": "bangtaesan-20230528",
+      "date": "2023-05-28",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224513882996",
+      "checked": true
+    },
+    {
+      "postId": "baekdeoksan-20220917",
+      "date": "2022-09-17",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224513883414",
+      "checked": true
+    },
+    {
+      "postId": "baegamsan-baegyangsa-20211106",
+      "date": "2021-11-06",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224513883740",
+      "checked": true
+    },
+    {
+      "postId": "manisan-ganghwa-20220604",
+      "date": "2022-06-04",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224513672653",
+      "checked": true
+    },
+    {
+      "postId": "maisan-jinan-20220409",
+      "date": "2022-04-09",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224513673911",
+      "checked": true
+    },
+    {
+      "postId": "cheonmasan-20230326",
+      "date": "2023-03-26",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224513674778",
+      "checked": true
+    },
+    {
+      "postId": "myeongjisan-20230527",
+      "date": "2023-05-27",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224513675431",
+      "checked": true
+    },
+    {
+      "postId": "moaksan-20220618",
+      "date": "2022-06-18",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224513676464",
+      "checked": true
+    },
+    {
+      "postId": "mudeungsan-20220115",
+      "date": "2022-01-15",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224513676833",
+      "checked": true
+    },
+    {
+      "postId": "minjujisan-20211128",
+      "date": "2021-11-28",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224513677219",
+      "checked": true
+    },
+    {
+      "postId": "baraebong-jirisan-20220515",
+      "date": "2022-05-15",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224513677559",
+      "checked": true
+    },
+    {
+      "postId": "dutasan-20230701",
+      "date": "2023-07-01",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224512603445",
+      "checked": true
+    },
+    {
+      "postId": "doraksan-20221203",
+      "date": "2022-12-03",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224512577317",
+      "checked": true
+    },
+    {
+      "postId": "dobongsan-20221016",
+      "date": "2022-10-16",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224512578538",
+      "checked": true
+    },
+    {
+      "postId": "dongaksan-gokseong-20220529",
+      "date": "2022-05-29",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224512579359",
+      "checked": true
+    },
+    {
+      "postId": "duryunsan-20220109",
+      "date": "2022-01-09",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224512581406",
+      "checked": true
+    },
+    {
+      "postId": "dutasan-20220401",
+      "date": "2022-04-01",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224512581461",
+      "checked": true
+    },
+    {
+      "postId": "dutasan-20230815",
+      "date": "2023-08-15",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224512581511",
+      "checked": true
+    },
+    {
+      "postId": "deokhangsan-20220401",
+      "date": "2022-04-01",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224512386563",
+      "checked": true
+    },
+    {
+      "postId": "deogyusan-20211205",
+      "date": "2021-12-05",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224508583422",
+      "checked": true
+    },
+    {
+      "postId": "deogyusan-20240128",
+      "date": "2024-01-28",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224508583783",
+      "checked": true
+    },
+    {
+      "postId": "deogyusan-20250309",
+      "date": "2025-03-09",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224508584156",
+      "checked": true
+    },
+    {
+      "postId": "dalmasan-20210323",
+      "date": "2021-03-23",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224506807563",
+      "checked": true
+    },
+    {
+      "postId": "daedunsan-20211107",
+      "date": "2021-11-07",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224506807587",
+      "checked": true
+    },
+    {
+      "postId": "daedunsan-20231029",
+      "date": "2023-10-29",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224506807629",
+      "checked": true
+    },
+    {
+      "postId": "daeyasan-20221106",
+      "date": "2022-11-06",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224506807645",
+      "checked": true
+    },
+    {
+      "postId": "naeyeonsan-20211023",
+      "date": "2021-10-23",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224506775113",
+      "checked": true
+    },
+    {
+      "postId": "naejangsan-20211105",
+      "date": "2021-11-05",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224506775140",
+      "checked": true
+    },
+    {
+      "postId": "noinbong-20211010",
+      "date": "2021-10-10",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224506775158",
+      "checked": true
+    },
+    {
+      "postId": "naebyeonsan-20220301",
+      "date": "2022-03-01",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224506330639",
+      "checked": true
+    },
+    {
+      "postId": "gyeongju-namsan-20210627",
+      "date": "2021-06-27",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224506293101",
+      "checked": true
+    },
+    {
+      "postId": "gyeongju-namsan-20260217",
+      "date": "2026-02-17",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224506293389",
+      "checked": true
+    },
+    {
+      "postId": "geumosan-20211017",
+      "date": "2021-10-17",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224506226165",
+      "checked": true
+    },
+    {
+      "postId": "geumjeongsan-20210605",
+      "date": "2021-06-05",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224506227573",
+      "checked": true
+    },
+    {
+      "postId": "geumsusan-20230218",
+      "date": "2023-02-18",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224505984694",
+      "checked": true
+    },
+    {
+      "postId": "gubyeongsan-20220911",
+      "date": "2022-09-11",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224505956960",
+      "checked": true
+    },
+    {
+      "postId": "gubongsan-jinan-20220410",
+      "date": "2022-04-10",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224505958003",
+      "checked": true
+    },
+    {
+      "postId": "seokmodo-20231008",
+      "date": "2023-10-08",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224505486697",
+      "checked": true
+    },
+    {
+      "postId": "daecheongdo-20260813",
+      "date": "2026-08-13",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224505487148",
+      "checked": true
+    },
+    {
+      "postId": "shinbul-20261003",
+      "date": "2026-10-03",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224496886722",
+      "checked": false
+    },
+    {
+      "postId": "shinbul-20261003",
+      "date": "2026-10-03",
+      "type": "alps",
+      "url": "https://blog.naver.com/kunjkim/224505334619",
+      "checked": true
+    },
+    {
+      "postId": "gajisan-2026-three-hikes",
+      "date": "2026-07-12",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224496796968",
+      "checked": false
+    },
+    {
+      "postId": "gajisan-2026-three-hikes",
+      "date": "2026-07-12",
+      "type": "alps",
+      "url": "https://blog.naver.com/kunjkim/224505334557",
+      "checked": true
+    },
+    {
+      "postId": "gajisan-20260531",
+      "date": "2026-05-31",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224496846021",
+      "checked": false
+    },
+    {
+      "postId": "gajisan-20260531",
+      "date": "2026-05-31",
+      "type": "alps",
+      "url": "https://blog.naver.com/kunjkim/224309835036",
+      "checked": true
+    },
+    {
+      "postId": "gajisan-20260304",
+      "date": "2026-03-04",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224496840372",
+      "checked": false
+    },
+    {
+      "postId": "gajisan-20260304",
+      "date": "2026-03-04",
+      "type": "alps",
+      "url": "https://blog.naver.com/kunjkim/224505334355",
+      "checked": true
+    },
+    {
+      "postId": "gajisan-munboksan-20210523",
+      "date": "2021-05-23",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224496966702",
+      "checked": false
+    },
+    {
+      "postId": "gajisan-munboksan-20210523",
+      "date": "2021-05-23",
+      "type": "alps",
+      "url": "https://blog.naver.com/kunjkim/224505333375",
+      "checked": true
+    },
+    {
+      "postId": "gajisan-unmunsan-20220212",
+      "date": "2022-02-12",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224502331018",
+      "checked": false
+    },
+    {
+      "postId": "gajisan-unmunsan-20220212",
+      "date": "2022-02-12",
+      "type": "alps",
+      "url": "https://blog.naver.com/kunjkim/224505332431",
+      "checked": true
+    },
+    {
+      "recordId": "o-11112113:2026-06-03",
+      "date": "2026-06-03",
+      "type": "alps",
+      "url": "https://blog.naver.com/kunjkim/224307964019",
+      "checked": true
+    },
+    {
+      "postId": "gwanaksan-20221119",
+      "date": "2022-11-19",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224505351428",
+      "checked": true
+    },
+    {
+      "postId": "gyebangsan-20230816",
+      "date": "2023-08-16",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224505350745",
+      "checked": true
+    },
+    {
+      "postId": "gyebangsan-20211011",
+      "date": "2021-10-11",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224505349342",
+      "checked": true
+    },
+    {
+      "postId": "gyeryongsan-20220912",
+      "date": "2022-09-12",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224504387271",
+      "checked": false
+    },
+    {
+      "postId": "gamaksan-paju-20230326",
+      "date": "2023-03-26",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224504382670",
+      "checked": false
+    },
+    {
+      "postId": "deokryongsan-20220109",
+      "date": "2022-01-09",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224501824366",
+      "checked": false
+    },
+    {
+      "postId": "deokryongsan-20250323",
+      "date": "2025-03-23",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224501825083",
+      "checked": false
+    },
+    {
+      "postId": "gwangdeoksan-20211225",
+      "date": "2021-12-25",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224501795250",
+      "checked": false
+    },
+    {
+      "postId": "gyodongdo-20231008",
+      "date": "2023-10-08",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224498585281",
+      "checked": false
+    },
+    {
+      "postId": "gamak-wonju-20230529",
+      "date": "2023-05-29",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224497005252",
+      "checked": false
+    },
+    {
+      "postId": "gayasan-hapcheon-20211204",
+      "date": "2021-12-04",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224495167631",
+      "checked": false
+    },
+    {
+      "postId": "gayasan-chungnam-20211226",
+      "date": "2021-12-26",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224495163941",
+      "checked": false
+    },
+    {
+      "postId": "gariwangsan-20220919",
+      "date": "2022-09-19",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224495109332",
+      "checked": false
+    },
+    {
+      "postId": "mw9z0klx-bbigg9",
+      "date": "2023-02-05",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224495107203",
+      "checked": false
+    },
+    {
+      "postId": "baengnyeongdo-20260812",
+      "date": "2026-08-12",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224518866243",
+      "checked": true
+    },
+    {
+      "postId": "sindo-20231009",
+      "date": "2023-10-09",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224518871508",
+      "checked": true
+    },
+    {
+      "postId": "jangbongdo-20231009",
+      "date": "2023-10-09",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224519814363",
+      "checked": true
+    }
   ]
 }
