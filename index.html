@@ -18,12 +18,6 @@
  .home-photo>.home-photo-image{position:absolute;inset:auto 0 0;width:100%;height:auto;display:block}
 .home-photo>.home-scenery-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;visibility:hidden}
 .home-photo.is-film>.home-scenery-video{visibility:visible}
-.home-video-controls{position:absolute;right:clamp(7px,1.1cqw,18px);bottom:clamp(7px,1.1cqw,18px);z-index:3;display:flex;align-items:center;gap:6px}
-.home-video-controls :is(button,a){min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;border:1px solid #ffffffa8;border-radius:999px;background:#0e2a40e8;color:#fff;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
-.home-video-controls button[hidden]{display:none}
-@media(max-width:700px){.home-video-controls :is(button,a){min-height:35px;padding:4px 9px;font-size:11px}}
-.home-video-controls :is(button,a):hover{background:#174261}
-.home-video-controls :is(button,a):focus-visible{outline:2px solid white;outline-offset:2px}
 .home-picture-menu .hotspot{top:5.13%;height:88.21%}
 .home-photo .hotspot{top:67.4453%;height:16.0584%}
 .completion-badge{position:absolute;top:clamp(3px,1.2cqw,18px);display:grid;justify-items:center;gap:clamp(1px,.2cqw,4px);margin:0;pointer-events:none}
@@ -111,7 +105,7 @@
     <div class="home-visit-counter" data-visit-counter></div>
     <div class="home-photo">
     <img class="home-photo-image" src="home-visual-lower-trail.png" alt="산과 바다가 펼쳐진 산길 바다길 홈페이지. BAC 100대명산 및 섬&amp;산100, 산행 여행 정보, 사진 갤러리, 여행 이야기" width="1349" height="759" fetchpriority="high">
-    <video class="home-scenery-video" width="1280" height="650" preload="none" muted playsinline loop aria-hidden="true"></video>
+    <video class="home-scenery-video" width="1280" height="650" preload="none" muted autoplay playsinline loop data-source="home-valley-fog-and-waves.mp4" aria-hidden="true"></video>
     <figure class="completion-badge completion-badge--mountains">
       <img src="home-completion-bac100.webp" width="262" height="340" alt="BAC 100대명산 배지">
       <figcaption>완등</figcaption>
@@ -126,10 +120,6 @@
     <a class="hotspot tile-gallery" href="gallery.html" aria-label="사진 갤러리 바로가기"><span class="tile-art" aria-hidden="true"></span></a>
     <a class="hotspot tile-stories" href="blog.html" aria-label="여행 이야기 바로가기"><span class="tile-art" aria-hidden="true"></span></a>
     <span class="mobile-art-label home-tile-label mobile-mountain-tile" aria-hidden="true">100대명산</span><span class="mobile-art-label home-tile-label mobile-island-tile" aria-hidden="true">섬&amp;산100</span>
-    <div class="home-video-controls">
-      <button class="home-video-toggle" type="button" hidden>영상 재생</button>
-      <a class="home-film-link" href="home-original-cover-motion.mp4">영상만 보기</a>
-    </div>
     </div>
   <nav class="mobile-links" aria-label="휴대전화용 메뉴">
     <a href="./">산길 바다길 홈</a><a href="mountains.html">⛰ 100대명산</a><a href="islands.html">🏝 섬&amp;산100</a>
@@ -200,40 +190,25 @@
 (() => {
   const hero = document.querySelector('.home-photo');
   const video = hero.querySelector('.home-scenery-video');
-  const toggle = hero.querySelector('.home-video-toggle');
-  const source = hero.querySelector('.home-film-link');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  function startFilm() {
-    if (video.error || !video.getAttribute('src')) video.src = source.href;
-    video.defaultMuted = true;
-    video.muted = true;
-    video.play().catch(() => { toggle.textContent = '영상 재생'; });
-  }
-
-  video.addEventListener('playing', () => {
-    hero.classList.add('is-film');
-    toggle.textContent = '영상 멈춤';
-  });
-  video.addEventListener('pause', () => { toggle.textContent = '영상 재생'; });
-  video.addEventListener('error', () => {
-    hero.classList.remove('is-film');
-    toggle.textContent = '영상 재생';
-  });
-  toggle.addEventListener('click', () => {
-    if (video.paused) startFilm();
-    else video.pause();
-  });
-  reducedMotion.addEventListener('change', () => {
+  function updateMotion() {
     if (reducedMotion.matches) {
       video.pause();
       hero.classList.remove('is-film');
-    } else {
-      startFilm();
+      return;
     }
+    if (!video.getAttribute('src')) video.src = video.dataset.source;
+    video.muted = true;
+    video.play().catch(() => hero.classList.remove('is-film'));
+  }
+
+  video.addEventListener('playing', () => {
+    if (!reducedMotion.matches) hero.classList.add('is-film');
   });
-  toggle.hidden = false;
-  if (!reducedMotion.matches) startFilm();
+  video.addEventListener('error', () => hero.classList.remove('is-film'));
+  reducedMotion.addEventListener('change', updateMotion);
+  updateMotion();
 })();
 </script>
 <script defer src="visit-counter.js?v=20261204-common"></script>
