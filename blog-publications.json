@@ -2,6 +2,20 @@
   "version": 1,
   "entries": [
     {
+      "postId": "biseulsan-20210425",
+      "date": "2021-04-25",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224520688368",
+      "checked": true
+    },
+    {
+      "postId": "bulgapsan-20220227",
+      "date": "2022-02-27",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224520686448",
+      "checked": true
+    },
+    {
       "postId": "bukhansan-20220606",
       "date": "2022-06-06",
       "type": "main",
