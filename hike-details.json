@@ -3755,6 +3755,22 @@
       "parking": "대천공원 공용주차장",
       "difficulty": "보통",
       "hikeDate": "2026-02-18"
+    },
+    "ramblr-11338135": {
+      "updatedAt": "2026-12-17T09:44:37.969Z",
+      "visitsByDate": {
+        "2026-11-07": {
+          "route": "성불사 -> 장산 너덜지대(바위) -> 원점복귀",
+          "start": "성불사",
+          "parking": "성불사 주차장",
+          "difficulty": "쉬움"
+        }
+      },
+      "route": "성불사 -> 장산 너덜지대(바위) -> 원점복귀",
+      "start": "성불사",
+      "parking": "성불사 주차장",
+      "difficulty": "쉬움",
+      "hikeDate": "2026-11-07"
     }
   }
 }
