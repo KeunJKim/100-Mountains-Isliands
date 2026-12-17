@@ -11,6 +11,7 @@
  const otherMapText=':is(.other-map-intro h1,.other-map-intro p,.other-map-panel h2,.other-map-entries button,.other-map-entries button *,.other-map-tools > :is(a,button),.other-map-panel [role="status"],#other-map-search)';
  const alpsDelete=':is(.jk-alps-records,.jk-alps-linked-record) .ux-delete-tools';
  const readableElements=[
+  'main#details.tranggle-page, main#details.tranggle-page *',
   '.ux-record-panel .ux-date-record > :is(h4,.ux-help,.ux-empty)',
   summaryFields+' :is(dt,dd,dd a)',
   '.ux-record-panel .ux-course-dates > :is(span,button)',
