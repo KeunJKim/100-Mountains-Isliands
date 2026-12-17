@@ -16,25 +16,14 @@
 .home-visit-counter .jk-visit-counter{padding-block:5px}
 .home-photo{grid-area:photo;position:relative;aspect-ratio:1349/685;overflow:hidden;container-type:inline-size;background:#d7ebf7}
  .home-photo>.home-photo-image{position:absolute;inset:auto 0 0;width:100%;height:auto;display:block}
-.home-photo>.home-scenery-video,.home-film-shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden}
-.home-photo>.home-scenery-video{object-fit:cover}
-.home-film-shade{background:linear-gradient(180deg,#09233b18 0%,#092c4555 36%,#0b253f3d 58%,#061e3775 100%)}
-.home-film-copy{position:absolute;top:24%;left:12%;right:12%;color:#fff;pointer-events:none;text-align:center;visibility:hidden;text-shadow:0 2px 12px #092031,0 6px 30px #091f30bd}
-.home-film-copy strong{display:block;font-size:clamp(30px,8.1cqw,135px);line-height:1.06;letter-spacing:-.055em;font-weight:800}
-.home-film-copy span{display:block;margin-block-start:1.9cqw;font-size:clamp(13px,2.1cqw,32px);line-height:1.55;font-weight:650;word-break:keep-all}
-.home-photo.is-film>:is(.home-scenery-video,.home-film-shade,.home-film-copy){visibility:visible}
-.stage .home-photo.is-film .hotspot[class*="tile-"]::before{display:none}
-.home-photo.is-film .mobile-art-label{display:none}
+.home-photo>.home-scenery-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;visibility:hidden}
+.home-photo.is-film>.home-scenery-video{visibility:visible}
 .home-video-controls{position:absolute;right:clamp(7px,1.1cqw,18px);bottom:clamp(7px,1.1cqw,18px);z-index:3;display:flex;align-items:center;gap:6px}
 .home-video-controls :is(button,a){min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;border:1px solid #ffffffa8;border-radius:999px;background:#0e2a40e8;color:#fff;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
 .home-video-controls button[hidden]{display:none}
+@media(max-width:700px){.home-video-controls :is(button,a){min-height:35px;padding:4px 9px;font-size:11px}}
 .home-video-controls :is(button,a):hover{background:#174261}
 .home-video-controls :is(button,a):focus-visible{outline:2px solid white;outline-offset:2px}
-.film-sources{margin-top:12px;font-size:12px;color:#34556f}
-.film-sources summary{width:max-content;cursor:pointer}
-.film-sources p{margin:6px 0 0;line-height:1.65}
-.film-sources a{text-decoration:underline}
-@media(max-width:700px){.home-film-copy{top:23%}.home-video-controls :is(button,a){min-height:35px;padding:4px 9px;font-size:11px}}
 .home-picture-menu .hotspot{top:5.13%;height:88.21%}
 .home-photo .hotspot{top:67.4453%;height:16.0584%}
 .completion-badge{position:absolute;top:clamp(3px,1.2cqw,18px);display:grid;justify-items:center;gap:clamp(1px,.2cqw,4px);margin:0;pointer-events:none}
@@ -123,8 +112,6 @@
     <div class="home-photo">
     <img class="home-photo-image" src="home-visual-lower-trail.png" alt="산과 바다가 펼쳐진 산길 바다길 홈페이지. BAC 100대명산 및 섬&amp;산100, 산행 여행 정보, 사진 갤러리, 여행 이야기" width="1349" height="759" fetchpriority="high">
     <video class="home-scenery-video" width="1280" height="650" preload="none" muted playsinline loop aria-hidden="true"></video>
-    <div class="home-film-shade" aria-hidden="true"></div>
-    <div class="home-film-copy" aria-hidden="true"><strong>산길 바다길</strong><span>지식은 깊게, 발걸음은 가볍게</span></div>
     <figure class="completion-badge completion-badge--mountains">
       <img src="home-completion-bac100.webp" width="262" height="340" alt="BAC 100대명산 배지">
       <figcaption>완등</figcaption>
@@ -141,7 +128,7 @@
     <span class="mobile-art-label home-tile-label mobile-mountain-tile" aria-hidden="true">100대명산</span><span class="mobile-art-label home-tile-label mobile-island-tile" aria-hidden="true">섬&amp;산100</span>
     <div class="home-video-controls">
       <button class="home-video-toggle" type="button" hidden>영상 재생</button>
-      <a class="home-film-link" href="home-mountains-and-waves.mp4">영상만 보기</a>
+      <a class="home-film-link" href="home-original-cover-motion.mp4">영상만 보기</a>
     </div>
     </div>
   <nav class="mobile-links" aria-label="휴대전화용 메뉴">
@@ -158,10 +145,6 @@
       <a href="https://blog.naver.com/kunjkim" target="_blank" rel="noopener noreferrer">네이버 산행 블로그</a>
       <a href="https://keunjkim.github.io/">대표 홈</a>
     </div>
-    <details class="film-sources">
-      <summary>대문 영상 출처</summary>
-      <p>Mixkit에서 제공하는 항공 촬영 영상 세 편을 편집했습니다. <a href="https://mixkit.co/free-stock-video/forest-covered-by-mist-at-sunrise-from-the-heights-28339/">안개 낀 산</a> · <a href="https://mixkit.co/free-stock-video/flying-low-over-the-sea-of-a-beach-44392/">해안 비행</a> · <a href="https://mixkit.co/free-stock-video/turquoise-ocean-background-with-foaming-waves-2091/">파도와 물보라</a> · <a href="https://mixkit.co/license/#videoFree">사용 허가</a></p>
-    </details>
   </section>
 </main>
 <dialog class="intro" id="about" aria-labelledby="about-title">
