@@ -15,7 +15,11 @@
 .home-visit-counter{grid-area:visit-counter;min-width:0;background:#f0ebdf}
 .home-visit-counter .jk-visit-counter{padding-block:5px}
 .home-photo{grid-area:photo;position:relative;aspect-ratio:1349/685;overflow:hidden;container-type:inline-size;background:#d7ebf7}
-.home-photo>.home-photo-image{position:absolute;inset:auto 0 0;width:100%;height:auto;display:block}
+.home-photo>.home-photo-image,.home-photo>.home-scenery-video{position:absolute;inset:auto 0 0;width:100%;height:auto;display:block}
+.home-scenery-video{visibility:hidden;pointer-events:none}
+.home-scenery-video.is-ready{visibility:visible}
+.home-video-toggle{position:absolute;right:clamp(6px,1.15cqw,16px);bottom:clamp(6px,1.15cqw,16px);z-index:3;padding:6px 10px;border:1px solid #ffffffb0;border-radius:999px;background:#153449eb;color:#fff;font:inherit;font-size:12px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.home-scenery-video,.home-video-toggle{display:none!important}}
 .home-picture-menu .hotspot{top:5.13%;height:88.21%}
 .home-photo .hotspot{top:67.4453%;height:16.0584%}
 .completion-badge{position:absolute;top:clamp(3px,1.2cqw,18px);display:grid;justify-items:center;gap:clamp(1px,.2cqw,4px);margin:0;pointer-events:none}
@@ -103,6 +107,7 @@
     <div class="home-visit-counter" data-visit-counter></div>
     <div class="home-photo">
     <img class="home-photo-image" src="home-visual-lower-trail.png" alt="산과 바다가 펼쳐진 산길 바다길 홈페이지. BAC 100대명산 및 섬&amp;산100, 산행 여행 정보, 사진 갤러리, 여행 이야기" width="1349" height="759" fetchpriority="high">
+    <video class="home-scenery-video" data-source="home-mist-and-waves.mp4" width="1280" height="720" preload="none" muted playsinline loop aria-hidden="true"></video>
     <figure class="completion-badge completion-badge--mountains">
       <img src="home-completion-bac100.webp" width="262" height="340" alt="BAC 100대명산 배지">
       <figcaption>완등</figcaption>
@@ -117,6 +122,7 @@
     <a class="hotspot tile-gallery" href="gallery.html" aria-label="사진 갤러리 바로가기"><span class="tile-art" aria-hidden="true"></span></a>
     <a class="hotspot tile-stories" href="blog.html" aria-label="여행 이야기 바로가기"><span class="tile-art" aria-hidden="true"></span></a>
     <span class="mobile-art-label home-tile-label mobile-mountain-tile" aria-hidden="true">100대명산</span><span class="mobile-art-label home-tile-label mobile-island-tile" aria-hidden="true">섬&amp;산100</span>
+    <button class="home-video-toggle" type="button" hidden>영상 멈춤</button>
     </div>
   <nav class="mobile-links" aria-label="휴대전화용 메뉴">
     <a href="./">산길 바다길 홈</a><a href="mountains.html">⛰ 100대명산</a><a href="islands.html">🏝 섬&amp;산100</a>
@@ -181,6 +187,45 @@
     if (location.hash === '#about') history.replaceState(history.state, '', location.pathname + location.search);
   });
   openLinkedAbout();
+})();
+</script>
+<script>
+(() => {
+  const video = document.querySelector('.home-scenery-video');
+  const toggle = document.querySelector('.home-video-toggle');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function showStillImage() {
+    video.classList.remove('is-ready');
+    toggle.hidden = true;
+  }
+
+  function syncMotion() {
+    if (reducedMotion.matches) {
+      video.pause();
+      showStillImage();
+      return;
+    }
+    if (!video.hasAttribute('src')) video.src = video.dataset.source;
+    video.play().catch(showStillImage);
+  }
+
+  video.addEventListener('playing', () => {
+    if (reducedMotion.matches) return;
+    video.classList.add('is-ready');
+    toggle.textContent = '영상 멈춤';
+    toggle.hidden = false;
+  });
+  video.addEventListener('pause', () => {
+    toggle.textContent = '영상 재생';
+  });
+  video.addEventListener('error', showStillImage);
+  toggle.addEventListener('click', () => {
+    if (video.paused) syncMotion();
+    else video.pause();
+  });
+  reducedMotion.addEventListener('change', syncMotion);
+  syncMotion();
 })();
 </script>
 <script defer src="visit-counter.js?v=20261204-common"></script>
