@@ -2,6 +2,76 @@
   "version": 1,
   "entries": [
     {
+      "postId": "sobaeksan-20250607",
+      "date": "2025-06-07",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224524186492",
+      "checked": true
+    },
+    {
+      "postId": "sobaeksan-20240218",
+      "date": "2024-02-18",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224524185843",
+      "checked": true
+    },
+    {
+      "postId": "sobaeksan-20220403",
+      "date": "2022-04-03",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224524185321",
+      "checked": true
+    },
+    {
+      "postId": "seoraksan-20260517",
+      "date": "2026-05-17",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224524184614",
+      "checked": true
+    },
+    {
+      "postId": "seoraksan-20241020",
+      "date": "2024-10-20",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224524184001",
+      "checked": true
+    },
+    {
+      "postId": "seoraksan-20230807",
+      "date": "2023-08-07",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224524183337",
+      "checked": true
+    },
+    {
+      "postId": "seoraksan-20230702",
+      "date": "2023-07-02",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224524182634",
+      "checked": true
+    },
+    {
+      "postId": "seonunsan-20220228",
+      "date": "2022-02-28",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224524181671",
+      "checked": true
+    },
+    {
+      "postId": "samaksan-20230304",
+      "date": "2023-03-04",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224524180117",
+      "checked": true
+    },
+    {
+      "postId": "biseulsan-20250427",
+      "date": "2025-04-27",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224524178996",
+      "checked": true
+    },
+    {
       "postId": "biseulsan-20210425",
       "date": "2021-04-25",
       "type": "main",
