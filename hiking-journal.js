@@ -14,6 +14,10 @@
  #article-body.jk-hiking-journal p{font-size:17px!important;line-height:1.8!important;margin:0 0 16px!important;padding-inline-start:1em!important;text-indent:0!important;white-space:pre-line;overflow-wrap:anywhere}
  #article-body.jk-hiking-journal p:not(.jk-journal-description){line-height:1.7!important}
  #article-body.jk-hiking-journal p.jk-journal-description{text-indent:1em!important}
+ /* Left-aligned journal template. Keep media, captions and number cells independent. */
+ #article-body.jk-hiking-journal.jk-journal-left > :is(p,h3){text-align:left!important;text-indent:0!important;padding-inline-start:0!important}
+ html body #article-body.jk-journal-left a{color:#1e6494!important;text-decoration:none!important}
+ #article-body.jk-journal-left a:is(:hover,:focus-visible){background-color:#e3eef5}
  #article-body.jk-hiking-journal h3{font-size:21px!important;line-height:1.45!important;margin:28px 0 12px!important;padding-top:14px;padding-bottom:0;border-top:1px solid #cdbd9f;border-bottom:0}
  #article-body.jk-hiking-journal h3::before{content:'◆';display:inline-block;margin-right:8px;color:#426348;font-size:.75em;vertical-align:2px}
  .jk-journal-overview{width:100%;margin:0;border:1px solid #ccd8cf;border-top:3px solid #557760;border-radius:9px;border-collapse:separate;border-spacing:0;overflow:hidden;table-layout:fixed;background:#fdfefa;color:#263a2e;font-size:16px;line-height:1.5}
@@ -73,6 +77,7 @@
  `;
  document.head.append(style);
  // New publications use plain numbers. Edits retain the publication's original creation date.
+ const leftAlignedSince=Date.parse('2026-12-18T00:00:00Z');
  const plainOverviewNumbersSince=Date.parse('2026-12-06T04:25:43Z');
  let detailsRequest;
  function appendOverviewRow(rows,label,value,numberSuffix){
@@ -194,10 +199,11 @@
   return rest.join('\n\n');
  }
  window.JKHikingJournal={renderTransport,render(post,{body,photos,showLight,bodyText=post.body}){
-  body.classList.remove('jk-hiking-journal','jk-journal-with-lead');photos.classList.remove('jk-journal-hero');
+  body.classList.remove('jk-hiking-journal','jk-journal-with-lead','jk-journal-left');photos.classList.remove('jk-journal-hero');
   if(post.journal?.version!==1)return false;
   body.replaceChildren();photos.replaceChildren();body.classList.add('jk-hiking-journal','jk-journal-with-lead');photos.classList.add('jk-journal-hero');
   const used=new Set(),items=post.photos||[],journal=post.journal;
+  if(Date.parse(post.createdAt)>=leftAlignedSince)body.classList.add("jk-journal-left");
   const numberSuffix=Date.parse(post.createdAt)>=plainOverviewNumbersSince?'':'.';
   const media=journal.media||[];
   const headings=journal.headings||[];
