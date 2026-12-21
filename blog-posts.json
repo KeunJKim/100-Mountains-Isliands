@@ -24,6 +24,7 @@
     "journal": {
       "version": 1,
       "heroScale": 0.88,
+      "keepRegionalTitle": true,
       "lead": true,
       "heroCaption": "① 오전 11시 5분, 장안산 상봉에서 스틱을 높이 들고.",
       "headings": [
@@ -113,6 +114,7 @@
     "journal": {
       "version": 1,
       "heroScale": 0.88,
+      "keepRegionalTitle": true,
       "lead": true,
       "heroCaption": "① 오전 11시 정각, 응봉산 정상석 앞에서.",
       "headings": [
@@ -196,6 +198,7 @@
     "journal": {
       "version": 1,
       "heroScale": 0.88,
+      "keepRegionalTitle": true,
       "lead": true,
       "heroCaption": "① 오후 3시 46분, 해와 소나무를 배경으로 유명산 정상에서.",
       "headings": [
@@ -262,6 +265,7 @@
     "journal": {
       "version": 1,
       "heroScale": 0.88,
+      "keepRegionalTitle": true,
       "lead": true,
       "heroCaption": "월출산 천황봉 정상사진은 인증일 전날인 2021년 4월 10일 촬영했다.",
       "headings": [
@@ -350,6 +354,7 @@
     "journal": {
       "version": 1,
       "heroScale": 0.88,
+      "keepRegionalTitle": true,
       "lead": true,
       "heroCaption": "① 오전 10시 54분, 눈 쌓인 월악산 영봉에서.",
       "headings": [
@@ -438,6 +443,7 @@
     "journal": {
       "version": 1,
       "heroScale": 0.88,
+      "keepRegionalTitle": true,
       "lead": true,
       "heroCaption": "① 10시 40분, 운장대 정상석 양옆에 선 두 사람.",
       "headings": [
@@ -525,6 +531,7 @@
     "journal": {
       "version": 1,
       "heroScale": 0.88,
+      "keepRegionalTitle": true,
       "lead": true,
       "heroCaption": "① 오전 9시 12분, 비로봉 정상석을 사이에 두고 서로를 바라보며.",
       "headings": [

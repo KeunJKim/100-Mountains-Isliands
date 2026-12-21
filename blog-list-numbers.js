@@ -53,6 +53,10 @@
      return isIsland?place+' · '+ref.certificationPoint:place;
     }).join(isIsland?' / ':'·')+suffix;
    }
+   // 이미 확정한 산 이름과 지역은 제목에만 두고 한 줄 도입을 보존한다.
+   if(!isIsland && post.journal?.keepRegionalTitle && refs.length===1 &&
+      description.startsWith(refs[0].name+'(') && description.endsWith(')'))
+    return {...post,title:api.title(description,refs)};
    const displayName=label(true);
    const knownTitles=[displayName,label(false),refs.map(ref=>ref.name).join('·'),post.body.split('\n')[0]];
    const body=description&&!knownTitles.includes(description)?description+'\n\n'+post.body:post.body;
