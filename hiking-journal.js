@@ -70,6 +70,8 @@
  .jk-journal-photo-row .jk-journal-figure button{width:100%;background:transparent!important}
  .jk-journal-photo-row .jk-journal-figure img{width:100%;height:auto;max-height:none;object-fit:contain}
  #article-photos.jk-journal-hero{display:block;margin:18px 0 26px!important}
+ #article-photos.jk-journal-hero.jk-compact-cover > figure > button{width:48%}
+ .reader #article-photos.jk-journal-hero.jk-compact-cover > figure > button > img{max-height:254.4px!important}
  #article-photos.jk-journal-hero:empty{display:none;margin:0!important}
  #article-body.jk-hiking-journal a{font-size:inherit!important;line-height:inherit!important;text-decoration:underline;text-underline-offset:3px}
  #article-body.jk-hiking-journal.jk-journal-with-lead > p:first-child{font-size:19px!important}
@@ -199,7 +201,7 @@
   return rest.join('\n\n');
  }
  window.JKHikingJournal={renderTransport,render(post,{body,photos,showLight,bodyText=post.body}){
-  body.classList.remove('jk-hiking-journal','jk-journal-with-lead','jk-journal-left');photos.classList.remove('jk-journal-hero');
+  body.classList.remove('jk-hiking-journal','jk-journal-with-lead','jk-journal-left');photos.classList.remove('jk-journal-hero','jk-compact-cover');
   if(post.journal?.version!==1)return false;
   body.replaceChildren();photos.replaceChildren();body.classList.add('jk-hiking-journal','jk-journal-with-lead');photos.classList.add('jk-journal-hero');
   const used=new Set(),items=post.photos||[],journal=post.journal;
@@ -219,6 +221,7 @@
    const f=document.createElement('figure'),b=document.createElement('button'),img=document.createElement('img'),c=document.createElement('figcaption');
    f.className='jk-journal-figure';b.type='button';b.setAttribute('aria-label',(caption||post.title)+' 크게 보기');img.src=src;img.alt=caption||post.title;img.loading='lazy';b.append(img);b.onclick=()=>showLight(lightItems,i);c.textContent=caption||post.title;f.append(b,c);target.append(f);
   }
+  if(!heroMedia.length && journal.heroScale===0.8)photos.classList.add('jk-compact-cover');
   if(heroMedia.length)mediaGroup(heroMedia,photos);
   else if(!journal.media?.some(m=>m.src===items[0]))figure(items[0],journal.heroCaption,photos);
   function mediaGroup(media,container=body){

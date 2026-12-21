@@ -2,6 +2,34 @@
   "version": 1,
   "entries": [
     {
+      "postId": "yonghwasan-20230323",
+      "date": "2023-03-23",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224525295117",
+      "checked": true
+    },
+    {
+      "postId": "yongbongsan-20211226",
+      "date": "2021-12-26",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224525293794",
+      "checked": true
+    },
+    {
+      "postId": "yongmunsan-20230312",
+      "date": "2023-03-12",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224525292549",
+      "checked": true
+    },
+    {
+      "postId": "oseosan-20211226",
+      "date": "2021-12-26",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224525290841",
+      "checked": true
+    },
+    {
       "postId": "obongsan-20230323",
       "date": "2023-03-23",
       "type": "main",
