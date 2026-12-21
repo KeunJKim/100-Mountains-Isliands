@@ -2,6 +2,41 @@
   "version": 1,
   "entries": [
     {
+      "postId": "jaeyaksan-20240102",
+      "date": "2024-01-02",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224525563318",
+      "checked": true
+    },
+    {
+      "postId": "jaeyaksan-20230416",
+      "date": "2023-04-16",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224525562022",
+      "checked": true
+    },
+    {
+      "postId": "jaeyaksan-20230108",
+      "date": "2023-01-08",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224525560766",
+      "checked": true
+    },
+    {
+      "postId": "jaeyaksan-20220203",
+      "date": "2022-02-03",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224525559576",
+      "checked": true
+    },
+    {
+      "postId": "jaeyaksan-20210207",
+      "date": "2021-02-07",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224525558481",
+      "checked": true
+    },
+    {
       "postId": "jangansan-20220409",
       "date": "2022-04-09",
       "type": "main",

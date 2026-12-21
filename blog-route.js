@@ -36,6 +36,12 @@
   try{return new URL(a,document.baseURI).href===new URL(b,document.baseURI).href;}catch{return false;}
  }
  function galleryLink(post,route){
+  // Some repeat visits have their own Yeongnam Alps photo album.
+  if(route.gallery && route.gallery===post.recordGallery){
+   const target=new URL(route.gallery,document.baseURI);
+   if(target.origin===new URL(document.baseURI).origin && target.pathname===new URL('gallery.html',document.baseURI).pathname &&
+      target.searchParams.get('date')===route.date && /^o-\d+$/.test(target.searchParams.get('album')))return target.href;
+  }
   const album=(post.listIds||[]).find(id=>/^[mi]-\d+$/.test(id));
   if(!album)return;
   const url=new URL('gallery.html',document.baseURI);
