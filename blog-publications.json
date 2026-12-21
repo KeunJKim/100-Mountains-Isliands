@@ -2,6 +2,48 @@
   "version": 1,
   "entries": [
     {
+      "postId": "sinbulsan-20220129",
+      "date": "2022-01-29",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224524688864",
+      "checked": true
+    },
+    {
+      "postId": "sinbulsan-20210206",
+      "date": "2021-02-06",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224524687433",
+      "checked": true
+    },
+    {
+      "postId": "sinbulsan-20260201",
+      "date": "2026-02-01",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224524686938",
+      "checked": true
+    },
+    {
+      "postId": "suraksan-20221015",
+      "date": "2022-10-15",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224524685886",
+      "checked": true
+    },
+    {
+      "postId": "songnisan-20221030",
+      "date": "2022-10-30",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224524684314",
+      "checked": true
+    },
+    {
+      "postId": "soyosan-20230325",
+      "date": "2023-03-25",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224524682531",
+      "checked": true
+    },
+    {
       "postId": "sobaeksan-20250607",
       "date": "2025-06-07",
       "type": "main",
