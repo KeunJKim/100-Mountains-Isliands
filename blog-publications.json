@@ -2,6 +2,41 @@
   "version": 1,
   "entries": [
     {
+      "postId": "obongsan-20230323",
+      "date": "2023-03-23",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224525119253",
+      "checked": true
+    },
+    {
+      "postId": "odaesan-20261102",
+      "date": "2026-11-02",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224525117786",
+      "checked": true
+    },
+    {
+      "postId": "odaesan-20230814",
+      "date": "2023-08-14",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224525116309",
+      "checked": true
+    },
+    {
+      "postId": "odaesan-20211009",
+      "date": "2021-10-09",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224525115099",
+      "checked": true
+    },
+    {
+      "postId": "yeoninsan-20230324",
+      "date": "2023-03-24",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224525114272",
+      "checked": true
+    },
+    {
       "postId": "sinbulsan-20220129",
       "date": "2022-01-29",
       "type": "main",
