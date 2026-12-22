@@ -207,7 +207,7 @@
   if(post.journal?.version!==1)return false;
   body.replaceChildren();photos.replaceChildren();body.classList.add('jk-hiking-journal','jk-journal-with-lead');photos.classList.add('jk-journal-hero');
   const used=new Set(),items=post.photos||[],journal=post.journal;
-  if(Date.parse(post.createdAt)>=leftAlignedSince)body.classList.add("jk-journal-left");
+  if(post.journal?.alignLeft||Date.parse(post.createdAt)>=leftAlignedSince)body.classList.add("jk-journal-left");
   const numberSuffix=Date.parse(post.createdAt)>=plainOverviewNumbersSince?'':'.';
   const media=journal.media||[];
   const headings=journal.headings||[];

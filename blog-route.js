@@ -71,14 +71,14 @@
   }
  }
  function addRoute(section,route,post,showLight,showHeading=true){
-  if(showHeading)section.append(node('h3',route.image?'산행 코스 개략도':'GPS 산행 지도'));
+  if(showHeading)section.append(node('h3',route.referenceTrail?'참고 등산로 지도':route.image?'산행 코스 개략도':'GPS 산행 지도'));
   if(route.image){
    const figure=node('figure'),img=node('img'),caption=node('figcaption',route.note);
    img.src=route.image;img.loading='lazy';img.alt='중계소 부근에서 가야봉 정상까지의 왕복 동선';
    figure.append(img,caption);section.append(figure);return;
   }
   const canvas=node('div');
-  canvas.className='jk-blog-map';canvas.setAttribute('aria-label','GPS 산행 경로와 사진 촬영 지점');
+  canvas.className='jk-blog-map';canvas.setAttribute('aria-label',route.referenceTrail?'참고 등산로와 사진 위치':'GPS 산행 경로와 사진 촬영 지점');
   section.append(canvas);
   const photos=post.photos||[];
   const pins=(Array.isArray(route.pins)?route.pins:[]).filter(pin=>pin?.src&&Array.isArray(pin.point)&&photos.some(src=>samePhoto(src,pin.src)));
@@ -87,7 +87,7 @@
    else window.open(pin.src,'_blank','noopener,noreferrer');
   };
   if(pins.length){
-   const note=node('span','주황색 점은 사진 촬영 시각을 GPS 기록과 대조해 추정한 위치입니다. 점을 누르면 사진이 열립니다.');
+   const note=node('span',route.referenceTrail?'산행 메모와 공개 등산로로 그린 참고 지도입니다. 숫자를 누르면 사진이 열립니다.':'주황색 점은 사진 촬영 시각을 GPS 기록과 대조해 추정한 위치입니다. 점을 누르면 사진이 열립니다.');
    note.className='jk-blog-route-note';section.append(note);
    const links=node('div');links.className='jk-blog-map-photo-links';
    for(const pin of pins){
@@ -104,7 +104,7 @@
   const show=()=>draw(canvas,route,pins,openPhoto).catch(()=>{
    if(!canvas.isConnected)return;
    canvas.remove();
-   const notice=node('span','지도를 불러오지 못했습니다. GPS 원본 기록에서 경로를 볼 수 있습니다.');
+   const notice=node('span',route.referenceTrail?'지도를 불러오지 못했습니다. 아래 산행 코스를 확인하세요.':'지도를 불러오지 못했습니다. GPS 원본 기록에서 경로를 볼 수 있습니다.');
    notice.className='jk-blog-route-note';section.insertBefore(notice,source);
   });
   if(!('IntersectionObserver' in window)){void show();return;}

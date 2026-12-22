@@ -299,6 +299,22 @@ function renderSummary(box,kind,rec,values=summaryValues(box,kind,rec)){
  box.replaceChildren(heading);
  if(!rec.listDetail)box.append(el('p','기존 BAC 인증일과 인증지 정보는 그대로 보존합니다. 아래 정보에서 추가·수정하거나 날짜별 산행 기록을 삭제·복원할 수 있습니다.'));
  renderReference(box,values[0]);
+ const trail=publicData[kind]?.[keyOf(rec)]?.referenceTrail;
+ if(kind==='mountains'&&trail?.points?.length>1&&typeof window.JKRenderReferenceMap==='function'){
+  const visit=[...parent.querySelectorAll('.visit')].find(v=>visitDate(v)===trail.date);
+  if(visit&&!visit.querySelector('.hike-map,.tranggle-gps-map')){
+   const map=el('div',null,'hike-map');
+   map.setAttribute('data-reference-trail','');
+   map.setAttribute('aria-label',rec.name+' 참고 등산로');
+   const source=el('a','© OpenStreetMap 기여자 · 등산로 출처 ↗');
+   source.href='https://www.openstreetmap.org/copyright';source.target='_blank';source.rel='noopener';
+   for(const p of visit.querySelectorAll(":scope > p.muted"))if(p.textContent.startsWith("산행 날짜 기록만"))p.remove();
+   visit.prepend(el('h4',rec.name+' 참고 등산로 · 당일 GPS 미확보'),el('p',values[0].referenceRoute,'hike-course'),map,source);
+   const heading=visit.querySelector('h3');
+   if(heading)visit.prepend(heading);
+   window.JKRenderReferenceMap(map,[trail.points],trail.points);
+  }
+ }
  const cards=values.map(value=>summaryCard(box,kind,rec,value));
  showRecordDates(box,cards);
  box.append(...cards);

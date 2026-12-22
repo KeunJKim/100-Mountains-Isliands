@@ -2,6 +2,48 @@
   "version": 1,
   "entries": [
     {
+      "postId": "cheongwansan-20210411",
+      "date": "2021-04-11",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224526120473",
+      "checked": true
+    },
+    {
+      "postId": "jirisan-cheonwangbong-20220703",
+      "date": "2022-07-03",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224526119367",
+      "checked": true
+    },
+    {
+      "postId": "juheulsan-20230212",
+      "date": "2023-02-12",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224526118008",
+      "checked": true
+    },
+    {
+      "postId": "juwangsan-20210710",
+      "date": "2021-07-10",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224526116196",
+      "checked": true
+    },
+    {
+      "postId": "joryeongsan-20230211",
+      "date": "2023-02-11",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224526114993",
+      "checked": true
+    },
+    {
+      "postId": "jogyesan-20220116",
+      "date": "2022-01-16",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224526113843",
+      "checked": true
+    },
+    {
       "postId": "jaeyaksan-20240102",
       "date": "2024-01-02",
       "type": "main",
