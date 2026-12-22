@@ -2,6 +2,20 @@
   "version": 1,
   "entries": [
     {
+      "postId": "cheontaesan-20220827",
+      "date": "2022-08-27",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224526167474",
+      "checked": true
+    },
+    {
+      "postId": "cheonseongsan-20210403",
+      "date": "2021-04-03",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224526165726",
+      "checked": true
+    },
+    {
       "postId": "cheongwansan-20210411",
       "date": "2021-04-11",
       "type": "main",
