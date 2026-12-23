@@ -4823,6 +4823,22 @@
       "difficulty": "보통",
       "hikeDate": "2026-01-25"
     },
+    "10159140": {
+      "updatedAt": "2026-12-23T04:13:23.428Z",
+      "visitsByDate": {
+        "2026-03-01": {
+          "route": "반야암 -> 영축산정상 -> 반야암",
+          "start": "반야암",
+          "parking": "반야암 주차장",
+          "difficulty": "어려움"
+        }
+      },
+      "route": "반야암 -> 영축산정상 -> 반야암",
+      "start": "반야암",
+      "parking": "반야암 주차장",
+      "difficulty": "어려움",
+      "hikeDate": "2026-03-01"
+    },
     "10622177": {
       "updatedAt": "2026-12-23T04:11:56.454Z",
       "visitsByDate": {
