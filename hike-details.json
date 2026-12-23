@@ -5068,6 +5068,22 @@
       "difficulty": "어려움",
       "notes": "도토리 많음",
       "hikeDate": "2026-09-25"
+    },
+    "photo-a-goheonsan-20210227": {
+      "updatedAt": "2026-12-23T05:11:09.258Z",
+      "visitsByDate": {
+        "2021-02-27": {
+          "route": "만항재 -> 고헌산서봉 -> 고헌산정상 -> 원점복귀",
+          "start": "만항재 주차장",
+          "parking": "만항재 주차장",
+          "difficulty": "보통"
+        }
+      },
+      "route": "만항재 -> 고헌산서봉 -> 고헌산정상 -> 원점복귀",
+      "start": "만항재 주차장",
+      "parking": "만항재 주차장",
+      "difficulty": "보통",
+      "hikeDate": "2021-02-27"
     }
   }
 }
