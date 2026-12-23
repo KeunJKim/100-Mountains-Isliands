@@ -5230,6 +5230,22 @@
       "parking": "석골사 주차장",
       "difficulty": "보통",
       "hikeDate": "2021-03-07"
+    },
+    "photo-a-munboksan-20210523": {
+      "updatedAt": "2026-12-23T05:37:14.388Z",
+      "visitsByDate": {
+        "2021-05-23": {
+          "route": "운문재 -> 신원봉 -> 학대산 -> 문복산 정상 -> 원점복귀",
+          "start": "운문재",
+          "parking": "운문재 도로 주차장",
+          "difficulty": "보통"
+        }
+      },
+      "route": "운문재 -> 신원봉 -> 학대산 -> 문복산 정상 -> 원점복귀",
+      "start": "운문재",
+      "parking": "운문재 도로 주차장",
+      "difficulty": "보통",
+      "hikeDate": "2021-05-23"
     }
   }
 }
