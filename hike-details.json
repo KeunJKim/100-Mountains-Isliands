@@ -4818,6 +4818,12 @@
       "parking": "운문사 주차장",
       "difficulty": "보통",
       "hikeDate": "2026-10-30"
+    },
+    "ramblr-11130394": {
+      "hiddenVisitDates": [
+        "2026-09-28"
+      ],
+      "updatedAt": "2026-12-23T06:29:57.515Z"
     }
   },
   "alps": {
