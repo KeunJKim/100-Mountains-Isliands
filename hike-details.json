@@ -86,7 +86,7 @@
       "weather": "",
       "notes": "",
       "blogUrl": "https://keunjkim.github.io/100-Mountains-Isliands/blog.html#post-gajisan-munboksan-20210523",
-      "updatedAt": "2026-12-03T02:05:57.930Z",
+      "updatedAt": "2026-12-23T02:25:43.761Z",
       "introduction": "영남알프스의 최고봉 1,241m 문복산 연계산행",
       "visitsByDate": {
         "2021-02-27": {
@@ -174,7 +174,10 @@
           "parking": "석남터널 밀양방향 주차장",
           "difficulty": "보통"
         }
-      }
+      },
+      "hiddenVisitDates": [
+        "2004-01-02"
+      ]
     },
     "6": {
       "hikeDate": "2023-05-29",
