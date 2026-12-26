@@ -35,6 +35,9 @@
  function samePhoto(a,b){
   try{return new URL(a,document.baseURI).href===new URL(b,document.baseURI).href;}catch{return false;}
  }
+ function referenceDate(route){
+  return route.referenceTrail && /^\d{4}-\d{2}-\d{2}$/.test(route.referenceDate) ? route.referenceDate : '';
+ }
  function galleryLink(post,route){
   // Some repeat visits have their own Yeongnam Alps photo album.
   if(route.gallery && route.gallery===post.recordGallery){
@@ -45,7 +48,7 @@
   const album=(post.listIds||[]).find(id=>/^[mi]-\d+$/.test(id));
   if(!album)return;
   const url=new URL('gallery.html',document.baseURI);
-  url.search=new URLSearchParams({group:album.startsWith('i-')?'island':'mountain',album,date:route.date});
+  url.search=new URLSearchParams({group:album.startsWith('i-')?'island':'mountain',album,date:referenceDate(route)||route.date});
   return url.href;
  }
  async function draw(container,route,pins,openPhoto){
@@ -87,7 +90,7 @@
    else window.open(pin.src,'_blank','noopener,noreferrer');
   };
   if(pins.length){
-   const note=node('span',route.referenceTrail?'산행 메모와 공개 등산로로 그린 참고 지도입니다. 숫자를 누르면 사진이 열립니다.':'주황색 점은 사진 촬영 시각을 GPS 기록과 대조해 추정한 위치입니다. 점을 누르면 사진이 열립니다.');
+   const note=node('span',referenceDate(route)?referenceDate(route)+' 산행에서 가져온 참고 경로입니다. 숫자를 누르면 사진이 열립니다.':route.referenceTrail?'산행 메모와 공개 등산로로 그린 참고 지도입니다. 숫자를 누르면 사진이 열립니다.':'주황색 점은 사진 촬영 시각을 GPS 기록과 대조해 추정한 위치입니다. 점을 누르면 사진이 열립니다.');
    note.className='jk-blog-route-note';section.append(note);
    const links=node('div');links.className='jk-blog-map-photo-links';
    for(const pin of pins){
@@ -97,7 +100,7 @@
    section.append(links);
   }
   const gallery=galleryLink(post,route);
-  if(gallery){const link=node('a','이 날짜의 사진 모아 보기 →');link.href=gallery;link.className='jk-blog-route-note';section.append(link);}
+  if(gallery){const link=node('a',referenceDate(route)?referenceDate(route)+' 참고 사진 모아 보기 →':'이 날짜의 사진 모아 보기 →');link.href=gallery;link.className='jk-blog-route-note';section.append(link);}
   const source=node('a',route.sourceLabel||'GPS 원본 기록 보기 ↗');
   source.className='jk-blog-route-note';source.href=route.source;source.target='_blank';source.rel='noopener noreferrer';
   section.append(source);

@@ -2,6 +2,27 @@
   "version": 1,
   "entries": [
     {
+      "postId": "hambaeksan-20230808",
+      "date": "2023-08-08",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224531468632",
+      "checked": true
+    },
+    {
+      "postId": "hambaeksan-20220320",
+      "date": "2022-03-20",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224531466806",
+      "checked": true
+    },
+    {
+      "postId": "hambaeksan-20210126",
+      "date": "2021-01-26",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224531465112",
+      "checked": true
+    },
+    {
       "postId": "hallasan-20230606",
       "date": "2023-06-06",
       "type": "main",
