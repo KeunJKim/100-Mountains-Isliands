@@ -2,6 +2,41 @@
   "version": 1,
   "entries": [
     {
+      "postId": "hallasan-20230606",
+      "date": "2023-06-06",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224531450698",
+      "checked": true
+    },
+    {
+      "postId": "hallasan-20230605",
+      "date": "2023-06-05",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224531449152",
+      "checked": true
+    },
+    {
+      "postId": "hallasan-20230603",
+      "date": "2023-06-03",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224531447758",
+      "checked": true
+    },
+    {
+      "postId": "paryeongsan-20220313",
+      "date": "2022-03-13",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224531446310",
+      "checked": true
+    },
+    {
+      "postId": "palbongsan-hongcheon-20230311",
+      "date": "2023-03-11",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224531444876",
+      "checked": true
+    },
+    {
       "postId": "palgongsan-20210925",
       "date": "2021-09-25",
       "type": "main",
