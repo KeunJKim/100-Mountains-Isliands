@@ -842,7 +842,7 @@
       "heroCaption": "① 17:48 화악산 중봉 표지석 앞에 나란히 서서.",
       "headings": [
         "산행 한눈에",
-        "사진 한가운데 작은 사람",
+        "푸른하늘 한가운데서",
         "중봉 두 글자를 사이에 두고",
         "해가 있는 쪽으로",
         "GPS 산행 지도",
@@ -858,7 +858,7 @@
       "photoViewerOrder": "gps",
       "media": [
         {
-          "section": "사진 한가운데 작은 사람",
+          "section": "푸른하늘 한가운데서",
           "src": "https://keunjkim.github.io/100-Mountains-Isliands/photos/update-20261120-67f6a72b99885b32708be703.webp",
           "caption": "17:34 두 팔을 벌리고"
         },
@@ -868,7 +868,7 @@
           "caption": "17:51 모자 위로 내려온 햇살"
         },
         {
-          "section": "중봉 두 글자를 사이에 두고",
+          "section": "해가 있는 쪽으로",
           "src": "https://keunjkim.github.io/100-Mountains-Isliands/photos/update-20261120-3576ff18534ad5e137aa4a0e.webp",
           "caption": "17:53 정상석 옆으로 길어진 그림자"
         }
@@ -885,7 +885,7 @@
     "createdAt": "2026-12-27T11:19:27Z",
     "updatedAt": "2026-12-28T03:45:30.891Z",
     "recordGallery": "https://keunjkim.github.io/100-Mountains-Isliands/gallery.html?album=m-96&date=2023-03-23",
-    "related": ""
+    "related": "https://blog.naver.com/kunjkim/224532898008"
   },
   {
     "id": "hambaeksan-20230808",
