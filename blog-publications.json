@@ -2,6 +2,55 @@
   "version": 1,
   "entries": [
     {
+      "postId": "gaudo-20250412",
+      "date": "2025-04-12",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534443830",
+      "checked": true
+    },
+    {
+      "postId": "gaudo-20240807",
+      "date": "2024-08-07",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534442193",
+      "checked": true
+    },
+    {
+      "postId": "wido-20250805",
+      "date": "2025-08-05",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534440386",
+      "checked": true
+    },
+    {
+      "postId": "eocheongdo-20260524",
+      "date": "2026-05-24",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534438615",
+      "checked": true
+    },
+    {
+      "postId": "sinsido-20231004",
+      "date": "2023-10-04",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534437132",
+      "checked": true
+    },
+    {
+      "postId": "seonyudo-20260504",
+      "date": "2026-05-04",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534435505",
+      "checked": true
+    },
+    {
+      "postId": "seonyudo-20231004",
+      "date": "2023-10-04",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534433896",
+      "checked": true
+    },
+    {
       "postId": "bangchukdo-20250809",
       "date": "2025-08-09",
       "type": "main",
