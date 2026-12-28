@@ -138,7 +138,7 @@ html body #admin-view .saved button{font-size:14px!important;padding:6px 10px!im
 <li><strong>섬&amp;산100</strong> — GPS 산행 지도 → 다음 방문 참고 → 다른 등산 코스 → 탐방로 개방·통제 → 계절별 주의 구간과 장비 → 해시태그</li>
 <li><strong>100대명산·영남알프스·명산외산행</strong> — GPS 산행 지도 → 계절별 주의 구간과 장비 → 다른 등산 코스 → 탐방로 개방·통제 → 다음 방문 참고 → 해시태그</li>
 </ul>
-<div class="row"><button type="button" class="button" id="insert-island-guide">섬 교통·배편 표와 방문 참고 틀</button><button type="button" class="button" id="insert-linked-guide">같은 날 산행 틀</button></div></details><label for="body">산행기 본문</label><textarea id="body" required placeholder="산행 코스와 시간, 현장 풍경, 경험을 적어주세요. 줄바꿈은 그대로 표시됩니다."></textarea><label for="related">관련 네이버 블로그 글 주소 <span>(선택)</span></label><input id="related" placeholder="https://blog.naver.com/..." type="url"><label for="photo-files">컴퓨터 사진 첨부 <span>(한 번에 최대 8장)</span></label><input id="photo-files" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="hint">JPG·PNG·WEBP 가능. 사진은 긴 변 1600px 이하의 JPG로 자동 축소합니다. 기존 사진은 아래에서 개별 제거할 수 있습니다.</p><div id="existing-photos" class="saved"></div><label for="record-gps">이 산행의 GPS 경로</label><select id="record-gps"><option value="">기존 연결 사용 또는 미등록</option></select><div id="blog-publish-review" hidden aria-live="polite"></div><div class="row"><button class="button primary" id="save" type="submit">글 게시하기</button></div></form></div><p id="status" class="status" role="status" aria-live="polite"></p></section>
+<div class="row"><button type="button" class="button" id="insert-island-guide">섬 교통·배편 표와 방문 참고 틀</button><button type="button" class="button" id="insert-linked-guide">같은 날 산행 틀</button></div></details><label for="body">산행기 본문</label><textarea id="body" required placeholder="산행 코스와 시간, 현장 풍경, 경험을 적어주세요. 줄바꿈은 그대로 표시됩니다."></textarea><label for="related">관련 네이버 블로그 글 주소 <span>(선택 · 주소 없이도 게시 가능)</span></label><input id="related" placeholder="https://blog.naver.com/..." type="url"><label for="photo-files">컴퓨터 사진 첨부 <span>(한 번에 최대 8장)</span></label><input id="photo-files" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="hint">JPG·PNG·WEBP 가능. 사진은 긴 변 1600px 이하의 JPG로 자동 축소합니다. 기존 사진은 아래에서 개별 제거할 수 있습니다.</p><div id="existing-photos" class="saved"></div><label for="record-gps">이 산행의 GPS 경로</label><select id="record-gps"><option value="">기존 연결 사용 또는 미등록</option></select><div id="blog-publish-review" hidden aria-live="polite"></div><div class="row"><button class="button primary" id="save" type="submit">글 게시하기</button></div></form></div><p id="status" class="status" role="status" aria-live="polite"></p></section>
 <section id="blog-record-manager" class="panel admin hidden" data-nosnippet aria-labelledby="blog-record-title"><div class="row"><h2 id="blog-record-title">산행 기록 통합 관리</h2><button class="button" id="records-back" type="button">← 글쓰기 돌아가기</button></div></section>
 </main>
 <section class="wrap seo-topics" aria-label="산행 검색 주제"><a href="mountains.html">#블랙야크</a><a href="mountains.html">#블랙야크알파인클럽</a><a href="mountains.html">#BAC100</a><a href="mountains.html">#100대명산</a><a href="islands.html">#섬앤산100</a><a href="islands.html">#섬산행</a><a href="yeongnam-alps.html">#영남알프스9봉</a><a href="overseas-trekking.html">#해외트래킹</a><a href="overseas-trekking.html">#트레킹</a><a href="mountains-map.html">#산행코스</a><a href="mountains-map.html">#GPX산행지도</a><a href="blog.html">#산행기록</a><a href="gallery.html">#등산사진</a><a href="index.html">#김종근</a><a href="index.html">#JK의산하정복</a><a href="mountains.html">#블랙야크100대명산</a><a href="mountains.html">#블랙야크명산100</a><a href="islands.html">#블랙야크섬&amp;산100</a></section>
@@ -147,7 +147,7 @@ html body #admin-view .saved button{font-size:14px!important;padding:6px 10px!im
 <script src="hiking-journal.js?v=58750b9-cover-align35"></script>
 <script src="blog-list-numbers.js?v=00798fa-regional-title"></script>
 <script src="blog-route.js?v=20261222-reference-trail"></script>
-<script src="blog-records.js?v=20261205"></script>
+<script src="blog-records.js?v=20261228"></script>
 <script src="blog-record-manager.js?v=20261205"></script>
 <script>
 (()=>{
@@ -370,7 +370,7 @@ async function syncGps(){
  }catch{/* A fresh data check is required before publishing. */}
 }
 for(const id of ['hike-date','place','list-number','category'])$(id).addEventListener('change',()=>{S.recordId='';void syncGps();});
-$('form').addEventListener('input',resetReview);
+$('form').addEventListener('input',event=>{if(event.target!==agreement)resetReview();});
 const templateMarker='［작성: ';
 function addJournalTemplate(text,first=false){
  const field=$('body');

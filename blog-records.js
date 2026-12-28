@@ -214,7 +214,6 @@
   if (candidate && [...index.rows.values()].some(item => item !== record && item.date && item.date !== input.date && item.naver.some(link => link.url === candidate))) {
    errors.push('이 네이버 글 주소는 이미 다른 산행 날짜에 연결되어 있습니다.');
   }
-  if (!candidate && !record?.naver.length) warnings.push('네이버 글 주소가 아직 연결되지 않았습니다. 네이버 발행 후 통합 기록 관리에서 추가할 수 있습니다.');
   if (record?.alps && record.group === 'mountain' && !record.naver.some(pub => pub.type === 'alps')) warnings.push('영남알프스 분류의 네이버 글 연결을 확인하세요.');
   return {errors,warnings,record};
  }
