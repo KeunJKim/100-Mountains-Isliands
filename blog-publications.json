@@ -2,6 +2,41 @@
   "version": 1,
   "entries": [
     {
+      "postId": "jebudo-20231010",
+      "date": "2023-10-10",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534043020",
+      "checked": true
+    },
+    {
+      "postId": "muuido-20231009",
+      "date": "2023-10-09",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534040732",
+      "checked": true
+    },
+    {
+      "postId": "jawoldo-20250816",
+      "date": "2025-08-16",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534037983",
+      "checked": true
+    },
+    {
+      "postId": "daejakdo-20250815",
+      "date": "2025-08-15",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534035052",
+      "checked": true
+    },
+    {
+      "postId": "seungbongdo-20250817",
+      "date": "2025-08-17",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534032570",
+      "checked": true
+    },
+    {
       "postId": "yeongheungdo-20231010",
       "date": "2023-10-10",
       "type": "main",

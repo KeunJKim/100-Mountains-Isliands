@@ -85,8 +85,10 @@
         "https://www.ktourmap.com/spotDetails.jsp?contentId=2863931": "대부도손칼국수",
         "https://www.ktourmap.com/spotDetails.jsp?contentId=1960233": "궁평항수산물직판장",
         "https://www.ktourmap.com/spotDetails.jsp?contentId=2729238": "대부도캠핑성"
-      }
-    }
+      },
+      "keepRegionalTitle": true
+    },
+    "related": "https://blog.naver.com/kunjkim/224534043020"
   },
   {
     "id": "muuido-20231009",
@@ -161,8 +163,10 @@
         "https://www.ktourmap.com/spotDetails.jsp?contentId=2781329": "무의도데침쌈밥",
         "https://www.ktourmap.com/spotDetails.jsp?contentId=132267": "소래포구 종합어시장",
         "https://www.ktourmap.com/spotDetails.jsp?contentId=3078309": "국립무의도자연휴양림"
-      }
-    }
+      },
+      "keepRegionalTitle": true
+    },
+    "related": "https://blog.naver.com/kunjkim/224534040732"
   },
   {
     "id": "jawoldo-20250816",
@@ -250,8 +254,10 @@
         "https://www.ktourmap.com/spotDetails.jsp?contentId=4185940": "24시소풀이양평해장국연안부두종합어시장점",
         "https://www.ktourmap.com/spotDetails.jsp?contentId=132267": "소래포구 종합어시장",
         "https://www.ktourmap.com/spotDetails.jsp?contentId=4268017": "어썸호텔 연안부두"
-      }
-    }
+      },
+      "keepRegionalTitle": true
+    },
+    "related": "https://blog.naver.com/kunjkim/224534037983"
   },
   {
     "id": "daejakdo-20250815",
@@ -339,8 +345,10 @@
         "https://www.ktourmap.com/spotDetails.jsp?contentId=2863931": "대부도손칼국수",
         "https://www.ktourmap.com/spotDetails.jsp?contentId=1960233": "궁평항수산물직판장",
         "https://www.ktourmap.com/spotDetails.jsp?contentId=2729238": "대부도캠핑성"
-      }
-    }
+      },
+      "keepRegionalTitle": true
+    },
+    "related": "https://blog.naver.com/kunjkim/224534035052"
   },
   {
     "id": "seungbongdo-20250817",
@@ -428,8 +436,10 @@
         "https://www.ktourmap.com/spotDetails.jsp?contentId=4185940": "24시소풀이양평해장국연안부두종합어시장점",
         "https://www.ktourmap.com/spotDetails.jsp?contentId=132267": "소래포구 종합어시장",
         "https://www.ktourmap.com/spotDetails.jsp?contentId=4268017": "어썸호텔 연안부두"
-      }
-    }
+      },
+      "keepRegionalTitle": true
+    },
+    "related": "https://blog.naver.com/kunjkim/224534032570"
   },
   {
     "id": "yeongheungdo-20231010",
