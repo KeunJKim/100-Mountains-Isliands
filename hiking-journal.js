@@ -195,9 +195,9 @@
   target.hidden=true;
   if(post.category!=='island')return text;
   const [heading,rows,...rest]=text.trim().split(/\r?\n\s*\r?\n/);
-  if(!/^(?:◆\s*)?교통·배편$/.test(heading)||!rows||!rest.length)return text;
+  if(!/^(?:◆\s*)?교통·배편(?:\s*\([배차]\)){0,2}$/.test(heading)||!rows||!rest.length)return text;
   if(!appendGuideTable(target,rows.replace(/\r\n/g,'\n'),'교통·배편',post.journal?.linkLabels||{}))return text;
-  const title=document.createElement('h3');title.textContent='◆ 교통·배편';
+  const title=document.createElement('h3');title.textContent='◆ '+heading.replace(/^◆\s*/,'');
   target.prepend(title);
   target.hidden=false;
   return rest.join('\n\n');

@@ -145,7 +145,7 @@ html body #admin-view .saved button{font-size:14px!important;padding:6px 10px!im
 <section class="wrap seo-topics" aria-label="산행 검색 주제"><a href="mountains.html">#블랙야크</a><a href="mountains.html">#블랙야크알파인클럽</a><a href="mountains.html">#BAC100</a><a href="mountains.html">#100대명산</a><a href="islands.html">#섬앤산100</a><a href="islands.html">#섬산행</a><a href="yeongnam-alps.html">#영남알프스9봉</a><a href="overseas-trekking.html">#해외트래킹</a><a href="overseas-trekking.html">#트레킹</a><a href="mountains-map.html">#산행코스</a><a href="mountains-map.html">#GPX산행지도</a><a href="blog.html">#산행기록</a><a href="gallery.html">#등산사진</a><a href="index.html">#김종근</a><a href="index.html">#JK의산하정복</a><a href="mountains.html">#블랙야크100대명산</a><a href="mountains.html">#블랙야크명산100</a><a href="islands.html">#블랙야크섬&amp;산100</a></section>
 <footer>© 2026 BAC 100대명산 과 섬&amp;산100 · BAC 100대명산 · BAC 섬&산100</footer>
 <div id="lightbox" class="lightbox hidden" role="dialog" aria-label="사진 확대 보기"><button id="close-lightbox" class="close" aria-label="닫기">×</button><button id="prev" type="button" aria-label="이전 사진">← 이전 사진</button><img id="big-photo" alt="산행 사진 확대"><button id="next" type="button" aria-label="다음 사진">다음 사진 →</button><button id="return-photo" type="button">전 페이지로 돌아가기</button></div>
-<script src="hiking-journal.js?v=58750b9-cover-align35"></script>
+<script src="hiking-journal.js?v=20261228-island-mode"></script>
 <script src="blog-list-numbers.js?v=20261228-island-title"></script>
 <script src="blog-route.js?v=20261222-reference-trail"></script>
 <script src="blog-records.js?v=20261228"></script>
@@ -381,9 +381,9 @@ function addJournalTemplate(text,first=false){
 }
 $('insert-island-guide').onclick=()=>{
  addJournalTemplate([
-  '◆ 교통·배편',
+  '◆ 교통·배편 (배)',
   [
-   '이동 경로 | ［작성: 출발항 → 경유·환승항 → 도착항과 선사. 다리 이용 시 출발지 → 교량 → 도착지와 교통수단］',
+   '이동 경로 | ［작성: 제목 끝에 진입 방법에 따라 (배), (차), (배)(차)를 표시. 출발항 → 경유·환승항 → 도착항과 선사. 다리 이용 시 출발지 → 교량 → 도착지와 교통수단］',
    '출항 시각·횟수 | ［작성: 가는 배·돌아오는 배의 출항 시각과 방향별 하루 횟수. 다리 이용 시 교통수단·출입 조건으로 바꿈］',
    '편도 소요 시간 | ［작성: 선사 확인값. 다리 이용 시 해당 없으면 이 행 삭제］',
    '확인일·출처 | ［작성: 공식 시간표 또는 교통 안내 링크와 확인일］'
