@@ -2,6 +2,41 @@
   "version": 1,
   "entries": [
     {
+      "postId": "wonsando-20230930",
+      "date": "2023-09-30",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534118171",
+      "checked": true
+    },
+    {
+      "postId": "oeyeondo-20231003",
+      "date": "2023-10-03",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534116574",
+      "checked": true
+    },
+    {
+      "postId": "sapsido-20231001",
+      "date": "2023-10-01",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534114266",
+      "checked": true
+    },
+    {
+      "postId": "godaedo-20231001",
+      "date": "2023-10-01",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534111828",
+      "checked": true
+    },
+    {
+      "postId": "nanjido-20250814",
+      "date": "2025-08-14",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534110015",
+      "checked": true
+    },
+    {
       "postId": "jebudo-20231010",
       "date": "2023-10-10",
       "type": "main",
