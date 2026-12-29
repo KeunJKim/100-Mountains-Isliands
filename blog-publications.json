@@ -2,6 +2,41 @@
   "version": 1,
   "entries": [
     {
+      "postId": "geomundo-20241001",
+      "date": "2024-10-01",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535315722",
+      "checked": true
+    },
+    {
+      "postId": "dolsando-20240608",
+      "date": "2024-06-08",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535313593",
+      "checked": true
+    },
+    {
+      "postId": "geumodo-20240609",
+      "date": "2024-06-09",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535310656",
+      "checked": true
+    },
+    {
+      "postId": "hongdo-20250806",
+      "date": "2025-08-06",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535307859",
+      "checked": true
+    },
+    {
+      "postId": "heuksando-20250807",
+      "date": "2025-08-07",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535304485",
+      "checked": true
+    },
+    {
       "postId": "manjaedo-20260923",
       "date": "2026-09-23",
       "type": "main",
