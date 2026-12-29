@@ -125,7 +125,7 @@
   });
  }
  function appendText(node,text,labels){
-  const re=/https:\/\/[^\s]+/g;let end=0;
+  const re=/(?:https:\/\/|http:\/\/(?:namhaegosok\.co\.kr|www\.shinhanhewoon\.com|www\.daebuhw\.com)\/)[^\s]+/g;let end=0;
   for(const match of text.matchAll(re)){
    node.append(document.createTextNode(text.slice(end,match.index)));
    const a=document.createElement('a');a.href=match[0];a.textContent=labels[match[0]]||match[0];a.target='_blank';a.rel='noopener noreferrer';node.append(a);end=match.index+match[0].length;
