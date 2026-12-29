@@ -2,6 +2,83 @@
   "version": 1,
   "entries": [
     {
+      "postId": "manjaedo-20260923",
+      "date": "2026-09-23",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534910376",
+      "checked": true
+    },
+    {
+      "postId": "gageodo-20260922",
+      "date": "2026-09-22",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534909347",
+      "checked": true
+    },
+    {
+      "postId": "jaeundo-20250127",
+      "date": "2025-01-27",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534906771",
+      "checked": true
+    },
+    {
+      "postId": "imjado-20240919",
+      "date": "2024-09-19",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534905812",
+      "checked": true
+    },
+    {
+      "postId": "amtaedo-20250127",
+      "date": "2025-01-27",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534904726",
+      "checked": true
+    },
+    {
+      "postId": "bigeumdo-20250504",
+      "date": "2025-05-04",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534903792",
+      "checked": true
+    },
+    {
+      "postId": "uido-20250505",
+      "date": "2025-05-05",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534902438",
+      "checked": true
+    },
+    {
+      "postId": "oenaro-20240810",
+      "date": "2024-08-10",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534901089",
+      "checked": true
+    },
+    {
+      "postId": "aedo-20240810",
+      "date": "2024-08-10",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534899628",
+      "checked": true
+    },
+    {
+      "postId": "yeonhongdo-20240809",
+      "date": "2024-08-09",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534898418",
+      "checked": true
+    },
+    {
+      "postId": "geogeumdo-20240808",
+      "date": "2024-08-08",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224534897314",
+      "checked": true
+    },
+    {
       "postId": "gaudo-20250412",
       "date": "2025-04-12",
       "type": "main",
