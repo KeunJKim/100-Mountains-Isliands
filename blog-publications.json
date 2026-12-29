@@ -2,6 +2,55 @@
   "version": 1,
   "entries": [
     {
+      "postId": "hahwado-20240918",
+      "date": "2024-09-18",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535799634",
+      "checked": true
+    },
+    {
+      "postId": "baegyado-20240811",
+      "date": "2024-08-11",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535797203",
+      "checked": true
+    },
+    {
+      "postId": "sado-20240811",
+      "date": "2024-08-11",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535794776",
+      "checked": true
+    },
+    {
+      "postId": "nangdo-20240810",
+      "date": "2024-08-10",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535791349",
+      "checked": true
+    },
+    {
+      "postId": "gaedo-20240918",
+      "date": "2024-09-18",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535789184",
+      "checked": true
+    },
+    {
+      "postId": "chodo-20241004",
+      "date": "2024-10-04",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535786723",
+      "checked": true
+    },
+    {
+      "postId": "sonjukdo-20241005",
+      "date": "2024-10-05",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535784361",
+      "checked": true
+    },
+    {
       "postId": "geomundo-20241001",
       "date": "2024-10-01",
       "type": "main",
