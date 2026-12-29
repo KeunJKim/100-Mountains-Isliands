@@ -2,6 +2,55 @@
   "version": 1,
   "entries": [
     {
+      "postId": "saengildo-20240808",
+      "date": "2024-08-08",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535857814",
+      "checked": true
+    },
+    {
+      "postId": "sinjido-20240807",
+      "date": "2024-08-07",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535855507",
+      "checked": true
+    },
+    {
+      "postId": "bogildo-20241003",
+      "date": "2024-10-03",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535852545",
+      "checked": true
+    },
+    {
+      "postId": "geumdangdo-20240809",
+      "date": "2024-08-09",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535849530",
+      "checked": true
+    },
+    {
+      "postId": "hanagwoldo-20251116",
+      "date": "2025-11-16",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535847208",
+      "checked": true
+    },
+    {
+      "postId": "songido-20251115",
+      "date": "2025-11-15",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535844210",
+      "checked": true
+    },
+    {
+      "postId": "anmado-20260505",
+      "date": "2026-05-05",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224535841104",
+      "checked": true
+    },
+    {
       "postId": "hahwado-20240918",
       "date": "2024-09-18",
       "type": "main",
