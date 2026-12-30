@@ -2,6 +2,76 @@
   "version": 1,
   "entries": [
     {
+      "postId": "daemado-jindo-20250126",
+      "date": "2025-01-26",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224536594192",
+      "checked": true
+    },
+    {
+      "postId": "gwanmaedo-20250126",
+      "date": "2025-01-26",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224536593228",
+      "checked": true
+    },
+    {
+      "postId": "hajodo-20250126",
+      "date": "2025-01-26",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224536592136",
+      "checked": true
+    },
+    {
+      "postId": "sangjodo-20250126",
+      "date": "2025-01-26",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224536591050",
+      "checked": true
+    },
+    {
+      "postId": "jindo-20230607",
+      "date": "2023-06-07",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224536590100",
+      "checked": true
+    },
+    {
+      "postId": "yeoseodo-20260629",
+      "date": "2026-06-29",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224536588843",
+      "checked": true
+    },
+    {
+      "postId": "cheongsando-20241002",
+      "date": "2024-10-02",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224536587565",
+      "checked": true
+    },
+    {
+      "postId": "wando-20210322",
+      "date": "2021-03-22",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224536586334",
+      "checked": true
+    },
+    {
+      "postId": "joyakdo-20240807",
+      "date": "2024-08-07",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224536585134",
+      "checked": true
+    },
+    {
+      "postId": "soando-20241003",
+      "date": "2024-10-03",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224536583502",
+      "checked": true
+    },
+    {
       "postId": "saengildo-20240808",
       "date": "2024-08-08",
       "type": "main",
