@@ -443,17 +443,16 @@ if(input.gps)p.recordGps=input.gps;else delete p.recordGps;
 if(previous?.journal){p.journal=JSON.parse(JSON.stringify(previous.journal));syncJournalHeadings(p.journal,previous.body,p.body);p.journal.heroCaption=captions[photos[0]]??p.journal.heroCaption;p.journal.media=(p.journal.media||[]).filter(m=>photos.includes(m.src)).map(m=>({...m,caption:captions[m.src]??m.caption}));for(const src of photos.slice(1))if(!p.journal.media.some(m=>m.src===src))p.journal.media.push({section:'',src,caption:captions[src]||''});}const list=previous?data.posts.map(x=>x.id===id?p:x):[p,...data.posts];await writeFile(DATA,encodeText(JSON.stringify(list,null,2)+'\n'),(previous?'Update':'Publish')+' hiking post: '+title,data.sha);S.posts=list;const removed=(previous?previous.photos||[]:[]).filter(x=>!photos.includes(x));status('게시 성공! 공개 사이트에는 GitHub Pages 배포 뒤 표시됩니다.');browse();openPost(id);for(const old of removed)await removeImage(old)}catch(e){status('저장 실패: '+e.message+'. 토큰 권한과 연결 상태를 확인하세요.',true)}finally{controls.forEach(control=>{control.disabled=false;});}};
 $('delete').onclick=async()=>{if(!S.admin)return;const p=S.posts.find(x=>x.id===S.current);if(!p||!confirm('이 산행기를 정말 삭제하시겠습니까?'))return;try{const data=await repoPosts();const previous=data.posts.find(x=>x.id===p.id);if(!previous)throw Error('이미 삭제된 글입니다.');const list=data.posts.filter(x=>x.id!==p.id);await writeFile(DATA,encodeText(JSON.stringify(list,null,2)+'\n'),'Delete hiking post: '+p.title,data.sha);S.posts=list;browse();for(const image of previous.photos||[])await removeImage(image)}catch(e){alert('삭제 실패: '+e.message)}};
 async function load(){try{const r=await fetch(DATA+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('글 목록 파일이 배포되지 않았습니다.');const data=await r.json();S.posts=Array.isArray(data)?data:[];
-try{
- const response=await fetch('journal-071.json',{cache:'no-cache'});
- if(response.ok){
- const {post,route}=await response.json();
- if(!S.posts.some(p=>p.id===post.id||p.recordId===post.recordId)){
- S.posts.push(post);
- S.posts.sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt));
- }
- window.JKJournalRoutes={[post.id]:route};
- }
-}catch(error){console.warn('가덕도 산행기',error)}
+await Promise.all(['journal-071.json','journal-072.json'].map(async file=>{
+ try{
+  const response=await fetch(file,{cache:'no-cache'});
+  if(!response.ok)throw Error(String(response.status));
+  const {post,route}=await response.json();
+  if(!S.posts.some(p=>p.id===post.id||p.recordId===post.recordId)) S.posts.push(post);
+  window.JKJournalRoutes={...window.JKJournalRoutes,[post.id]:route};
+ }catch(error){console.warn(file,error)}
+}));
+S.posts.sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt));
 await window.JKBlogListNumbers.ready.catch(()=>{});await loadAlpsMountainIds().catch(error=>console.warn(error));S.posts=S.posts.map(p=>window.JKBlogListNumbers.formatPost(p,window.JKBlogListNumbers.resolve(p)));const options=$('list-number');for(const ref of window.JKBlogListNumbers.entries()){const option=document.createElement('option');option.value=ref.id;option.textContent=(ref.kind==='island'?'섬&산':'명산')+' '+String(ref.no).padStart(3,'0')+' · '+ref.name;options.append(option);}
 const p=new URLSearchParams(location.search);
 if(p.has('manage-records')&&!p.has('manage')&&!S.admin&&window.JKOwnerSession?.getToken())await $('connect').onclick();
