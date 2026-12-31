@@ -105,7 +105,7 @@
   cell.textContent=value;
  }
  function addRecordedCourse(post,overview,numberSuffix){
-  if([...overview.querySelectorAll("th")].some(heading=>heading.textContent==="산행코스"))return;
+
   const keys={mountain:'mountains',island:'islands'};
   const key=keys[post.category];
   const refs=post.listIds;
@@ -121,7 +121,9 @@
    const visit=hike?.hikeDate===post.hikeDate?hike:hike?.visitsByDate?.[post.hikeDate];
    const route=typeof visit?.route==='string'?visit.route.trim():'';
    if(!overview.isConnected||!route)return;
-   appendOverviewRow(overview,'산행코스',route.replace(/\s*->\s*/g,' → '),numberSuffix);
+   const cell=overview.querySelector('.jk-overview-course td:last-child');
+   if(cell)cell.textContent=route;
+   else appendOverviewRow(overview,'산행코스',route,numberSuffix);
   });
  }
  function appendText(node,text,labels){

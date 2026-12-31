@@ -145,7 +145,7 @@
     return res.json();
    });
    dataRequest.then(routes=>{
-    const route=routes[post.id];
+    const route=routes[post.id]||window.JKJournalRoutes?.[post.id];
     const tracks=route?.tracks;
     const matches=tracks?tracks.some(track=>track.date===post.hikeDate):route?.date===post.hikeDate;
     if(!section.isConnected||section.closest('#article-view')?.classList.contains('hidden')||!matches){section.remove();return;}
