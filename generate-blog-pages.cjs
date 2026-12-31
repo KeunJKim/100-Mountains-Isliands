@@ -8,6 +8,9 @@ const blog = read('blog.html').replace(/<!-- Generated post links -->[\s\S]*?<!-
 const site = new URL('./', blog.match(/<link rel="canonical" href="([^"]+)">/)[1]);
 const posts = JSON.parse(read('blog-posts.json'));
 const routes = JSON.parse(read('blog-routes.json'));
+const {post: yeongdo, route: yeongdoRoute} = JSON.parse(read('journal-072.json'));
+if (!posts.some(p => p.id === yeongdo.id || p.recordId === yeongdo.recordId)) posts.unshift(yeongdo);
+routes[yeongdo.id] ??= yeongdoRoute;
 const names = {
   mountain: 'BAC 100대명산', island: 'BAC 섬&산100', alps: '영남알프스',
   other: '명산외산행', overseas: '해외트래킹',
