@@ -2,6 +2,27 @@
   "version": 1,
   "entries": [
     {
+      "postId": "yeongdo-20230910",
+      "date": "2023-09-10",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224539044680",
+      "checked": true
+    },
+    {
+      "postId": "gadeokdo-20230910",
+      "date": "2023-09-10",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224539054758",
+      "checked": true
+    },
+    {
+      "postId": "ulleungdo-20230503",
+      "date": "2023-05-03",
+      "type": "main",
+      "url": "https://blog.naver.com/kunjkim/224539182776",
+      "checked": true
+    },
+    {
       "postId": "seonjaryeong-20261227",
       "date": "2026-12-27",
       "type": "main",
