@@ -63,16 +63,19 @@
  .reader #article-photos{display:flex;flex-direction:column;align-items:stretch;gap:24px}
  .reader #article-photos>button{display:block;flex:none;width:60%;margin-inline:auto!important}
  .reader #article-photos img{display:block;width:auto;max-width:100%;height:auto;max-height:318px!important;aspect-ratio:auto;margin-inline:auto;object-fit:contain}
- .jk-journal-figure figcaption{font-size:14px!important;line-height:1.5!important;margin-top:7px!important;text-align:center;color:#635c50}
+ .jk-journal-figure figcaption{font-size:14px!important;line-height:1.5!important;margin-top:7px!important;text-align:center;color:#635c50;display:block;width:60%;max-width:100%;min-width:0;box-sizing:border-box;padding-inline:4px;margin-inline:auto!important;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
  .jk-journal-photo-row{display:grid;grid-template-columns:repeat(var(--photo-count),minmax(0,1fr));gap:14px;width:100%;margin:18px auto 24px;align-items:start}
  .jk-journal-photo-row:has(> figure:nth-child(2):last-child){width:calc(100% - 2cm);margin-inline:auto}
  .jk-journal-photo-row .jk-journal-figure{min-width:0;margin:0!important}
  .jk-journal-photo-row .jk-journal-figure button{width:100%;background:transparent!important}
  .jk-journal-photo-row .jk-journal-figure img{width:100%;height:auto;max-height:none;object-fit:contain}
+ .jk-journal-photo-row .jk-journal-figure figcaption{width:100%}
  #article-photos.jk-journal-hero{display:block;margin:18px 0 26px!important}
  #article-photos.jk-journal-hero.jk-compact-cover > figure > button{width:48%}
  .reader #article-photos.jk-journal-hero.jk-compact-cover > figure > button > img{max-height:254.4px!important}
  #article-photos.jk-journal-hero.jk-cover-88 > figure > button{width:52.8%}
+ #article-photos.jk-journal-hero.jk-compact-cover > figure > figcaption{width:48%}
+ #article-photos.jk-journal-hero.jk-cover-88 > figure > figcaption{width:52.8%}
  .reader #article-photos.jk-journal-hero.jk-cover-88 > figure > button > img{max-height:279.84px!important}
  #article-photos.jk-journal-hero:empty{display:none;margin:0!important}
  #article-body.jk-hiking-journal a{font-size:inherit!important;line-height:inherit!important;text-decoration:underline;text-underline-offset:3px}
